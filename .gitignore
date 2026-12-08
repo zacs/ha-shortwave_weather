@@ -1,0 +1,22 @@
+# Secrets: never commit
+.env
+secrets/
+
+# Runtime data
+/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
