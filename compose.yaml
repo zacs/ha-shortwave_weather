@@ -1,0 +1,112 @@
+# Marine WEFAX + NAVTEX receiver (Airspy HF+ Discovery).
+#
+#   cp .env.example .env        # optional: Home Assistant token, web password
+#   docker compose up -d
+#   open http://<this host>:8080/
+#
+# Settings: anything set here (or in .env) wins and shows read-only ("set in
+# compose") on /settings. Everything left commented out can be changed on
+# /settings and is saved in ./data. Defaults are shown after each name.
+
+services:
+  marinewx:
+    build: .
+    image: marinewx:latest
+    container_name: marinewx
+    restart: unless-stopped
+    init: true                       # tini as PID 1: reaps children, forwards SIGTERM
+    stop_grace_period: 30s           # time to stop capture and save a partial fax
+    ports:
+      - "8080:8080"                  # change the left side to move the web UI
+    volumes:
+      - ./data:/data                 # images, NAVTEX log, database, saved settings
+      # USB: the whole bus, so unplug/replug and renumbering keep working.
+      # Don't map a single /dev/bus/usb/BBB/DDD path: it changes on replug.
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rmw"                # USB device nodes (major 189)
+    # Fallback if the radio is not found and the cgroup rule doesn't work on
+    # your host (e.g. some NAS or rootless setups): comment out
+    # device_cgroup_rules above and use
+    # privileged: true
+    env_file:
+      - path: .env                   # secrets; gitignored; see .env.example
+        required: false
+    # Docker secret instead of a token in .env (uncomment both parts):
+    # secrets:
+    #   - ha_token
+    environment:
+      DATA_DIR: /data                # where the volume is mounted (not a UI setting)
+
+      # -------------------------------------------------- General
+      # MODE: both                   # both | wefax | navtex
+      # PRIORITY: navtex             # which service wins when the schedule rules don't settle it
+      # TZ: UTC                      # display time zone only; everything is stored in UTC
+      # LOG_LEVEL: info              # debug | info | warning | error
+      # WEB_USERNAME: ""             # basic auth for the web UI (empty = none); password in .env
+      # WEB_PUBLIC_IMAGES: "true"    # /latest.png and /images/*.png without auth (HA fetches them)
+      # WEB_PORT: "8080"             # port inside the container (change "ports" to match)
+
+      # -------------------------------------------------- Radio
+      # SDR_SOURCE: airspyhf         # airspyhf | synthetic | file:/data/rec.cf32?center_khz=8672&rate=192000
+      # SDR_SERIAL: ""               # e.g. 0x3652A8C82A1B2C3D from `airspyhf_info`; empty = first found
+      # TUNE_OFFSET_HZ: "10000"      # keep channels off the DC spike
+      # CLOCK_PPM: "0.0"             # known SDR clock error; corrects WEFAX slant
+      # LNA: "true"                  # HF preamp
+      # AGC: "true"                  # HF AGC
+      # AGC_THRESHOLD: low           # low | high (AGC on only)
+      # ATTENUATION: "0"             # 0-8 steps of 6 dB (AGC off only)
+      # USABLE_BW_FRACTION: "0.8"    # fraction of the sample rate treated as usable
+      # CAPTURE_STALL_TIMEOUT_S: "10"  # restart capture if no samples for this long
+      # USB_RESET_AFTER_FAILS: "3"   # USB reset after this many failed opens in a row
+      # USB_RELEASE_DELAY_S: "2.0"   # pause after stopping capture so the device is released
+
+      # -------------------------------------------------- WEFAX
+      # WEFAX_FREQS_KHZ: "8682"      # assigned (carrier) kHz as in NOAA schedules; USB dial is 1.9 kHz lower
+      # WEFAX_SCHEDULE: ""           # UTC windows, e.g. 0000-0600=4346;0600-1800=8682,8459;1800-2400=12786
+      # WEFAX_STATION: NMC           # call sign for product labels
+      # LPM: "120"                   # 120 | 60 | 90 | 100 | 240
+      # IOC: auto                    # auto | 576 | 288
+      # MIN_SNR_DB: "6.0"            # squelch for start tone and signal loss
+      # SIGNAL_LOSS_TIMEOUT_S: "60"  # close an image as partial after this long below squelch
+      # MAX_IMAGE_MINUTES: "25"      # cap on one image
+      # WEFAX_FLUSH_LINES: "40"      # write the partial image every N lines
+      # WEFAX_SLANT_REFINE: "true"   # refine slant after reception
+      # WEFAX_MIN_QUALITY: "40"      # below this quality (0-100) HA is not updated
+      # WEFAX_SCHEDULE_AUTO_UPDATE: "false"  # fetch NOAA schedule updates daily (needs internet)
+
+      # -------------------------------------------------- NAVTEX
+      # NAVTEX_FREQS_KHZ: "518"      # 518 international, 490 national
+      # NAVTEX_STATIONS: W           # letters whose slots the scheduler follows (W = USCG Astoria)
+      # NAVTEX_SLOTS: ""             # overrides, e.g. W=0340,0740,1140,1540,1940,2340;Q=0240/12
+      # NAVTEX_MARGIN_MIN: "2"       # minutes added before and after each slot
+      # NAVTEX_DEDUP_HOURS: "72"     # repeats within this window are one message
+      # NAVTEX_MAX_ERROR_RATE: "0.25"  # noisier copies are kept but not sent to HA
+      # NAVTEX_HOLD_MAX_MIN: "10"    # longest wait for an open message before switching
+
+      # -------------------------------------------------- Storage
+      # RETENTION_DAYS: "30"
+      # RETENTION_MAX_GB: "5.0"
+      # MIN_FREE_DISK_MB: "500"      # below this nothing is saved (decoding continues)
+
+      # -------------------------------------------------- Home Assistant
+      # HA_URL and HA_TOKEN go in .env. HA_URL must be reachable from inside
+      # the container: use an IP address, not homeassistant.local.
+      # HA_TOKEN_FILE: /run/secrets/ha_token   # with the secrets block
+      # HA_ENTITY_PREFIX: marine
+      # HA_REPUBLISH_S: "60"         # republish all states this often
+      # HA_CREATE_IMAGE_ENTITY: "false"  # create the template image helper on first connect
+      # HA_IMAGE_INCLUDE_PARTIAL: "false"
+      # HA_NAVTEX_TYPES: ""          # e.g. ABD (empty = all)
+      # HA_NAVTEX_STATIONS: ""       # e.g. W (empty = all)
+      # HA_VERIFY_SSL: "true"
+      # PUBLIC_BASE_URL: ""          # this app as HA sees it, e.g. http://192.168.1.20:8080
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# secrets:
+#   ha_token:
+#     file: ./secrets/ha_token       # gitignored

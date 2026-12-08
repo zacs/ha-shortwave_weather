@@ -20,3 +20,7 @@ venv/
 .idea/
 .vscode/
 .DS_Store
+
+# Soak runs
+/soak/
+soak-report*.json

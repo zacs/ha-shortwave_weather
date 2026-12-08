@@ -501,3 +501,39 @@ def test_worker_process_runs_and_stops_on_sigterm(tmp_path):
     finally:
         if p.is_alive():
             p.kill()
+
+
+def _proc_state(pid):
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            return f.read().rsplit(")", 1)[1].split()[0]
+    except OSError:
+        return None  # gone
+
+
+def test_worker_exits_when_its_supervisor_dies(tmp_path):
+    """The worker watches its own parent, whatever its pid. Without `init: true`
+    the supervisor is PID 1, so "parent is 1" must not mean "orphaned"."""
+    from tests import helpers_workers as HW
+    ctx = mp.get_context("spawn")
+    rx, tx = ctx.Pipe(duplex=False)
+    mid = ctx.Process(target=HW.middle_parent, args=(str(tmp_path), tx))
+    mid.start()
+    try:
+        assert rx.poll(30)
+        wpid = rx.recv()
+        time.sleep(3)
+        assert _proc_state(wpid) not in (None, "Z")  # parent alive: the worker keeps running
+        os.kill(mid.pid, signal.SIGKILL)
+        mid.join(5)
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < 15 and _proc_state(wpid) not in (None, "Z"):
+            time.sleep(0.2)
+        assert _proc_state(wpid) in (None, "Z"), "orphaned radio worker kept running"
+    finally:
+        if mid.is_alive():
+            mid.kill()
+        try:
+            os.kill(wpid, signal.SIGKILL)
+        except (ProcessLookupError, NameError):
+            pass

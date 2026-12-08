@@ -535,6 +535,10 @@ def worker_main(cmd_q, evt_q, env: dict, data_dir: str) -> None:
     """Entry point of the radio worker process."""
     from .config import load_config
     from .logutil import set_level, setup_logging
+    # Our parent is the supervisor. If it dies we are re-parented, so the parent
+    # pid changes. (Comparing with 1 would be wrong: without `init: true` the
+    # supervisor itself is PID 1.)
+    parent = os.getppid()
     cfg = load_config(env=env, data_dir=data_dir)
     setup_logging(cfg.LOG_LEVEL)
     wefax_schedule.set_cache_dir(data_dir)
@@ -577,7 +581,7 @@ def worker_main(cmd_q, evt_q, env: dict, data_dir: str) -> None:
                     w.set_config(cfg)
                 elif kind == "shutdown":
                     stop["flag"] = True
-            if os.getppid() == 1 and env.get("MARINEWX_EXIT_WITH_PARENT", "1") == "1":
+            if os.getppid() != parent and env.get("MARINEWX_EXIT_WITH_PARENT", "1") == "1":
                 log.error("supervisor gone; radio worker exiting")
                 break
             w.step()
