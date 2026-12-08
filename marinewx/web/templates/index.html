@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Fax{% endblock %}
+{% block content %}
+{% if live %}
+<section>
+  <h2>Receiving now</h2>
+  <div class="live-row">
+  {% for l in live %}
+    <figure class="live">
+      {% if l.state == "receiving" %}
+      <img src="/live/{{ l.channel }}.png" data-refresh="10" alt="Fax being received on {{ l.freq_hz|khz }}">
+      {% endif %}
+      <figcaption>{{ l.freq_hz|khz }} · {{ l.state }}{% if l.lines %} · {{ l.lines }} lines{% endif %} · started {{ l.started_at|dt("%H:%M") }}</figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if latest %}
+<section>
+  <h2>Latest: {{ latest.product or "Unknown product" }}</h2>
+  <a href="{{ latest.page_url }}"><img class="hero" src="{{ latest.url }}" alt="{{ latest.product or 'Fax image' }}"></a>
+  <p class="meta">{{ latest.started_at|dt }} ({{ latest.started_at|ago }}) · {{ latest.freq_hz|khz }}{% if latest.station %} · {{ latest.station }}{% endif %} · quality {{ latest.quality|num(0) }}{% if latest.partial %} · <span class="badge">partial: {{ latest.end_reason }}</span>{% endif %}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>Images <small>({{ total }})</small></h2>
+  {% if not images %}
+  <p class="muted">No fax images yet. Images appear here after a broadcast with a start tone has been received; see <a href="/status">Status</a> for what the radio is doing now.</p>
+  {% endif %}
+  <div class="grid">
+  {% for i in images %}
+    <a class="card" href="{{ i.page_url }}">
+      <img loading="lazy" src="{{ i.thumb_url }}" alt="">
+      <span class="title">{{ i.product or "Unknown product" }}</span>
+      <span class="sub">{{ i.started_at|dt("%m-%d %H:%M") }} · {{ i.freq_hz|khz }} · q {{ i.quality|num(0) }}{% if i.partial %} · <span class="badge">partial</span>{% endif %}</span>
+    </a>
+  {% endfor %}
+  </div>
+  {% if pages > 1 %}
+  <p class="pager">
+    {% if page > 1 %}<a href="/?page={{ page - 1 }}">← newer</a>{% endif %}
+    page {{ page }} of {{ pages }}
+    {% if page < pages %}<a href="/?page={{ page + 1 }}">older →</a>{% endif %}
+  </p>
+  {% endif %}
+</section>
+{% endblock %}

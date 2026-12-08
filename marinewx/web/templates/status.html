@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Status{% endblock %}
+{% block content %}
+{% set r = s.radio %}
+<div data-live-status></div>
+<h2>Radio</h2>
+<table class="kv">
+  <tr><th>State</th><td><b id="radio-state">{{ r.state }}</b> <span id="radio-detail" class="muted">{{ r.detail }}</span></td></tr>
+  <tr><th>Source</th><td class="mono">{{ r.sdr_source }}</td></tr>
+  {% if r.device %}
+  <tr><th>Device</th><td>serial <span class="mono">{{ r.device.serial }}</span>{% if r.device.firmware %} · firmware {{ r.device.firmware }}{% endif %}{% if r.device.rates %} · rates {% for x in r.device.rates %}{{ (x / 1000)|num(0) }}{% if not loop.last %}, {% endif %}{% endfor %} kS/s{% endif %}</td></tr>
+  {% endif %}
+  {% if r.plan %}
+  <tr><th>Plan</th><td>{{ r.plan.service|upper }} · tuned {{ r.plan.center_hz|khz }} · {{ (r.plan.sample_rate / 1000)|num(0) }} kS/s · channels {% for c in r.plan.channels_hz %}{{ c|khz }}{% if not loop.last %}, {% endif %}{% endfor %}
+    {% if r.plan.dropped_hz %}<br><span class="badge">not in plan</span> {% for c in r.plan.dropped_hz %}{{ c|khz }}{% if not loop.last %}, {% endif %}{% endfor %} (outside the usable bandwidth){% endif %}</td></tr>
+  {% endif %}
+  <tr><th>Capture</th><td>{{ r.capture_restarts or 0 }} starts · {{ r.total_failures or 0 }} failures · {{ r.usb_resets or 0 }} USB resets{% if r.events_dropped %} · {{ r.events_dropped }} events dropped{% endif %}{% if r.source and r.source.dropped_samples %} · {{ r.source.dropped_samples }} samples dropped{% endif %}</td></tr>
+  {% if r.source and r.source.argv %}<tr><th>Command</th><td class="mono small">{{ r.source.argv|join(" ") }}</td></tr>{% endif %}
+  {% if r.source and r.source.stderr_tail %}<tr><th>airspyhf_rx says</th><td><pre class="small">{{ r.source.stderr_tail|join("\n") }}</pre></td></tr>{% endif %}
+</table>
+
+<h2 id="signal">Signal</h2>
+<p class="muted">For aiming the loop: turn it slowly and watch the SNR. Values update every second.</p>
+{% if not r.channels %}<p class="muted">No channel is running.</p>{% endif %}
+<div class="signals">
+{% for c in r.channels %}
+  <div class="signal">
+    <div class="label">{{ c.service|upper }} {{ c.freq_hz|khz }}</div>
+    <div class="big"><span id="snr-{{ c.id }}">{{ c.snr_db|num }}</span> <small>dB SNR</small></div>
+    <meter id="meter-{{ c.id }}" min="0" max="40" low="6" high="15" optimum="30" value="{{ [0, c.snr_db or 0]|max }}"></meter>
+    <div class="small">level <span id="level-{{ c.id }}">{{ c.level_db|num }}</span> dB · <span id="act-{{ c.id }}">{{ c.activity }}</span></div>
+  </div>
+{% endfor %}
+</div>
+
+{% if waterfalls %}
+<h3>Waterfall <small>(newest at the top, about one row per second)</small></h3>
+<div class="waterfalls">
+{% for ch in waterfalls %}
+  <figure><img src="/status/waterfall/{{ ch }}.png" data-refresh="5" alt="waterfall {{ ch }}"><figcaption>{{ ch }}</figcaption></figure>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if band %}
+<h3>Whole band</h3>
+<svg class="band" viewBox="0 0 {{ band.w }} {{ band.h + 18 }}" role="img" aria-label="Spectrum of the captured band">
+  <rect class="usable" x="{{ band.usable[0] }}" y="0" width="{{ band.usable[1] - band.usable[0] }}" height="{{ band.h }}"></rect>
+  <line class="dc" x1="{{ band.center_x }}" y1="0" x2="{{ band.center_x }}" y2="{{ band.h }}"></line>
+  {% for c in band.channels %}<line class="chan" x1="{{ c.x }}" y1="0" x2="{{ c.x }}" y2="{{ band.h }}"></line>{% endfor %}
+  <polyline class="trace" points="{{ band.points }}"></polyline>
+  {% for t in band.ticks %}<line class="tick" x1="{{ t.x }}" y1="{{ band.h }}" x2="{{ t.x }}" y2="{{ band.h + 4 }}"></line><text x="{{ t.x }}" y="{{ band.h + 15 }}">{{ t.label }}</text>{% endfor %}
+</svg>
+<p class="muted small">kHz. Shaded: the band treated as usable (USABLE_BW_FRACTION = {{ cfg.USABLE_BW_FRACTION }}); dashed: the tuned centre (DC spike); red: channels. Scale {{ band.lo_db }}…{{ band.hi_db }} dB.</p>
+{% endif %}
+
+<h2 id="schedule">Schedule</h2>
+{% set sc = s.schedule %}
+<table class="kv">
+  <tr><th>Now</th><td><b>{{ sc.current or "—" }}</b></td></tr>
+  <tr><th>Why</th><td>{{ sc.reason or "—" }} <span class="muted">(rule: {{ sc.rule }})</span></td></tr>
+  <tr><th>Next switch</th><td>{% if sc.next_switch %}{{ sc.next_switch.at|dt("%H:%M") }} ({{ sc.next_switch.at|ago }}) → {{ sc.next_switch.target }} · {{ sc.next_switch.reason }}{% else %}none in the next 24 h{% endif %}</td></tr>
+  {% if sc.override %}<tr><th>Override</th><td>{{ sc.override.target }} until {{ sc.override.until|dt("%H:%M") }}{% if sc.override.force %} (forced){% endif %}
+    <form method="post" action="/status/override/clear" class="inline"><button>Clear</button></form></td></tr>{% endif %}
+</table>
+<form method="post" action="/status/override" class="override">
+  <b>Listen to</b>
+  <select name="service"><option value="wefax">WEFAX</option><option value="navtex">NAVTEX</option></select>
+  <label>kHz <input name="freqs_khz" size="14" placeholder="default"></label>
+  <label>for <input name="minutes" value="30" size="4"> min</label>
+  <label><input type="checkbox" name="force" value="1"> force (interrupt a reception)</label>
+  <button>Set override</button>
+</form>
+<p class="muted small">While the radio is on WEFAX, NAVTEX broadcasts outside the scheduled slots are missed.</p>
+
+<h3>NAVTEX slots followed</h3>
+<table class="list">
+  <thead><tr><th>B1</th><th>Station</th><th>Slots (UTC)</th><th>Source</th></tr></thead>
+  {% for b1, sl in sc.navtex_slots.items() %}
+  <tr><td class="mono">{{ b1 }}</td><td>{{ sl.name }}</td><td class="mono">{% for st in sl.starts %}{{ st|hhmm }}{% if not loop.last %} {% endif %}{% endfor %} +{{ sl.duration }} min</td>
+      <td>{% if sl.verified %}{{ sl.source }}{% else %}<span class="badge">unverified</span> {{ sl.source }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+{% if sc.switches %}
+<h3>Recent switches</h3>
+<table class="list">
+  <thead><tr><th>At</th><th>To</th><th>Reason</th></tr></thead>
+  {% for w in sc.switches %}<tr><td>{{ w.at|dt("%m-%d %H:%M:%S") }}</td><td>{{ w.to }}</td><td>{{ w.reason }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Workers</h2>
+{% set wk = s.worker %}
+<table class="kv">
+  <tr><th>Radio worker</th><td>{{ wk.state }}{% if wk.pid %} (pid {{ wk.pid }}, up {{ wk.uptime_s|span }}){% endif %} · {{ wk.restarts }} restarts · {{ wk.crashes_10min }} crashes in 10 min{% if wk.last_crash %} · last: {{ wk.last_crash }}{% endif %}
+    {% if wk.state == "disabled" %}<br>paused; retries in {{ wk.disabled_for_s|span }}
+    <form method="post" action="/status/radio/enable" class="inline"><button>Re-enable now</button></form>{% endif %}</td></tr>
+  <tr><th>Post-processing</th><td>{{ s.postprocess.queued }} queued{% if s.postprocess.running %} · running {{ s.postprocess.running }}{% endif %} · {{ s.counters.pp_ok or 0 }} ok · {{ s.counters.pp_failed or 0 }} failed · {{ s.counters.pp_timeouts or 0 }} timed out</td></tr>
+  <tr><th>Counters</th><td class="small">{% for k, v in s.counters|dictsort %}{{ k }} {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>
+  <tr><th>Uptime</th><td>{{ s.uptime_s|span }} · heartbeat {{ s.health.heartbeat_age_s }} s ago</td></tr>
+</table>
+
+<h2>Storage</h2>
+{% set st = s.storage %}
+<table class="kv">
+  <tr><th>Disk</th><td>{{ st.disk.free_mb|mb }} free of {{ st.disk.total_mb|mb }} (floor {{ st.disk.min_free_mb }} MB){% if st.disk.low %} <span class="badge">low: not saving</span>{% endif %}</td></tr>
+  <tr><th>Images</th><td>{{ st.images }}</td></tr>
+  <tr><th>Database</th><td>{{ st.db_recoveries }} recoveries{% if st.db_last_recovery %} (last {{ st.db_last_recovery }}){% endif %}</td></tr>
+  <tr><th>Retention</th><td>{{ cfg.RETENTION_DAYS }} days, {{ cfg.RETENTION_MAX_GB }} GB{% if st.retention %} · last run {{ st.retention.at|ago }}: {{ st.retention.deleted_age }} + {{ st.retention.deleted_size }} images deleted{% endif %}</td></tr>
+  {% if s.schedule_update %}<tr><th>Schedule refresh</th><td>{{ s.schedule_update.at }}: updated {{ s.schedule_update.updated|join(", ") or "nothing" }}{% if s.schedule_update.errors %}; errors: {{ s.schedule_update.errors|length }}{% endif %}</td></tr>{% endif %}
+</table>
+
+<h2>Home Assistant</h2>
+<table class="kv">
+{% for k, v in s.ha|dictsort %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+</table>
+
+{% if s.config_errors %}
+<h2>Invalid settings</h2>
+<table class="kv">{% for k, v in s.config_errors|dictsort %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+{% endif %}
+
+<h2>Recent warnings and errors</h2>
+{% if not s.recent_errors %}<p class="muted">None.</p>{% else %}
+<table class="list small">
+  {% for e in s.recent_errors %}<tr><td>{{ e.time|dt("%m-%d %H:%M:%S") }}</td><td>{{ e.level }}</td><td class="mono">{{ e.message }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<details><summary>Raw status (JSON)</summary><pre class="small">{{ status_json }}</pre></details>
+{% endblock %}

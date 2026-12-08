@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}NAVTEX {{ m.b1 }}{{ m.b2 }}{{ m.serial }}{% endblock %}
+{% block content %}
+<p class="pager"><a href="/navtex">← all messages</a></p>
+<h2 class="mono">{{ m.b1 }}{{ m.b2 }}{{ m.serial }}</h2>
+<p class="meta">{{ m.b1 }} {{ station_name(m.b1) }} · {{ subjects.get(m.b2, m.b2) }} · {{ m.freq_hz|khz }}{% if not m.complete %} · <span class="badge">incomplete</span>{% endif %}</p>
+<pre class="message">{{ m.text }}</pre>
+<p class="muted">* marks a character that could not be decoded. Best copy shown{% if m.copies > 1 %}, with gaps filled from {{ m.copies - 1 }} other cop{{ "y" if m.copies == 2 else "ies" }} where they line up{% endif %}.</p>
+<h3>Heard {{ m.copies }} time{{ "" if m.copies == 1 else "s" }}</h3>
+<table class="list">
+  <thead><tr><th>Heard at</th><th>Frequency</th><th>Errors</th><th>Characters</th><th>Complete</th><th>Ended by</th><th>SNR</th></tr></thead>
+  {% for c in m.copies_list %}
+  <tr><td>{{ c.heard_at|dt("%Y-%m-%d %H:%M:%S") }}</td><td>{{ c.freq_hz|khz }}</td><td>{{ c.errors }} ({{ (c.error_rate * 100)|num(0) }}%)</td><td>{{ c.length }}</td><td>{{ "yes" if c.complete else "no" }}</td><td>{{ c.end_reason }}</td><td>{{ c.snr_db|num }} dB</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

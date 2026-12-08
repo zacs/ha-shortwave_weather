@@ -177,9 +177,24 @@ def _load(path: str, mtime: float) -> dict:
         return json.load(f)
 
 
+_cache_file: str | None = None
+
+
+def set_cache_dir(data_dir: str | None) -> None:
+    """Use `<data_dir>/cache/wefax_stations.json` (the optional online refresh)
+    in preference to the bundled table when it exists."""
+    global _cache_file
+    _cache_file = os.path.join(data_dir, "cache", "wefax_stations.json") if data_dir else None
+
+
+def cache_file() -> str | None:
+    return _cache_file
+
+
 def load_table(path: str | None = None) -> dict:
-    """The bundled table, or a refreshed one at `path` if it exists."""
-    for p in ([path] if path else []) + [DATA_FILE]:
+    """A table at `path`, else the refreshed cache, else the bundled table."""
+    cands = [p for p in (path, _cache_file) if p and os.path.exists(p)]
+    for p in cands + [DATA_FILE]:
         try:
             return _load(p, os.path.getmtime(p))
         except (OSError, ValueError) as e:

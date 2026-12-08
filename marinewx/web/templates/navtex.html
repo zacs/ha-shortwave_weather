@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}NAVTEX{% endblock %}
+{% block content %}
+<h2>NAVTEX messages</h2>
+<form method="get" action="/navtex" class="filters">
+  <label>Station
+    <select name="station">
+      <option value="">all</option>
+      {% for h in heard %}<option value="{{ h.letter }}" {% if h.letter == station %}selected{% endif %}>{{ h.letter }} {{ station_name(h.letter) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Type
+    <select name="type">
+      <option value="">all</option>
+      {% for k, v in subjects.items() %}<option value="{{ k }}" {% if k == mtype %}selected{% endif %}>{{ k }} {{ v }}</option>{% endfor %}
+    </select>
+  </label>
+  <label><input type="checkbox" name="fragments" value="1" {% if show_fragments %}checked{% endif %}> show fragments</label>
+  <button>Filter</button>
+</form>
+
+{% if not messages %}
+<p class="muted">No messages{% if station or mtype %} match the filter{% endif %}. NAVTEX is received during the configured stations' slots (see <a href="/status#schedule">Status</a>).</p>
+{% else %}
+<table class="list">
+  <thead><tr><th>Last heard</th><th>ID</th><th>Station</th><th>Type</th><th>First line</th><th>Errors</th><th>Copies</th></tr></thead>
+  <tbody>
+  {% for m in messages %}
+  <tr>
+    <td><a href="/navtex/{{ m.id }}">{{ m.last_heard|dt("%m-%d %H:%M") }}</a></td>
+    <td class="mono"><a href="/navtex/{{ m.id }}">{{ m.b1 }}{{ m.b2 }}{{ m.serial }}</a></td>
+    <td>{{ m.b1 }} {{ station_name(m.b1) }}</td>
+    <td>{{ subjects.get(m.b2, m.b2) }}</td>
+    <td class="mono">{{ m.first_line }}</td>
+    <td>{{ (m.error_rate * 100)|num(0) }}%{% if not m.complete %} <span class="badge">incomplete</span>{% endif %}</td>
+    <td>{{ m.copies }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="pager">{% if page > 1 %}<a href="?station={{ station }}&type={{ mtype }}&page={{ page - 1 }}">← newer</a>{% endif %}
+{% if messages|length == 100 %}<a href="?station={{ station }}&type={{ mtype }}&page={{ page + 1 }}">older →</a>{% endif %}</p>
+{% endif %}
+
+{% if show_fragments %}
+<h3>Fragments <small>(text heard without a valid header)</small></h3>
+{% if not fragments %}<p class="muted">None.</p>{% endif %}
+{% for f in fragments %}
+<div class="fragment"><p class="meta">{{ f.heard_at|dt }} · {{ f.freq_hz|khz }} · {{ (f.error_rate * 100)|num(0) }}% errors · {{ f.end_reason }}</p><pre>{{ f.text }}</pre></div>
+{% endfor %}
+{% endif %}
+
+<h3>Stations heard</h3>
+{% if not heard %}<p class="muted">None yet.</p>{% else %}
+<table class="list">
+  <thead><tr><th>B1</th><th>Name</th><th>First heard</th><th>Last heard</th><th>Messages</th></tr></thead>
+  {% for h in heard %}
+  <tr><td class="mono">{{ h.letter }}</td><td>{{ station_name(h.letter) or "(not in the bundled table)" }}</td><td>{{ h.first_heard|dt }}</td><td>{{ h.last_heard|dt }} ({{ h.last_heard|ago }})</td><td>{{ h.msg_count }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -252,7 +252,7 @@ SETTINGS: list[Setting] = [
             "Which service wins when the schedule rules don't settle it.", widget="select",
             choices=("navtex", "wefax")),
     Setting("TZ", "General", "UTC", p_str(64), "Display time zone only; everything is stored in UTC."),
-    Setting("LOG_LEVEL", "General", "INFO", p_choice("debug", "info", "warning", "error"),
+    Setting("LOG_LEVEL", "General", "info", p_choice("debug", "info", "warning", "error"),
             "Log level.", widget="select", choices=("debug", "info", "warning", "error")),
     Setting("WEB_USERNAME", "General", "", p_str(100), "Basic-auth user name (empty = no auth)."),
     Setting("WEB_PASSWORD", "General", "", p_str(200), "Basic-auth password.", secret=True, widget="password"),

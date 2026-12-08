@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ img.product or "Fax image" }}{% endblock %}
+{% block content %}
+<p class="pager">
+  {% if next %}<a href="/image/{{ next }}">← newer</a>{% endif %}
+  <a href="/">all images</a>
+  {% if prev %}<a href="/image/{{ prev }}">older →</a>{% endif %}
+</p>
+<h2>{{ img.product or "Unknown product" }}</h2>
+<p class="meta">{{ img.started_at|dt }} · {{ img.freq_hz|khz }}{% if img.station_name %} · {{ img.station_name }}{% endif %}{% if img.partial %} · <span class="badge">partial: {{ img.end_reason }}</span>{% endif %}</p>
+<a href="{{ img.url }}"><img class="full" src="{{ img.url }}" alt="{{ img.product or 'Fax image' }}"></a>
+<table class="kv">
+  <tr><th>Started</th><td>{{ img.started_at|dt("%Y-%m-%d %H:%M:%S") }}</td></tr>
+  <tr><th>Ended</th><td>{{ img.ended_at|dt("%Y-%m-%d %H:%M:%S") }}{% if img.ended_at %} ({{ (img.ended_at - img.started_at)|span }}){% endif %}</td></tr>
+  <tr><th>Frequency (assigned)</th><td>{{ img.freq_hz|khz }}</td></tr>
+  <tr><th>Station</th><td>{{ img.station or "—" }} {{ img.station_name or "" }}</td></tr>
+  <tr><th>Mode</th><td>{{ img.lpm }} LPM, IOC {{ img.ioc }}</td></tr>
+  <tr><th>Size</th><td>{{ img.width }} × {{ img.height }} px</td></tr>
+  <tr><th>Quality</th><td>{{ img.quality|num(0) }} / 100</td></tr>
+  <tr><th>SNR</th><td>{{ img.snr_db|num }} dB</td></tr>
+  <tr><th>Ended by</th><td>{{ img.end_reason }}</td></tr>
+  <tr><th>Clock error (phasing)</th><td>{{ img.clock_ppm_measured|num(1) }} ppm</td></tr>
+  <tr><th>Slant refinement</th><td>{% if img.slant_applied %}applied ({{ img.slant_px_per_line }} px/line){% elif img.postprocessed %}not needed{% else %}—{% endif %}</td></tr>
+</table>
+<details><summary>All metadata</summary>
+<table class="kv small">
+{% for k, v in extra.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+</table>
+</details>
+<p><a href="{{ img.url }}" download="{{ img.id }}.png">Download PNG</a></p>
+{% endblock %}

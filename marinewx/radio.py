@@ -9,7 +9,6 @@ and repeated failed opens trigger a USB reset.
 
 from __future__ import annotations
 
-import io
 import logging
 import os
 import queue
@@ -25,6 +24,7 @@ from .navtex.receiver import NavtexReceiver
 from .plan import HALF_BW_HZ, Plan, Target, pack
 from .sdr.sources import NoDevice, SourceError, make_source
 from .storage.files import DiskGuard, atomic_write_bytes, atomic_write_json
+from .storage.png import png_bytes
 from .wefax import schedule as wefax_schedule
 from .wefax.decoder import WefaxDecoder, WefaxParams
 
@@ -40,13 +40,6 @@ BACKOFF_MAX_S = 60.0
 def image_id(started_at: float, freq_hz: float) -> str:
     khz = f"{freq_hz / 1000:.1f}".rstrip("0").rstrip(".").replace(".", "p")
     return iso(started_at).replace("-", "").replace(":", "") + f"_{khz}k"
-
-
-def png_bytes(pixels: np.ndarray) -> bytes:
-    from PIL import Image
-    buf = io.BytesIO()
-    Image.fromarray(np.ascontiguousarray(pixels, dtype=np.uint8), "L").save(buf, "PNG")
-    return buf.getvalue()
 
 
 class ImageSink:
@@ -219,12 +212,44 @@ class ChannelRunner:
             ds = self.decoder.status()
         except Exception as e:
             ds = {"error": str(e)}
-        return {"id": self.id, "service": self.service, "freq_hz": self.freq_hz,
+        if self.disabled:
+            activity = "paused after errors"
+        elif self.service == "wefax":
+            activity = str(ds.get("state", "?")) + (f", {ds['lines']} lines" if ds.get("lines") else "")
+        else:
+            activity = (f"receiving {ds['receiving']}" if ds.get("receiving")
+                        else "locked" if ds.get("locked") else "searching")
+        return {"id": self.id, "activity": activity, "service": self.service, "freq_hz": self.freq_hz,
                 "offset_hz": round(self.freq_hz - self.plan.center_hz), "fs": self.channel.fs_out,
                 "snr_db": None if self.meter.snr_db is None else round(self.meter.snr_db, 1),
                 "level_db": None if self.meter.level_db is None else round(self.meter.level_db, 1),
                 "busy": self.busy, "disabled": self.disabled, "last_error": self.last_error,
                 "crashes_10min": len(self.crashes), "decoder": ds}
+
+
+class BandSpectrum:
+    """Averaged spectrum of the whole capture band, for /status (measuring the
+    usable bandwidth and spotting the DC spike). One Welch estimate every few
+    seconds from the chunk at hand."""
+
+    def __init__(self, nfft: int = 1024, bins: int = 256, interval_s: float = 2.0) -> None:
+        self.nfft = nfft
+        self.bins = bins
+        self.interval_s = interval_s
+        self.win = np.hanning(nfft).astype(np.float32)
+        self.last = -1e9
+        self.result: dict | None = None
+
+    def maybe_update(self, x: np.ndarray, plan: Plan, now: float) -> None:
+        if now - self.last < self.interval_s or len(x) < self.nfft:
+            return
+        self.last = now
+        n = min(len(x) // self.nfft, 16)
+        seg = x[: n * self.nfft].reshape(n, self.nfft) * self.win
+        p = np.fft.fftshift((np.abs(np.fft.fft(seg, axis=1)) ** 2).mean(axis=0))
+        p = p.reshape(self.bins, -1).mean(axis=1)
+        self.result = {"center_hz": plan.center_hz, "rate": plan.sample_rate,
+                       "db": [round(float(v), 1) for v in 10 * np.log10(np.maximum(p, 1e-20))]}
 
 
 class RadioWorker:
@@ -253,6 +278,7 @@ class RadioWorker:
         self.shutdown = False
         self.events_dropped = 0
         self.restarts = 0
+        self.band = BandSpectrum()
 
     # ------------------------------------------------------------ events
     def emit(self, ev: dict, important: bool = False) -> None:
@@ -367,6 +393,7 @@ class RadioWorker:
         self.running = False
         self.plan = None
         self.stream_since = None
+        self.band.result = None
         delay = self.cfg.USB_RELEASE_DELAY_S if getattr(self.source, "kind", "") == "airspyhf" else 0.0
         if delay and not self.shutdown:
             time.sleep(delay)  # let the device be released before the next open
@@ -424,6 +451,10 @@ class RadioWorker:
             if x is not None and len(x):
                 for ch in self.channels:
                     ch.process(x, t_end)
+                try:
+                    self.band.maybe_update(x, self.plan, self.clock.monotonic())
+                except Exception:
+                    log.exception("band spectrum failed")
             if self.running:
                 self._watchdog()
         else:
@@ -450,6 +481,7 @@ class RadioWorker:
                 "channels": [c.status() for c in self.channels], "busy": self.busy(), "source": src,
                 "device": self.device, "fails": self.fails, "total_failures": self.total_failures,
                 "usb_resets": self.usb_resets, "restarts": self.restarts, "events_dropped": self.events_dropped,
+                "band": self.band.result,
                 "disk": self.disk.usage(), "mono": self.clock.monotonic(), "time": self.clock.time()}
 
     def close(self) -> None:
@@ -459,12 +491,54 @@ class RadioWorker:
 
 
 # ------------------------------------------------------------------ process entry
+def flush_queue(q, timeout_s: float = 5.0) -> None:
+    """Send what is still buffered (e.g. a partial image saved at shutdown), but
+    never hang on exit if nobody reads the queue any more."""
+    import threading
+    try:
+        q.close()
+    except Exception:
+        return
+    t = threading.Thread(target=q.join_thread, daemon=True)
+    t.start()
+    t.join(timeout_s)
+    if t.is_alive():
+        q.cancel_join_thread()
+
+
+class _EventLogHandler(logging.Handler):
+    """Forward WARNING+ records to the supervisor (for "recent errors" on /status)."""
+
+    def __init__(self, q) -> None:
+        super().__init__(logging.WARNING)
+        self.q = q
+        from .logutil import OneLineRedactingFormatter
+        self.setFormatter(OneLineRedactingFormatter())
+        self.window = -1e9
+        self.count = 0
+
+    def emit(self, record: logging.LogRecord) -> None:
+        now = time.monotonic()
+        if now - self.window > 60:
+            self.window, self.count = now, 0
+        self.count += 1
+        if self.count > 20:  # a storm of warnings must not flood the event queue
+            return
+        try:
+            self.q.put_nowait({"type": "log", "level": record.levelname, "logger": record.name,
+                               "time": record.created, "message": self.format(record)})
+        except Exception:
+            pass
+
+
 def worker_main(cmd_q, evt_q, env: dict, data_dir: str) -> None:
     """Entry point of the radio worker process."""
     from .config import load_config
-    from .logutil import setup_logging
+    from .logutil import set_level, setup_logging
     cfg = load_config(env=env, data_dir=data_dir)
     setup_logging(cfg.LOG_LEVEL)
+    wefax_schedule.set_cache_dir(data_dir)
+    logging.getLogger().addHandler(_EventLogHandler(evt_q))
     stop = {"flag": False}
 
     def on_term(signum, frame):
@@ -498,7 +572,9 @@ def worker_main(cmd_q, evt_q, env: dict, data_dir: str) -> None:
                 if kind == "target":
                     w.set_target(Target(cmd["service"], tuple(cmd["freqs_hz"])))
                 elif kind == "config":
-                    w.set_config(load_config(env=cmd["env"], data_dir=data_dir))
+                    cfg = load_config(env=cmd["env"], data_dir=data_dir)
+                    set_level(cfg.LOG_LEVEL)
+                    w.set_config(cfg)
                 elif kind == "shutdown":
                     stop["flag"] = True
             if os.getppid() == 1 and env.get("MARINEWX_EXIT_WITH_PARENT", "1") == "1":
@@ -508,3 +584,4 @@ def worker_main(cmd_q, evt_q, env: dict, data_dir: str) -> None:
     finally:
         w.close()
         log.info("radio worker stopped")
+        flush_queue(evt_q)

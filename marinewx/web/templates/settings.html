@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h2>Settings</h2>
+<p class="muted">Values set in the compose file or environment override these and are read-only here. Changes apply at once (radio settings restart the capture).</p>
+<form method="post" action="/settings" class="settings" autocomplete="off">
+{% for sec in sections %}
+<fieldset id="{{ sec.name|lower|replace(' ', '-') }}">
+  <legend>{{ sec.name }}</legend>
+  {% for f in sec.fields %}
+  <div class="field{% if f.error %} has-error{% endif %}">
+    <label for="f-{{ f.name }}" class="name">{{ f.name }}</label>
+    <div class="input">
+    {% if f.secret %}
+      {% if f.env %}
+        <span class="badge">set in compose{% if f.is_set %} ✓{% endif %}</span>
+      {% else %}
+        <span class="secret-state">{% if f.is_set %}set ✓{% else %}not set{% endif %}</span>
+        <input id="f-{{ f.name }}" type="password" name="{{ f.name }}" value="" autocomplete="new-password" placeholder="{{ 'enter a new value to replace it' if f.is_set else 'enter a value' }}">
+        {% if f.is_set %}<label class="small"><input type="checkbox" name="clear_{{ f.name }}" value="1"> remove</label>{% endif %}
+      {% endif %}
+    {% elif f.env %}
+      <input id="f-{{ f.name }}" value="{{ f.value }}" disabled> <span class="badge">set in compose</span>
+    {% elif f.widget == "bool" %}
+      <input type="hidden" name="present_{{ f.name }}" value="1">
+      <input id="f-{{ f.name }}" type="checkbox" name="{{ f.name }}" value="true" {% if f.checked %}checked{% endif %}>
+    {% elif f.widget == "select" %}
+      <select id="f-{{ f.name }}" name="{{ f.name }}">
+        {% for c in f.choices %}<option value="{{ c }}" {% if c|string|lower == f.value|string|lower %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    {% elif f.widget == "textarea" %}
+      <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="2">{{ f.value }}</textarea>
+    {% else %}
+      <input id="f-{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}">
+    {% endif %}
+    <div class="help">{{ f.help }}{% if f.error %} <span class="error">{{ f.error }}</span>{% endif %}</div>
+    </div>
+  </div>
+  {% endfor %}
+</fieldset>
+{% endfor %}
+<p><button class="primary">Save settings</button></p>
+</form>
+
+<h2 id="ha">Home Assistant</h2>
+<table class="kv">
+{% for k, v in ha|dictsort %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+</table>
+<div class="actions">
+  <form method="post" action="/settings/ha-test" class="inline"><button>Test connection</button></form>
+  <form method="post" action="/settings/ha-image-entity" class="inline"><button>Create the fax image entity</button></form>
+</div>
+<details>
+  <summary>Create the image entity by hand</summary>
+  <p>In Home Assistant: <b>Settings → Devices &amp; services → Helpers → Create helper → Template → Image</b>. Name it <code>{{ cfg.HA_ENTITY_PREFIX }} fax</code> and use this URL template:</p>
+  <pre>{{ image_url_template }}</pre>
+  <p>Or in <code>configuration.yaml</code>:</p>
+  <pre>template:
+  - image:
+      - name: "{{ cfg.HA_ENTITY_PREFIX }} fax"
+        url: "{{ image_url_template }}"
+        verify_ssl: false</pre>
+  <p>Set <b>PUBLIC_BASE_URL</b> to this app's address as Home Assistant sees it (an IP address is safer than a <code>.local</code> name).</p>
+</details>
+{% endblock %}
