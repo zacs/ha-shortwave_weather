@@ -23,7 +23,7 @@ import jinja2
 from aiohttp import web
 
 from .. import __version__
-from ..config import BY_NAME, SECTIONS, SETTINGS, format_value
+from ..config import SECTIONS, SETTINGS, format_value
 from ..navtex import stations as navtex_stations
 from ..navtex.subjects import SUBJECTS
 from ..storage.images import safe_path

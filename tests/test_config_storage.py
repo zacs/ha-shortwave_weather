@@ -1,7 +1,6 @@
 import json
 import logging
 import os
-import sqlite3
 
 from marinewx import config as C
 from marinewx import logutil
