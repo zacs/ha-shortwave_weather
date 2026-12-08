@@ -72,6 +72,12 @@
   <button>Set override</button>
 </form>
 <p class="muted small">While the radio is on WEFAX, NAVTEX broadcasts outside the scheduled slots are missed.</p>
+{% if sc.next_fax %}
+<h3>Next fax broadcasts <small>({{ sc.fax_station }}, from its published schedule)</small></h3>
+<table>
+{% for b in sc.next_fax %}<tr><td class="mono">{{ b.at|dt("%H:%M") }}</td><td class="muted">{{ b.at|ago }}</td><td>{{ b.product }}</td></tr>
+{% endfor %}</table>
+{% endif %}
 
 <h3>NAVTEX slots followed</h3>
 <table class="list">

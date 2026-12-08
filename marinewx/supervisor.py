@@ -496,6 +496,8 @@ class App:
                                                  "until_iso": iso(ov["until"]), "force": ov["force"]},
                 "switches": [dict(s, at_iso=iso(s["at"])) for s in list(self.switches)[:20]],
                 "navtex_slots": self.scheduler.navtex_slots(),
+                "fax_station": self.cfg.WEFAX_STATION,
+                "next_fax": self._next_fax(),
             },
             "live": list(self.live.values()),
             "storage": {"disk": self.disk.usage(), "images": n_images, "db_recoveries": self.db.recoveries,
@@ -507,6 +509,16 @@ class App:
             "recent_errors": list(self.recent.items)[-20:][::-1],
             "schedule_update": self.last_schedule_update,
         }
+
+    def _next_fax(self) -> list[dict]:
+        if self.cfg.MODE == "navtex":
+            return []
+        try:
+            return wefax_schedule.next_broadcasts(wefax_schedule.load_table(), self.cfg.WEFAX_STATION,
+                                                  self.clock.time())
+        except Exception as e:  # a bad schedule file must not break /status
+            log.warning("WEFAX schedule unavailable: %s", e)
+            return []
 
     def ha_summary(self) -> dict:
         rs = self.radio_status if self.radio_fresh() else {}

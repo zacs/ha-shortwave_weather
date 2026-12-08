@@ -98,3 +98,17 @@ def test_navtex_slot_precedence():
 def test_tables_are_valid_json_files():
     for n in ("wefax_stations.json", "navtex_stations.json"):
         json.load(open(os.path.join(ROOT, "marinewx", "data", n)))
+
+
+def test_next_fax_broadcasts():
+    import calendar
+    from marinewx.wefax import schedule as S
+    table = S.load_table()
+    now = calendar.timegm((2026, 12, 8, 15, 0, 0))  # NMC: 1505 surface analysis part 1
+    nxt = S.next_broadcasts(table, "NMC", now, count=3)
+    assert [round((b["at"] - now) / 60) for b in nxt] == [5, 18, 31]
+    assert "SURFACE ANALYSIS" in nxt[0]["product"]
+    late = S.next_broadcasts(table, "NMC", calendar.timegm((2026, 12, 8, 23, 59, 0)), count=2)
+    assert late[0]["at"] == calendar.timegm((2026, 12, 8, 23, 56, 0))  # started 3 min ago: still listed
+    assert late[1]["at"] == calendar.timegm((2026, 12, 9, 1, 40, 0))  # then wraps to the next day
+    assert S.next_broadcasts(table, "NOSUCH", now) == []

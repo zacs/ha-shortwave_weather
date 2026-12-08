@@ -247,6 +247,25 @@ def label_for(table: dict, station_id: str | None, freq_khz: float, minute_of_da
     return best[1]["product"], st
 
 
+def next_broadcasts(table: dict, station_id: str | None, now: float, count: int = 6) -> list[dict]:
+    """The station's next scheduled products from `now` (UTC epoch seconds),
+    including one that started in the last few minutes."""
+    st = find_station(table, station_id)
+    if st is None:
+        return []
+    day0 = now - now % 86400
+    entries = sorted(st.get("schedule", []), key=lambda e: e["minute"])
+    out: list[dict] = []
+    for day in (0, 1):
+        for e in entries:
+            t = day0 + day * 86400 + e["minute"] * 60
+            if t >= now - 180:
+                out.append({"at": t, "product": e["product"]})
+                if len(out) >= count:
+                    return out
+    return out
+
+
 def station_frequencies_now(station: dict, minute_of_day: int) -> list[float]:
     """Frequencies the station is on the air with at this minute."""
     out = []

@@ -110,6 +110,8 @@ def test_pages_api_and_images(tmp_path):
                  "/status/waterfall/x.png"):
         assert out[path][0] == 404, path
     assert out["/images/../../etc/passwd.png"][0] == 404
+    assert b"Next fax broadcasts" in out["/status"][1]  # NMC's published schedule
+    assert len(json.loads(out["/api/status"][1])["schedule"]["next_fax"]) == 6
     # HTML security headers; no secret anywhere
     h = out["/"][2]
     assert "default-src 'self'" in h["Content-Security-Policy"] and h["X-Content-Type-Options"] == "nosniff"

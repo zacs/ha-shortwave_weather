@@ -44,6 +44,14 @@ from NOAA is optional and off by default.
   process per image, with a hard timeout. A hang or crash there loses at most
   the refinement or the thumbnail. The raw image is already saved.
 
+**Events at exit.** A worker flushes its event queue before exiting (bounded
+to 5 s), and the supervisor's pump drains the queue before it stops, so the
+partial image saved at shutdown is still indexed and published.
+
+**Orphans.** The radio worker watches its parent pid and exits if it changes
+(the supervisor died). It compares with the pid it started with, not with 1:
+without `init: true` the supervisor itself is PID 1.
+
 Every worker is supervised: restart with backoff, a restart counter and a
 "recent errors" list. A crash loop (5 crashes in 10 minutes) disables the
 feature with a visible warning on `/status`. It is retried after a cool-down
@@ -133,7 +141,18 @@ One mixer and decimator per channel, all fed from the same IQ chunks:
   noise reference band inside the same channel (1.2–1.8 kHz from WEFAX centre,
   300–600 Hz from NAVTEX centre).
 
-CPU is measured by a test (`tests/test_cpu.py`) and shown on `/status`.
+CPU is measured by `tests/test_cpu.py`: the DSP for one plan costs under 1 %
+of a core at 192 kS/s and about 6 % for two faxes at 912 kS/s. The soak test
+measures the whole app at about 3 % of a core in real time, synthetic signal
+generation included.
+
+**Signal displays.** Each channel's spectrum meter produces a waterfall row
+about once a second. The supervisor keeps the last 300 rows per channel as
+float32 arrays and drops a channel's rows after an hour without new ones, so
+months of overrides on new frequencies don't grow memory. Every 2 s the radio
+worker also sends a 256-bin averaged spectrum of the whole capture band
+("Whole band" on `/status`), for measuring the usable bandwidth and finding
+the DC spike.
 
 ## Plans and the scheduler
 
@@ -205,9 +224,11 @@ products you care about reduces the gap.
   * *Endings*: a stop tone (≥ 2 s of 450 Hz); SNR below `MIN_SNR_DB` for
     `SIGNAL_LOSS_TIMEOUT_S` (signal lost: saved as partial); more than
     `MAX_IMAGE_MINUTES`; a capture stop or SDR unplug (saved as partial).
-* **Slant refinement** (post-processing, optional): median line-to-line shift
-  from cross-correlating lines 16 apart, applied as a sub-pixel shear only if it
-  is consistent.
+* **Slant refinement** (post-processing, optional): a projection-profile
+  search. The shear that makes the image's column means sharpest (most
+  high-pass energy) is the residual clock drift; vertical structure in charts
+  (borders, grid, legend boxes) is sharp only when de-sheared. It is applied
+  as a sub-pixel shear only when it clearly improves sharpness.
 * **Labels**: the receive start time and channel frequency are matched against
   the bundled schedule of the station that owns that frequency (±3 min).
   Anything else is labelled "Unknown product". There is no OCR.
@@ -240,12 +261,16 @@ products you care about reduces the gap.
   state reverts to letters. It is also forced to letters at `ZCZC`.
 * **Assembler**: `ZCZC`, `NNNN` and the header are matched in **code space**,
   independent of shift state. A header needs `ZCZC` with at most one error, a
-  valid B1 (A–X), B2 (A–Z) and B3B4 (digits), **and** a valid-character rate ≥
-  75 % over the last 20 characters. Without that gate, noise could produce
-  headers.
-  * A message ends at `NNNN`, a new `ZCZC`, signal loss (valid rate below 50 %
-    for 15 s), a capture stop or the size cap. The last three mark it
-    incomplete.
+  valid B1 (A–X), B2 (A–Z) and B3B4 (digits), **and** two gates: a
+  valid-character rate ≥ 75 % over the last 20 characters, and DX/RX
+  agreement (both copies valid and equal) on at least half of the last 12.
+  Random noise often makes valid 4-of-7 characters but almost never two
+  matching copies 35 bits apart, so noise never makes a header (tested over
+  30 minutes of noise).
+  * A message ends at `NNNN` (three of four, the fourth an error), a new
+    `ZCZC`, signal loss (15 s without an agreeing character; the text is cut
+    back to the last one), a capture stop or the size cap. All but the first
+    mark it incomplete.
   * Headerless text with a good valid rate becomes a *fragment*, hidden by
     default in the UI.
 * **Dedup**: the same B1B2B3B4 within `NAVTEX_DEDUP_HOURS` is one message. The
@@ -326,7 +351,11 @@ alternative.
   `/status`.
 * `HA_TOKEN` comes from the env var, `HA_TOKEN_FILE` (Docker secret) or the
   UI.
-* `SDR_SOURCE=airspyhf | file:/path?... | synthetic`.
+* `SDR_SOURCE=airspyhf | file:/path?... | synthetic`. A file is raw cf32 I/Q
+  or a WAV: two channels are I/Q, one channel is a receiver's USB audio
+  (`?dial_khz=`), turned into complex baseband by a quarter-rate shift and a
+  low-pass (audio f → RF dial + f). Files are memory-mapped and can't retune;
+  targets outside their band are reported as plan failures.
 
 ## Bundled station data (offline)
 
@@ -341,11 +370,37 @@ alternative.
   * *verified*: US stations, from the NWS page
     <https://www.weather.gov/marine/uscg_broadcasts>, read 2026-12-08. These
     times equal the IMO formula (letter index × 10 min, every 4 h).
-  * *unverified*: Canadian and other stations could not be fetched from an
-    official source in this build environment. They are commented out and
-    flagged, never presented as fact.
+  * *not bundled*: Canadian and other non-US stations could not be fetched
+    from an official source in this build environment (canada.ca unreachable,
+    NAVCEN refuses automated access). They are not in the table. Any letter
+    not in the table gets the IMO standard slot and is labelled *unverified*
+    on `/status`. The README lists the Canadian Pacific letters as a
+    commented-out, unverified example to confirm before use.
 
   `NAVTEX_SLOTS` overrides any station's times.
+
+## Docker
+
+* **Stages** (`Dockerfile`): `airspyhf` builds the library and tools from the
+  pinned commit; `base` is `debian:trixie-slim` with Python 3.13, numpy,
+  scipy, aiohttp, Jinja2 and Pillow **from Debian packages** (security
+  fixes arrive with a rebuild, no pip, no compiler in the image); `test` adds
+  pytest and the tests; `runtime` (the default target) adds the healthcheck.
+  The suite runs on Debian's versions (aiohttp 3.11, numpy 2.2, scipy 1.15,
+  Pillow 11), so no newer API is used.
+* **Root.** The container runs as root because libusb must open the device
+  node read-write and host nodes are root-owned without a udev rule. The
+  README documents a non-root setup with a udev rule and `group_add`.
+* **USB.** The whole `/dev/bus/usb` is mounted with `c 189:* rmw`: a replugged
+  or renumbered device appears under a new path, which a single-device mapping
+  would lose. `privileged: true` is the documented fallback.
+* **Health.** The HEALTHCHECK runs Python's urllib against `/healthz` (no curl
+  in the image). It stays healthy with no SDR.
+* **Tests.** `make test` builds the `test` target and runs the suite in it;
+  `make soak` runs `tests/soak.py` there for an hour: the real app as a
+  subprocess, plan switches through the override form, random SIGKILLs of the
+  radio worker and post-processing, and checks of memory, descriptors,
+  threads, zombies, web probes and a clean SIGTERM exit.
 
 ## Assumptions
 
