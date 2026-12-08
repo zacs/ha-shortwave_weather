@@ -16,6 +16,8 @@ import sys
 import time
 from collections import defaultdict, deque
 
+import numpy as np
+
 from . import __version__
 from .clock import Clock, iso
 from .config import load_config, save_ui_settings
@@ -37,6 +39,7 @@ PP_TIMEOUT_S = 120.0
 HEARTBEAT_STALE_S = 30.0
 STATUS_FRESH_S = 10.0
 WATERFALL_ROWS = 300
+WATERFALL_KEEP_S = 3600.0  # drop an idle channel's waterfall after this
 RETENTION_EVERY_S = 3600.0
 SCHEDULE_UPDATE_EVERY_S = 24 * 3600.0
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -235,7 +238,8 @@ class App:
             dq = self.waterfall.get(ev["channel"])
             if dq is None:
                 dq = self.waterfall[ev["channel"]] = deque(maxlen=WATERFALL_ROWS)
-            dq.append((ev["t"], ev["row"]))
+            # arrival time (a file source's sample time may be days old); float32 rows: ~0.5 KB each
+            dq.append((self.clock.time(), np.asarray(ev["row"], dtype=np.float32)))
         elif t == "image":
             self.live.pop(ev["meta"].get("channel"), None)
             self.counters["images_received"] += 1
@@ -395,8 +399,13 @@ class App:
         return res
 
     def _prune_live(self) -> None:
-        """Drop live-image entries (and files) no channel has touched for 10 min."""
+        """Drop live-image entries (and files) no channel has touched for 10 min,
+        and waterfalls of channels idle for an hour: every new frequency (an
+        override, a schedule change) would otherwise keep its rows for good."""
         now = self.clock.time()
+        for ch, dq in list(self.waterfall.items()):
+            if not dq or now - dq[-1][0] > WATERFALL_KEEP_S:
+                self.waterfall.pop(ch, None)
         for ch, meta in list(self.live.items()):
             if now - meta.get("updated_at", now) > 600:
                 self.live.pop(ch, None)

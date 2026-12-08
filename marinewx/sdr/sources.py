@@ -314,13 +314,110 @@ class AirspyHFSource:
 
 
 # ------------------------------------------------------------------ file
-class FileSource:
-    """Raw interleaved float32 I/Q (.cf32), as `airspyhf_rx -r file.cf32` writes it.
+WAV_MAX_UNMAPPED = 256 * 1024 * 1024  # 24-bit WAV can't be memory-mapped: read whole only up to this
 
-    Tuning comes from the options (`?center_khz=8672&rate=192000`), else from
-    `<file>.json` ({"center_hz": ..., "sample_rate": ...}), else from a name like
-    `..._<center>Hz_<rate>sps...`. Other options: `speed=max` (no real-time
-    pacing) and `loop=1`.
+
+class _Cf32Reader:
+    """Raw interleaved float32 I/Q."""
+    kind = "cf32"
+
+    def __init__(self, path: str) -> None:
+        self.f = open(path, "rb")
+
+    def read(self, n: int) -> np.ndarray:
+        data = self.f.read(n * 8)
+        return np.frombuffer(data[: len(data) // 8 * 8], dtype=np.float32).view(np.complex64).copy()
+
+    def rewind(self) -> None:
+        self.f.seek(0)
+
+    def close(self) -> None:
+        self.f.close()
+
+
+def read_wav(path: str):
+    """(rate, frames) of a PCM or float WAV, memory-mapped when possible."""
+    from scipy.io import wavfile
+    try:
+        try:
+            rate, data = wavfile.read(path, mmap=True)
+        except ValueError:  # e.g. 24-bit samples can't be mapped
+            if os.path.getsize(path) > WAV_MAX_UNMAPPED:
+                raise SourceError(f"{path}: this WAV format can't be streamed; convert it to 16-bit PCM") from None
+            rate, data = wavfile.read(path)
+    except SourceError:
+        raise
+    except Exception as e:
+        raise SourceError(f"{path}: not a readable WAV file ({type(e).__name__}: {e})") from None
+    if data.ndim == 1:
+        data = data[:, None]
+    return float(rate), data
+
+
+class _WavReader:
+    """WAV recordings. Two channels are I/Q (left = I, unless `swap_iq=1`).
+    One channel (or `audio=1`) is the audio of a receiver in USB mode: it is
+    turned into complex baseband by a quarter-rate shift and a low-pass, so an
+    audio tone at f Hz lands at RF dial + f, with the centre at dial + rate/4."""
+
+    def __init__(self, data: np.ndarray, rate: float, audio: bool, swap: bool) -> None:
+        from ..dsp.channelizer import FirDecimator, design_lowpass
+        self.data = data
+        self.pos = 0
+        self.audio = audio
+        self.swap = swap
+        self.kind = "wav-audio" if audio else "wav-iq"
+        dt = data.dtype
+        if dt.kind == "u":
+            self.offset, self.scale = 2.0 ** (dt.itemsize * 8 - 1), 2.0 ** -(dt.itemsize * 8 - 1)
+        elif dt.kind == "i":
+            self.offset, self.scale = 0.0, 2.0 ** -(dt.itemsize * 8 - 1)
+        else:
+            self.offset, self.scale = 0.0, 1.0
+        self.n = 0  # samples shifted so far (phase of the quarter-rate mixer)
+        if audio:
+            self.lpf = FirDecimator(design_lowpass(rate, 0.21 * rate, 0.27 * rate, 60.0), 1)
+
+    def read(self, n: int) -> np.ndarray:
+        blk = self.data[self.pos: self.pos + n]
+        self.pos += len(blk)
+        if not len(blk):
+            return np.zeros(0, dtype=np.complex64)
+        v = (np.asarray(blk, dtype=np.float32) - self.offset) * self.scale
+        if not self.audio:
+            i, q = (v[:, 1], v[:, 0]) if self.swap else (v[:, 0], v[:, 1] if v.shape[1] > 1 else 0 * v[:, 0])
+            x = np.empty(len(v), dtype=np.complex64)
+            x.real, x.imag = i, q
+            return x
+        rot = np.array([1, -1j, -1, 1j], dtype=np.complex64)  # exp(-j*pi/2*n): shift by -rate/4
+        x = v[:, 0] * rot[(self.n + np.arange(len(v))) % 4]
+        self.n = (self.n + len(v)) % 4
+        return self.lpf.process(x.astype(np.complex64))
+
+    def rewind(self) -> None:
+        self.pos = 0
+
+    def close(self) -> None:
+        self.data = None
+
+
+class FileSource:
+    """A recording, played back as if it were the radio. A file can't retune:
+    the scheduler's targets are fitted into its fixed band.
+
+    * `.cf32`: raw interleaved float32 I/Q, as `airspyhf_rx -r file.cf32`
+      writes it. Tuning comes from the options (`?center_khz=8672&rate=192000`),
+      else from `<file>.json` ({"center_hz": ..., "sample_rate": ...}), else
+      from a name like `..._<center>Hz_<rate>sps...`.
+    * `.wav` with two channels: I/Q. The rate comes from the header; the centre
+      from `?center_khz=`, `<file>.json` or a name containing `_<n>Hz` or
+      `_<n>kHz` (as SDR# and SDRuno name their recordings). `swap_iq=1` if I
+      and Q are the other way round.
+    * `.wav` with one channel (or `audio=1`): audio from a receiver in USB
+      mode. Needs the dial frequency: `?dial_khz=8680.1` (WEFAX: assigned
+      frequency − 1.9 kHz, so the fax is centred at 1900 Hz audio).
+
+    Other options: `speed=max` (no real-time pacing) and `loop=1`.
     """
     kind = "file"
 
@@ -332,33 +429,80 @@ class FileSource:
         self.loop = opts.get("loop") in ("1", "true", "yes")
         self.clock = clock
         self.opts = opts
+        self.is_wav = path.lower().endswith(".wav")
+        self.format = "wav" if self.is_wav else "cf32"
         try:
             self.center_hz, self.rate = self._tuning()
             self.error = None
         except SourceError as e:  # reported by probe(): a bad setting must not kill the worker
             self.center_hz, self.rate, self.error = 0.0, 0.0, str(e)
-        self.f = None
+        self.reader = None
         self.ended = False
         self.last_data_mono: float | None = None
         self.samples = 0
         self.t0_wall = 0.0
         self.t0_mono = 0.0
 
+    def _sidecar(self) -> dict | None:
+        side = self.path + ".json"
+        if os.path.exists(side):
+            try:
+                with open(side) as f:
+                    return json.load(f)
+            except (OSError, ValueError) as e:
+                raise SourceError(f"{side}: {e}") from None
+        return None
+
+    def _opt_hz(self, name: str) -> float | None:
+        if name + "_khz" not in self.opts:
+            return None
+        try:
+            return float(self.opts[name + "_khz"]) * 1000
+        except ValueError:
+            raise SourceError(f"bad file option {name}_khz={self.opts[name + '_khz']!r}") from None
+
     def _tuning(self) -> tuple[float, float]:
+        if self.is_wav:
+            return self._wav_tuning()
         if "center_khz" in self.opts and "rate" in self.opts:
             try:
                 return float(self.opts["center_khz"]) * 1000, float(self.opts["rate"])
             except ValueError as e:
                 raise SourceError(f"bad file options: {e}") from e
-        side = self.path + ".json"
-        if os.path.exists(side):
-            with open(side) as f:
-                m = json.load(f)
+        m = self._sidecar()
+        if m is not None:
             return float(m["center_hz"]), float(m["sample_rate"])
         m = re.search(r"_(\d+(?:\.\d+)?)Hz_(\d+)sps", os.path.basename(self.path))
         if m:
             return float(m.group(1)), float(m.group(2))
-        raise SourceError(f"{self.path}: no tuning metadata (add {os.path.basename(side)})")
+        raise SourceError(f"{self.path}: no tuning metadata (add {os.path.basename(self.path)}.json)")
+
+    def _wav_tuning(self) -> tuple[float, float]:
+        if not os.path.exists(self.path):
+            return 0.0, 0.0  # probe() reports the missing file
+        rate, data = read_wav(self.path)
+        self.channels = data.shape[1]
+        self.audio = self.channels == 1 or self.opts.get("audio") in ("1", "true", "yes")
+        del data
+        side = self._sidecar() or {}
+        if self.audio:
+            if rate < 8000:
+                raise SourceError(f"{self.path}: audio at {rate:g} Hz is too slow; record at 8 kHz or more")
+            dial = self._opt_hz("dial") or side.get("dial_hz")
+            if not dial:
+                raise SourceError(f"{self.path}: USB audio needs the dial frequency, e.g. ?dial_khz=8680.1")
+            self.format = "wav-audio"
+            return float(dial) + rate / 4, rate
+        self.format = "wav-iq"
+        center = self._opt_hz("center") or side.get("center_hz")
+        if not center:
+            name = os.path.basename(self.path)
+            m = re.search(r"_(\d+(?:\.\d+)?)(k?)Hz(?![a-z])", name, re.IGNORECASE)
+            if m:
+                center = float(m.group(1)) * (1000 if m.group(2).lower() == "k" else 1)
+        if not center:
+            raise SourceError(f"{self.path}: no centre frequency (add ?center_khz=… or a name like rec_518000Hz.wav)")
+        return float(center), rate
 
     def probe(self, timeout: float = 0) -> dict:
         if not os.path.exists(self.path):
@@ -372,11 +516,17 @@ class FileSource:
 
     @property
     def fixed_tuning(self) -> tuple[float, float] | None:
-        return None if self.error else (self.center_hz, self.rate)
+        return None if self.error or not self.rate else (self.center_hz, self.rate)
+
+    def _open(self):
+        if not self.is_wav:
+            return _Cf32Reader(self.path)
+        rate, data = read_wav(self.path)
+        return _WavReader(data, rate, self.audio, self.opts.get("swap_iq") in ("1", "true", "yes"))
 
     def start(self, plan: Plan) -> None:
         try:
-            self.f = open(self.path, "rb")
+            self.reader = self._open()
         except OSError as e:
             raise SourceError(str(e)) from e
         self.ended = False
@@ -385,7 +535,7 @@ class FileSource:
         self.t0_mono = self.clock.monotonic()
 
     def read(self, timeout: float):
-        if self.f is None or self.ended:
+        if self.reader is None or self.ended:
             time.sleep(min(timeout, 0.05))
             return None, None
         n = int(self.rate * 0.1)
@@ -396,14 +546,14 @@ class FileSource:
                 time.sleep(min(wait, timeout))
                 if due > self.clock.monotonic():
                     return None, None
-        data = self.f.read(n * 8)
-        if len(data) < 8:
+        x = self.reader.read(n)
+        if not len(x):
             if self.loop:
-                self.f.seek(0)
+                self.reader.rewind()
                 return None, None
             self.ended = True
             return None, None
-        x = sanitize(np.frombuffer(data[: len(data) // 8 * 8], dtype=np.float32).view(np.complex64).copy())
+        x = sanitize(x)
         self.samples += len(x)
         self.last_data_mono = self.clock.monotonic()
         return x, self.t0_wall + self.samples / self.rate
@@ -413,13 +563,13 @@ class FileSource:
         return False  # the end of a file is not a fault: it just stops delivering
 
     def stop(self) -> None:
-        if self.f:
-            self.f.close()
-        self.f = None
+        if self.reader:
+            self.reader.close()
+        self.reader = None
 
     def status(self) -> dict:
-        return {"kind": self.kind, "file": self.path, "center_hz": self.center_hz, "sample_rate": self.rate,
-                "ended": self.ended, "samples": self.samples}
+        return {"kind": self.kind, "file": self.path, "format": self.format, "center_hz": self.center_hz,
+                "sample_rate": self.rate, "ended": self.ended, "samples": self.samples}
 
 
 # ------------------------------------------------------------------ synthetic

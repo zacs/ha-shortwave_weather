@@ -260,7 +260,7 @@ SETTINGS: list[Setting] = [
             "Serve /latest.png and /images/*.png without auth (Home Assistant fetches them).", widget="bool"),
     # Radio
     Setting("SDR_SOURCE", "Radio", "airspyhf", p_sdr_source,
-            "airspyhf, synthetic, or file:/path.cf32?center_khz=…&rate=…"),
+            "airspyhf, synthetic, or file:/data/rec.cf32 | .wav (IQ, or USB audio with ?dial_khz=…); see README"),
     Setting("SDR_SERIAL", "Radio", "", p_serial, "Device serial (0x…) from airspyhf_info; empty = first found."),
     Setting("TUNE_OFFSET_HZ", "Radio", 10000, p_int(-100000, 100000),
             "Tune this far from the channel centre to keep channels off the DC spike.", widget="number"),

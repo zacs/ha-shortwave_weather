@@ -49,6 +49,7 @@ services:
 
       # -------------------------------------------------- Radio
       # SDR_SOURCE: airspyhf         # airspyhf | synthetic | file:/data/rec.cf32?center_khz=8672&rate=192000
+      #                              # | file:/data/iq_516000Hz.wav | file:/data/audio.wav?dial_khz=8680.1 (USB audio)
       # SDR_SERIAL: ""               # e.g. 0x3652A8C82A1B2C3D from `airspyhf_info`; empty = first found
       # TUNE_OFFSET_HZ: "10000"      # keep channels off the DC spike
       # CLOCK_PPM: "0.0"             # known SDR clock error; corrects WEFAX slant

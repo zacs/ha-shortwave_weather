@@ -458,3 +458,23 @@ def test_every_settings_select_shows_its_current_value(tmp_path):
         chosen = re.findall(r'<option value="([^"]+)" selected>', body)
         assert len(chosen) == 1, name
     assert dict((n, re.findall(r'value="([^"]+)" selected', b)[0]) for n, b in selects)["LOG_LEVEL"] == "info"
+
+
+def test_waterfalls_are_compact_and_idle_channels_are_dropped(tmp_path):
+    """Every new frequency (overrides, schedule changes) must not keep its
+    waterfall forever: months of use would grow memory without bound."""
+    app = make_app(tmp_path)
+    t0 = app.clock.time()
+    row = [-90.0 + i % 7 for i in range(128)]
+    for k in range(40):  # 40 different frequencies over time
+        app._on_event({"type": "waterfall", "channel": f"wefax-{4000 + k}", "t": 0.0, "row": row})
+    app._on_event({"type": "waterfall", "channel": "navtex-518", "t": 0.0, "row": row})
+    rows = app.waterfall["navtex-518"]
+    assert rows[-1][1].dtype == np.float32 and rows[-1][1].nbytes == 512
+    app.clock = FakeClock(start=t0 + 1800)
+    app._on_event({"type": "waterfall", "channel": "navtex-518", "t": 0.0, "row": row})
+    app._prune_live()
+    assert len(app.waterfall) == 41  # nothing idle for an hour yet
+    app.clock = FakeClock(start=t0 + 3700)
+    app._prune_live()
+    assert list(app.waterfall) == ["navtex-518"]  # still heard 30 min ago

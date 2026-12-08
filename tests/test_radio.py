@@ -461,6 +461,91 @@ def test_file_source_navtex_decode_through_worker(tmp_path):
         w.close()
 
 
+def _navtex_bits(serial=42):
+    return NE.transmission_bits([NE.message_text("W", "A", serial, NE.SAMPLE_BODIES[1])])
+
+
+def _decode_navtex_file(tmp_path, spec):
+    rec = Recorder()
+    w = RadioWorker(make_cfg(tmp_path, SDR_SOURCE=spec), str(tmp_path), rec)
+    w.set_target(Target("navtex", (518e3,)))
+    try:
+        assert run_until(w, lambda: rec.of("navtex"), 30, step=0.0), (w.state, w.state_detail)
+        return rec.of("navtex")[0]["record"], w
+    finally:
+        w.close()
+
+
+def test_wav_iq_recording(tmp_path):
+    """An SDR#-style IQ WAV: int16 stereo, centre in the name, rate in the header."""
+    from scipy.io import wavfile
+    fs = 48000.0
+    x, _ = NE.modulate(_navtex_bits(), NE.NavtexSignalSpec(fs=fs, carrier_offset_hz=2000.0, snr_db=15, seed=3))
+    x = x / np.max(np.abs(x)) * 0.5
+    p = tmp_path / "SDRSharp_20261208_034000Z_516000Hz_IQ.wav"
+    wavfile.write(p, int(fs), (np.stack([x.real, x.imag], axis=1) * 32767).astype(np.int16))
+    s = FileSource(f"file:{p}?speed=max", Clock())
+    assert s.fixed_tuning == (516000.0, fs) and s.format == "wav-iq"
+    r, w = _decode_navtex_file(tmp_path, f"file:{p}?speed=max")
+    assert (r["b1"], r["b2"], r["serial"]) == ("W", "A", "42") and r["errors"] == 0
+    # I and Q swapped is a mirror image: the tones come out on the wrong side
+    q = tmp_path / "swapped_516000Hz.wav"
+    wavfile.write(q, int(fs), (np.stack([x.imag, x.real], axis=1) * 32767).astype(np.int16))
+    r2, _ = _decode_navtex_file(tmp_path / "b", f"file:{q}?speed=max&swap_iq=1")
+    assert r2["errors"] == 0
+
+
+def test_wav_usb_audio_navtex_and_wefax(tmp_path):
+    """Receiver audio in USB mode: mono, the dial frequency in the options."""
+    from scipy.io import wavfile
+
+    from marinewx.wefax import encoder as WE
+    fs = 11025
+    x, _ = NE.modulate(_navtex_bits(7), NE.NavtexSignalSpec(fs=float(fs), carrier_offset_hz=1000.0, snr_db=15, seed=5))
+    audio = (x.real / np.max(np.abs(x.real)) * 0.5 * 32767).astype(np.int16)
+    p = tmp_path / "navtex_audio.wav"
+    wavfile.write(p, fs, audio)
+    s = FileSource(f"file:{p}?dial_khz=517", Clock())
+    assert s.format == "wav-audio" and s.fixed_tuning == (517000.0 + fs / 4, float(fs))
+    r, w = _decode_navtex_file(tmp_path, f"file:{p}?dial_khz=517&speed=max")
+    assert (r["b1"], r["serial"]) == ("W", "07") and r["errors"] == 0
+    with pytest.raises(SourceError, match="dial"):
+        FileSource(f"file:{p}", Clock()).probe()
+
+    # WEFAX: the dial is 1.9 kHz below the assigned frequency, the fax sits at 1900 Hz audio
+    img = WE.test_chart(height=120)
+    z, _ = WE.encode(img, WE.WefaxSignalSpec(fs=float(fs), carrier_offset_hz=1900.0, snr_db=25, lead_s=2.0))
+    q = tmp_path / "fax_audio.wav"
+    wavfile.write(q, fs, (z.real / np.max(np.abs(z.real)) * 0.5).astype(np.float32))
+    rec = Recorder()
+    w = RadioWorker(make_cfg(tmp_path / "fax", SDR_SOURCE=f"file:{q}?dial_khz=8680.1&speed=max"),
+                    str(tmp_path / "fax"), rec)
+    w.set_target(Target("wefax", (8682e3,)))
+    try:
+        assert run_until(w, lambda: rec.of("image"), 60, step=0.0), (w.state, w.state_detail)
+        meta = rec.of("image")[0]["meta"]
+        assert not meta["partial"] and meta["quality"] > 80, meta
+    finally:
+        w.close()
+
+
+def test_bad_wav_files_are_reported_not_fatal(tmp_path):
+    bad = tmp_path / "junk.wav"
+    bad.write_bytes(b"RIFF....not a wav")
+    with pytest.raises(SourceError, match="not a readable WAV"):
+        FileSource(f"file:{bad}", Clock()).probe()
+    from scipy.io import wavfile
+    nocentre = tmp_path / "iq.wav"
+    wavfile.write(nocentre, 48000, np.zeros((100, 2), dtype=np.int16))
+    with pytest.raises(SourceError, match="centre"):
+        FileSource(f"file:{nocentre}", Clock()).probe()
+    assert FileSource(f"file:{nocentre}?center_khz=516", Clock()).fixed_tuning == (516000.0, 48000.0)
+    slow = tmp_path / "slow.wav"
+    wavfile.write(slow, 4000, np.zeros(100, dtype=np.int16))
+    with pytest.raises(SourceError, match="too slow"):
+        FileSource(f"file:{slow}?dial_khz=517", Clock()).probe()
+
+
 def test_bad_file_setting_backs_off(tmp_path):
     q = tmp_path / "noname.cf32"
     q.write_bytes(b"")
