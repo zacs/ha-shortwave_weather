@@ -1,0 +1,317 @@
+{
+ "note": "NAVTEX transmits on 518 kHz (international, English). Each station letter (B1) has a 10-minute slot every 4 hours. US slots are verified against the NWS page; the slot for any other letter is the IMO standard allocation and is shown as unverified.",
+ "stations": [
+  {
+   "b1": "J",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Kodiak, Alaska (USCG)",
+   "slots": [
+    "0130",
+    "0530",
+    "0930",
+    "1330",
+    "1730",
+    "2130"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0130",
+    "0530",
+    "0930",
+    "1330",
+    "1730",
+    "2130"
+   ]
+  },
+  {
+   "b1": "X",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Kodiak, Alaska (USCG)",
+   "slots": [
+    "0350",
+    "0750",
+    "1150",
+    "1550",
+    "1950",
+    "2350"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0350",
+    "0750",
+    "1150",
+    "1550",
+    "1950",
+    "2350"
+   ]
+  },
+  {
+   "b1": "W",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Astoria, Oregon (USCG)",
+   "slots": [
+    "0340",
+    "0740",
+    "1140",
+    "1540",
+    "1940",
+    "2340"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0340",
+    "0740",
+    "1140",
+    "1540",
+    "1940",
+    "2340"
+   ]
+  },
+  {
+   "b1": "C",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "San Francisco, California (USCG)",
+   "slots": [
+    "0020",
+    "0420",
+    "0820",
+    "1220",
+    "1620",
+    "2020"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0020",
+    "0420",
+    "0820",
+    "1220",
+    "1620",
+    "2020"
+   ]
+  },
+  {
+   "b1": "Q",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Cambria, California (USCG)",
+   "slots": [
+    "0240",
+    "0640",
+    "1040",
+    "1440",
+    "1840",
+    "2240"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0240",
+    "0640",
+    "1040",
+    "1440",
+    "1840",
+    "2240"
+   ]
+  },
+  {
+   "b1": "V",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Guam, Marianas (USCG)",
+   "slots": [
+    "0330",
+    "0730",
+    "1130",
+    "1530",
+    "1930",
+    "2330"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0330",
+    "0730",
+    "1130",
+    "1530",
+    "1930",
+    "2330"
+   ]
+  },
+  {
+   "b1": "O",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Honolulu, Hawaii (USCG)",
+   "slots": [
+    "0220",
+    "0620",
+    "1020",
+    "1420",
+    "1820",
+    "2220"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0220",
+    "0620",
+    "1020",
+    "1420",
+    "1820",
+    "2220"
+   ]
+  },
+  {
+   "b1": "F",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Boston, Massachusetts (USCG)",
+   "slots": [
+    "0050",
+    "0450",
+    "0850",
+    "1250",
+    "1650",
+    "2050"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0050",
+    "0450",
+    "0850",
+    "1250",
+    "1650",
+    "2050"
+   ]
+  },
+  {
+   "b1": "N",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Portsmouth, Virginia (USCG)",
+   "slots": [
+    "0210",
+    "0610",
+    "1010",
+    "1410",
+    "1810",
+    "2210"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0210",
+    "0610",
+    "1010",
+    "1410",
+    "1810",
+    "2210"
+   ]
+  },
+  {
+   "b1": "E",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Charleston, South Carolina (USCG)",
+   "slots": [
+    "0040",
+    "0440",
+    "0840",
+    "1240",
+    "1640",
+    "2040"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0040",
+    "0440",
+    "0840",
+    "1240",
+    "1640",
+    "2040"
+   ]
+  },
+  {
+   "b1": "A",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "Miami, Florida (USCG)",
+   "slots": [
+    "0000",
+    "0400",
+    "0800",
+    "1200",
+    "1600",
+    "2000"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0000",
+    "0400",
+    "0800",
+    "1200",
+    "1600",
+    "2000"
+   ]
+  },
+  {
+   "b1": "R",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "San Juan, Puerto Rico (USCG)",
+   "slots": [
+    "0250",
+    "0650",
+    "1050",
+    "1450",
+    "1850",
+    "2250"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0250",
+    "0650",
+    "1050",
+    "1450",
+    "1850",
+    "2250"
+   ]
+  },
+  {
+   "b1": "G",
+   "duration_min": 10,
+   "freq_khz": 518.0,
+   "name": "New Orleans, Louisiana (USCG)",
+   "slots": [
+    "0100",
+    "0500",
+    "0900",
+    "1300",
+    "1700",
+    "2100"
+   ],
+   "source": "https://www.weather.gov/marine/uscg_broadcasts (retrieved 2026-12-08)",
+   "verified": true,
+   "weather_times": [
+    "0100",
+    "0500",
+    "0900",
+    "1300",
+    "1700",
+    "2100"
+   ]
+  }
+ ]
+}

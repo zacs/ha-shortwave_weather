@@ -1,0 +1,1585 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<title>Marine Weather Broadcasts from the USCG</title>
+<meta name="DC.title" content="Marine Weather Broadcasts from the USCG" />
+<meta name="DC.description" content="Marine weather broadcasts available from the United States Coast Guard" />
+<meta name="DC.creator" content="US Department of Commerce, NOAA, National Weather Service" />
+<meta name="DC.date.created" scheme="ISO8601" content="April 19th 2024 5:28 PM" />
+<meta name="DC.language" scheme="DCTERMS.RFC1766" content="EN-US" />
+<meta name="DC.keywords" content="marine weather,national weather service" />
+<meta name="DC.publisher" content="NOAA's National Weather Service" />
+<meta name="DC.contributor" content="National Weather Service" />
+<meta name="DC.rights" content="/disclaimer.php" />
+<meta name="rating" content="General" />
+<meta name="robots" content="index,follow" />
+
+
+        <link href="/css/weatherstyle.css" rel="stylesheet" type="text/css" />
+        <link href="/css/template.css" rel="stylesheet" type="text/css" />
+        <link href="/css/myfcst.css" rel="stylesheet" type="text/css" />
+        <link href="/css/ForecastSearch.css" rel="stylesheet" type="text/css" />
+        <link href="/css/pointforecast.css" rel="stylesheet" type="text/css" />
+        <link href="/css/jqueryui10_3_1custom/jquery-ui-1.10.3.custom.min.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript" src="/js/jquery-1.12.4.min.js"></script>
+        <script type="text/javascript" src="/js/jquery-migrate-1.4.1.js"></script>        <script type="text/javascript" src="/js/jquery-ui-1.10.3.custom.min.js"></script>        <script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>        <script type="text/javascript" src="/js/ForecastSearch.js"></script>        <script type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&sub-agency=NOAA&yt=true&pga4=G-736JJ6NL0V"></script>        <script type="text/javascript" src="/js/topNavMenu.js"></script>        <script type="text/javascript" src="/js/NidsESRI.js"></script>        <script type="text/javascript" src="/js/nwsexit.js"></script>
+
+
+        <link href="/css/widgets.css" rel="stylesheet" type="text/css" />
+        <link href="/css/colorbox/colorbox.css" rel="stylesheet" type="text/css" />
+
+        <script type="text/javascript" src="/js/jquery-1.12.4.min.js"></script>
+        <script type="text/javascript" src="/js/jquery-migrate-1.4.1.js"></script>
+        <script type="text/javascript" src="/js/jquery-ui-1.10.3.custom.min.js"></script>
+        <script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>
+        <script type="text/javascript" src="/js/ForecastSearch.js"></script>
+        <script type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&subagency=NOAA&pua=G-736JJ6NL0V"></script>	
+        <script type="text/javascript" src="/js/topNavMenu.js"></script>
+        <script type="text/javascript" src="/js/NidsESRI.js"></script>
+        <script type="text/javascript" src="/js/widgets.js"></script>
+        <script type="text/javascript" src="/js/jquery.cycle2.min.js"></script>
+        <script type="text/javascript" src="/js/jquery.colorbox-min.js"></script>
+        <script type="text/javascript" src="/js/nwsexit.js"></script>
+
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-736JJ6NL0V"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+            gtag('config', 'G-736JJ6NL0V');
+            gtag('config', 'UA-154017941-1');
+    </script>
+
+    </head>
+
+    <body>
+        <div class="header">
+    <div class="header-content">
+        <a href="https://www.weather.gov" class="header-nws"><img src="/bundles/templating/images/header/header.png" alt="National Weather Service"/></a>
+        <a href="http://www.commerce.gov" class="header-doc"><img src="/bundles/templating/images/header/header_doc.png" alt="United States Department of Commerce"/></a>
+        <a href="http://www.noaa.gov" class="header-noaa" title="National Oceanic and Atmospheric Administration"></a>
+    </div>
+    <div style="clear:both"></div>
+</div>
+<div class="header-shadow">
+    <div class="header-shadow-content"></div>
+</div>
+<script>
+    var domains = {
+        weather: "https://www.weather.gov",
+        forecast: "https://forecast.weather.gov",
+        airquality: "https://airquality.weather.gov",
+        aviation: "https://aviationweather.gov",
+        water: "https://water.weather.gov",
+        graphical: "https://graphical.weather.gov",
+        api: "https://api.weather.gov",
+        radar: "https://radar.weather.gov",
+        esriGeocode: "https://geocode.arcgis.com"
+    }
+</script>
+
+
+        <div class="center">
+
+            <div class="content">
+    <div class="topnav">
+        <ul id="topnav">
+            <li>
+                <script type="text/javascript">
+                    function goBack() {
+                        if (document.referrer.toLowerCase().indexOf("weather.gov") != -1) {
+                            history.back();
+                        } else {
+                            document.location.href = "https://www.weather.gov";
+                        }
+                    }
+                </script>
+                <div class="topMenuNavList home">
+                    <a href="#" onclick="goBack();">HOME</a>
+                </div>
+            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/forecastmaps/">FORECAST</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov">Local</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://digital.weather.gov">Graphical</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://aviationweather.gov">Aviation</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/marine/">Marine</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://water.noaa.gov">Rivers and Lakes</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.nhc.noaa.gov">Hurricanes</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.spc.noaa.gov">Severe Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/fire/">Fire Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://gml.noaa.gov/grad/solcalc/">Sunrise/Sunset</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.cpc.ncep.noaa.gov">Long Range Forecasts</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.cpc.ncep.noaa.gov">Climate Prediction</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.swpc.noaa.gov">Space Weather</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/wrh/climate">PAST WEATHER</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrh/climate">Past Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://gml.noaa.gov/grad/solcalc/">Astronomical Data</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.climate.gov/maps-data/dataset/past-weather-zip-code-data-table">Certified Weather Data</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/safety/">SAFETY</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/informationcenter">INFORMATION</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrn/wea">Wireless Emergency Alerts</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrn/">Weather-Ready Nation</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/owlie/publication_brochures">Brochures</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/coop/">Cooperative Observers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/briefing/">Daily Briefing</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/hazstat">Damage/Fatality/Injury Statistics</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="http://mag.ncep.noaa.gov">Forecast Models</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/gis/">GIS Data Portal</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/nwr">NOAA Weather Radio</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/publications/">Publications</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/skywarn/">SKYWARN Storm Spotters</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/stormready">StormReady</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/tsunamiready/">TsunamiReady</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/notification/">Service Change Notices</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/education/">EDUCATION</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/news">NEWS</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/search/">SEARCH</a>
+                    </div>
+                                            <div style="opacity: 0;" class="sub">
+                            <ul class="no-links">
+                            <li><!-- Begin search code -->
+                                <div id="site-search">
+                                    <form method="get" action="https://search.usa.gov/search" style="margin-bottom: 0; margin-top: 0;">
+                                        <input type="hidden" name="v:project" value="firstgov" />
+                                        <label for="query">Search For</label>
+                                        <input type="text" name="query" id="query" size="12" />
+                                        <input type="submit" value="Go" />
+                                        <p>
+                                            <input type="radio" name="affiliate" checked="checked" value="nws.noaa.gov" id="nws" />
+                                            <label for="nws" class="search-scope">NWS</label>
+                                            <input type="radio" name="affiliate" value="noaa.gov" id="noaa" />
+                                            <label for="noaa" class="search-scope">All NOAA</label>
+                                        </p>
+                                    </form>
+                                </div>
+                            </li>
+                            </ul>
+                        </div>
+                                    </li>
+                            <li class="last">
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/about/">ABOUT</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/about/">About NWS</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/organization">Organization</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://sites.google.com/a/noaa.gov/nws-insider/">For NWS Employees</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/ncep/">National Centers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.noaa.gov/nws-careers">Careers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/contact">Contact Us</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://forecast.weather.gov/glossary.php">Glossary</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/socialmedia">Social Media</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.noaa.gov/NWStransformation">NWS Transformation</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                    </ul>
+    </div>
+</div>
+
+
+            <div class="center-content">
+
+                
+                
+
+                <div class="full-width-border">
+                    <div class="partial-width-borderbottom">
+
+                        <!-- area for the myforecast widget and wwamap data -->
+
+                        <div class="div-full">    
+                        <div class="div-full breadcrumb">
+    <div class="sitename">
+        <p class="sitename-name">NOAA NWS Marine Weather Services</p>
+        <p class="sitename-class">National Program</p>
+    </div>
+    <div class="location">
+        <h1 class='location-pagetitle'>Marine Weather Broadcasts from the USCG</h1>
+        <div class='location-breadcrumb'>
+            <a href="https://www.weather.gov">Weather.gov</a>
+                                                &gt; <a href="https://www.weather.gov/marine">NOAA NWS Marine Weather Services</a>
+                                &gt; Marine Weather Broadcasts from the USCG
+                    </div>
+    </div>
+</div>
+
+                        <div class="div-full">
+    <div class="subMenuNav">
+        <ul id="subMenuNav">
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="/marine/forecast">Marine Text Forecasts</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="/marine/usamz"> Coastal/Great Lakes Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/wrdoffmz"> Offshore Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/hsmz"> High Seas Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/marinewxi"> Mobile Friendly - Low Bandwidth Marine Text Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/forecast"> Marine Text Forecast and Products - Complete Listing</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/point"> Point Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/textzones"> Marine Text Forecasts by Zone - Text Interface</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://weather.gov/marine/NOAAMarineSanctuary"> Forecasts for NOAA Marine Sanctuaries</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/tg/txtfiles"> Text Product File Server Data Files - File Structure Description for FTP</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="/marine/radiofax_charts">Radiofax Charts</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="/marine/radiofax_charts"> Marine Radiofax Charts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/fax_graph"> Weather Charts on the Internet</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/media/marine/rfax.pdf"> Worldwide Marine Radiofax Schedules</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/rfax_hardware"> Radiofax Hardware</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="http://www.weather.gov/nwsexit.php?url=https://www.youtube.com/watch?v=l1QyDVgclto&amp;list=WL"> WeatherFax - The Best Budget Weather Solution for Sailors</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/nwatlanticbrief"> Northwest Atlantic Weather Briefing Package</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/swatlanticbrief"> Gulf and Tropical Atlantic Weather Briefing Package</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/nepacificbrief"> Northeast Pacific Weather Briefing Package</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/sepacificbrief"> Southeast Pacific Weather Briefing Package</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/alaskabrief"> Alaska Weather Briefing Package</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/hawaiibrief"> Hawaii Weather Briefing Package</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="#">Observations</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="https://www.ndbc.noaa.gov/"> Buoy, C-MAN, Ship, Drifters, Gliders, HF Radar</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://tidesandcurrents.noaa.gov/ports.html"> PORTS, Physical Oceanographic Real-Time System</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://ioos.noaa.gov/about/regional-associations/"> Integrated Ocean Observing System (IOOS) Regional Associations</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.ncei.noaa.gov/products/coastal-water-temperature-guide"> Coastal Water Temperature Guide</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.ospo.noaa.gov/Products/ocean/sst/contour/"> Sea Surface Temperature</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://radar.weather.gov/"> NEXRAD Doppler RADAR</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.star.nesdis.noaa.gov/GOES/"> GOES Satellite Imagery and Products</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://manati.star.nesdis.noaa.gov/"> Ocean Surface Winds and Satellite Data</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://madis.ncep.noaa.gov/"> MADIS (Meteorological Assimilation Data Ingest System)</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/voluntary"> Voluntary Marine Observations</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://tidesandcurrents.noaa.gov/peakwaterlevels/"> Peak water level observations at NOS stations during past tropical cyclones</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="#">Dissemination</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="/marine/nws_dissemination"> NWS Dissemination Methods</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/uscg_broadcasts"> USCG Broadcasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/gmdss"> GMDSS</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/commercial_services"> Commercial Marine Services</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/nexrad"> Radar Product Distribution</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/wxsat"> NOAA Weather Satellites</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/noaatel"> Marine Forecasts Via Telephone Recordings</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="#">Graphic Products</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="http://www.wpc.ncep.noaa.gov/#page=ovw"> U.S. Weather Maps</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://digital.weather.gov/"> NDFD Graphical Forecasts</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/beach/"> Experimental Beach Forecast</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://nowcoast.noaa.gov/"> NOAA NowCoast</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="http://polar.ncep.noaa.gov/"> Model Guidance</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/greatlakes/"> Great Lakes Portal</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.nhc.noaa.gov/marine/forecast/enhanced_atlcfull.php"> Experimental Marine Graphical Composite Forecast maps - Tropical North Atlantic</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.nhc.noaa.gov/marine/forecast/enhanced_epacfull.php">  Experimental Marine Graphical Composite Forecast maps - Eastern North Pacific</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://tidesandcurrents.noaa.gov/ofs/tbofs/tbmcf.html"> Tampa Bay Marine Channel Forecast</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://tidesandcurrents.noaa.gov/ofs/ngofs2/mbmcf.html"> Mobile Bay Marine Channel Forecast</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="#">Get Products via Email</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="/marine/faq#3"> Get Marine Text and Graphic Products via Email</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="#">Important Information</a>
+                    </div>
+                                            <div class="sub">
+                            <ul>
+                                                                    <li>
+                                        <a href="/marine/blog"> News Headlines</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/media/marine/History.pdf"> History of NWS Marine Program</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://uscgboating.org/mobile/"> U.S. Coast Guard Mobile App</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="http://www.boatus.org/marine-communications/"> Marine Communications - BoatU.S. Foundation</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.boatus.org/study-guide/planning/weather"> Weather For Boaters - BoatU.S. Foundation</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="http://www.boatus.org/epirb/work/"> How EPIRBS Work - BoatU.S. Foundation</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.weather.gov/marine/faq#8"> Registering your EPIRB</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.safeboatingcouncil.org/saved-by-the-beacon"> Saved by the Beacon - Safe Boating Council</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="https://www.sarsat.noaa.gov/"> Search and Rescue Satellite Aided Tracking</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/ham"> Amateur Radio</a>
+                                    </li>
+                                                                    <li>
+                                        <a href="/marine/cwd"> Coastal Warning Display Program</a>
+                                    </li>
+                                                            </ul>
+                        </div>
+                                    </li>
+                            <li>
+                    <div class="subMenuNavList section-link">
+                        <a href="/marine/faq">FAQ</a>
+                    </div>
+                                    </li>
+                    </ul>
+    </div>
+</div>
+
+                        
+                        
+                        <div class="div-full">
+<div class="cms-content"><style type="text/css">th {
+		text-align: center;
+	}
+	sup {
+			 vertical-align: super;
+			 font-size: 0.84em;
+			 font-weight: bold;
+		}
+</style>
+<script>
+  $( function() {
+    $( "#accordion" ).accordion({collapsible : true, active : 'none', heightStyle: "content"});
+  } );
+</script>
+<div id="accordion">
+<h3>USCG Radiofax</h3>
+
+<div>
+<p>The NWS and USCG value&nbsp;reports from mariners of both poor AND good radio reception. Please note your location, equipment/software used, date(s), time(s), signal strength, etc. You can send an email with your reception report and request for a QSL card to the US Coast Guard&#39;s Central Communication Headquarters at:&nbsp;</p>
+
+<p><a href="mailto:COM-SMB-WATCH@uscg.mil">COM-SMB-WATCH@uscg.mil</a>&nbsp;</p>
+
+<p>Send comments about the charts to <a href="mailto:marine.weather@noaa.gov">marine.weather@noaa.gov</a>.</p>
+
+<p>The NWS radiofax program prepares high seas weather maps via four U.S. Coast Guard sites: Boston, New Orleans, Pt. Reyes, and Kodiak and the Defense Department transmitter site in Honolulu. These broadcasts are prepared by the <a href="https://ocean.weather.gov/">Ocean Prediction Center </a>, <a href="https://www.nhc.noaa.gov/marine/">National Hurricane Center</a>, <a href="https://www.weather.gov/hfo/marine">Honolulu Forecast Office.</a> and <a href="https://www.weather.gov/afg/marine">Anchorage Forecast Office.</a> You can also find limited satellite imagery, sea surface temperature maps and text forecasts.</p>
+
+<h2>Key Links:</h2>
+
+<ul>
+	<li><a href="http://www.vos.noaa.gov/">Voluntary Observing Ship (VOS):&nbsp;</a>All NWS marine forecasts rely heavily on voluntary meteorological observations</li>
+	<li><strong>U.S. Coast Guard broadcast schedules:</strong> Refer to <a href="https://msi.nga.mil/api/publications/download?key=16694477/SFH00000/Pub117bk.pdf&amp;type=view">NGA Publication 117</a></li>
+	<li><strong>The British Admiralty List of Radio Signals</strong>: <a href="https://www.admiralty.co.uk/publications/publications-and-reference-guides/admiralty-list-of-radio-signals">Reference for weather broadcast information</a></li>
+	<li><strong>Historic Weather and Satellite Data</strong><b>: </b><a href="https://www.ncdc.noaa.gov/">National Center for Environmental Information</a></li>
+	<li><strong><a href="http://www.vos.noaa.gov/MWL/dec_08/milibar_chart.shtml">500 MB charts info</a></strong>, article on 500 mb charts:</li>
+	<li><strong><a href="http://www.navcen.uscg.gov/?pageName=IIPHome">International Ice Patrol</a></strong> broadcasts radiofax charts from Boston sharing the same transmitters.</li>
+	<li><strong><a href="http://www.navcen.uscg.gov/?pageName=maritimeTelecomms">U.S. Coast Guard Maritime Telecommunications Information</a></strong></li>
+	<li><strong><a href="https://ocean.weather.gov/UsersGuide/UGprint.php">Radiofacsimile Charts User&#39;s Guide</a></strong>, NOAA National Ocean Service</li>
+	<li><strong>Marine Radiofacsimile History:</strong><b> Radiofax is approaching 100 years old!</b> The earliest broadcasts of weather maps via radiofacsimile appear to have been made in 1926 by American inventor Charles Francis Jenkins in a demonstration to the NAVY. Jenkins is often credited with the invention of the motion picture and later established the first U.S. TV station, W3XK in Wash D.C. and later, Wheaton, MD. RCA and the U.S. Weather Bureau conducted further tests and began cooperative efforts in 1930. While radiofacsimile has been used for everything from transmitting newspapers to wanted posters in the past, the broadcasting of marine weather charts is today the primary application. The Smithsonian offers an interesting video: <a href="http://www.weather.gov/nwsexit.php?url=https://www.youtube.com/watch?v=gTnRGkkFJj0">Founding Fragments - Radio Fax</a></li>
+</ul>
+
+<p>NWS radiofax products are available via the Internet (<a href="/marine/radiofax_charts">HTTP</a>, <a href="ftp://tgftp.nws.noaa.gov/fax">FTP</a> or <a href="https://www.weather.gov/media/marine/ftpmail.txt">E-mail</a>).&nbsp;</p>
+
+<table border="2" width="100%">
+	<tbody>
+		<tr>
+			<td colspan="6"><strong><span style="background-color:#ADD8E6;">Boston (NMF) 4235(0230-1039z), &nbsp;6340.5, &nbsp;9110,&nbsp;12750(1400-2239z)&nbsp;kHz Radiofax Broadcast</span></strong><span style="background-color:#ADD8E6;"> </span></td>
+		</tr>
+		<tr>
+			<td>Start Broadcast</td>
+			<td>0230Z</td>
+			<td>0745Z</td>
+			<td>1400Z</td>
+			<td>1720Z</td>
+			<td>1900Z</td>
+		</tr>
+		<tr>
+			<td>Broadcast Schedule</td>
+			<td>0243Z</td>
+			<td>&nbsp;</td>
+			<td>1405Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>International Ice Patrol (Seasonal, ~Feb- Sep)<br />
+			Call Letters NIK</td>
+			<td>0438Z</td>
+			<td>1039Z</td>
+			<td>1600Z</td>
+			<td>&nbsp;</td>
+			<td>2239Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="100%">
+	<tbody>
+		<tr>
+			<td colspan="5"><strong><span style="background-color:#ADD8E6;">New Orleans (NMG) 4317.9, &nbsp; 8503.9, &nbsp; 12789.9, &nbsp; 17146.4(1200-2045z) kHz Radiofax Broadcast</span></strong><span style="background-color:#ADD8E6;"> </span></td>
+		</tr>
+		<tr>
+			<td>Start Broadcast</td>
+			<td>0000Z</td>
+			<td>0600Z</td>
+			<td>1200Z</td>
+			<td>1800Z</td>
+		</tr>
+		<tr>
+			<td>Broadcast Schedule</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>2025Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="100%">
+	<tbody>
+		<tr>
+			<td colspan="5"><strong><span style="background-color:#ADD8E6;">Kodiak (NOJ) 2054, &nbsp; 4298, &nbsp; 8459, &nbsp; 12410.6 kHz&nbsp; &nbsp;Radiofax Broadcast</span></strong></td>
+		</tr>
+		<tr>
+			<td>Start Broadcast</td>
+			<td>0340Z</td>
+			<td>0950Z</td>
+			<td>1540Z</td>
+			<td>2150Z</td>
+		</tr>
+		<tr>
+			<td>Broadcast Schedule</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1727Z</td>
+			<td>&nbsp;</td>
+		</tr>
+		<!--
+		<TD COLSPAN="5">Note: All frequencies may be broadcast simultaneously at times</TD>
+		-->
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="100%">
+	<tbody>
+		<tr>
+			<td colspan="7"><strong><span style="background-color:#ADD8E6;">Pt.Reyes (NMC) 4346(0140-1608z), &nbsp; 8682, &nbsp; 12786, &nbsp; 17151.2, &nbsp; 22527(1840-2356z) kHz&nbsp;&nbsp;Radiofax Broadcast</span></strong></td>
+		</tr>
+		<tr>
+			<td>Start Broadcast</td>
+			<td>0140Z</td>
+			<td>0655Z</td>
+			<td>1120Z</td>
+			<td>1400Z</td>
+			<td>1840Z</td>
+			<td>2320Z</td>
+		</tr>
+		<tr>
+			<td>Broadcast Schedule</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1124Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>2324Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="100%">
+	<tbody>
+		<tr>
+			<td colspan="3"><strong><span style="background-color:#ADD8E6;">Honolulu (KVM70) 9982.5(0519-1556z), &nbsp; 11090, &nbsp; 16135(1719-0356z) kHz&nbsp;&nbsp;Radiofax Broadcast</span></strong></td>
+		</tr>
+		<tr>
+			<td>Start Broadcast</td>
+			<td>0519Z</td>
+			<td>1719Z</td>
+		</tr>
+		<tr>
+			<td>Broadcast Schedule</td>
+			<td>1300Z</td>
+			<td>0100Z</td>
+		</tr>
+		<tr>
+			<td colspan="3">(Note: DOD station, not USCG)</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<h3>USCG HF SITOR (NBDP)</h3>
+
+<div>
+<h2>National Weather Service Marine Products via U.S. Coast Guard HF SITOR</h2>
+
+<p>The U.S. Coast Guard broadcasts National Weather Service high seas forecasts and storm warnings from four high seas communication stations in the SITOR mode. These broadcasts are prepared cooperatively by the <a href="https://ocean.weather.gov/">Ocean Prediction Center </a>, <a href="https://www.nhc.noaa.gov/marine/">National Hurricane Center</a>, <a href="https://www.weather.gov/hfo/marine">Honolulu Forecast Office</a>. Offshore and coastal forecasts are available in areas such as Alaska. The <a href="http://www.uscg.mil/lantarea/iip/home.html">International Ice Patrol</a> also broadcasts from Boston sharing the same transmitters. See table below for station locations and schedules. Transmission range is dependent upon operating frequency, time of day and atmospheric conditions and can vary from only short distances to several thousand miles. Best reception can be achieved by proper selection of frequency and an adequate antenna system. Visit the <a href="http://www.navcen.uscg.gov/?pageName=maritimeTelecomms">U.S. Coast Guard Maritime Telecommunications Information webpage</a> for further information on U.S. Coast Guard telecommunications.</p>
+
+<p>Click <a href="/media/marine/audio/hfsitor.wav"> here </a>to listen to what a typical SITOR signal sounds like on the air.</p>
+
+<p>U.S. Coast Guard SITOR (Simplex Teletype Over Radio) text broadcasts are performed in mode B, FEC. SITOR is also known as Narrow Band Direct Printing (NBDP). SITOR/NBDP is an automated direct printing service similar to <a href="https://www.navcen.uscg.gov/?pageName=NAVTEX">NAVTEX</a>, but does not offer all of the same functionality such as avoiding repeated messages.</p>
+
+<p>Refer to <a href="https://msi.nga.mil/api/publications/download?key=16694477/SFH00000/Pub117bk.pdf&amp;type=view">NGA Publication 117</a>, which is updated through the Notice to Mariners, for the latest official listing of U.S. Coast Guard broadcast schedules. <a href="https://www.admiralty.co.uk/publications/publications-and-reference-guides/admiralty-list-of-radio-signals">The British Admiralty List of Radio Signals </a>, is an excellent reference source for weather broadcast information.</p>
+
+<p>All NWS marine forecasts rely heavily on the <a href="http://www.vos.noaa.gov/">Voluntary Observing Ship (VOS)</a> program for obtaining meteorological observations.</p>
+
+<p><a href="https://www.weather.gov/media/marine/uscgbroadcastlist.pdf">National Weather Service Products Recommended for Broadcast by the US Coast Guard</a></p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="3">Boston (NMF)<br />
+			HF SITOR (NBDP Broadcast Schedule)</th>
+		</tr>
+		<tr>
+			<td>6314, 8416.5, 12579 kHz</td>
+			<td>0140Z*</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>8416.5, 12579, 16806.5 kHz</td>
+			<td>&nbsp;</td>
+			<td>1630Z<span style="font-size: 11.2px;"><b>*</b></span></td>
+		</tr>
+		<tr>
+			<td colspan="3"><span style="font-size: 11.2px;">*</span>Includes ice from International Ice Patrol</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="3">Pt. Reyes (NMC)<br />
+			HF SITOR (NBDP Broadcast Schedule)</th>
+		</tr>
+		<tr>
+			<td>8416.5, 16806.5 kHz</td>
+			<td>0015Z</td>
+			<td>1730Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="5">Honolulu (NMO)<br />
+			HF SITOR (NBDP Broadcast Schedule)</th>
+		</tr>
+		<tr>
+			<td>8416.5, 12579, 22376 kHz</td>
+			<td>0130Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>2030Z</td>
+		</tr>
+		<tr>
+			<td>8416.5, 12579 kHz</td>
+			<td>&nbsp;</td>
+			<td>0730Z</td>
+			<td>1330Z</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="7">Guam (NRV)<br />
+			HF SITOR (NBDP Broadcast Schedule)</th>
+		</tr>
+		<tr>
+			<td>12579, 16806.5, 22376 kHz</td>
+			<td>0230Z</td>
+			<td>0500Z</td>
+			<td>0900Z</td>
+			<td>1500Z</td>
+			<td>1900Z</td>
+			<td>2315Z</td>
+		</tr>
+		<tr>
+			<td colspan="7">&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong>Assigned frequencies shown, for carrier frequencies subtract 1.7 kHz. Typically specialized marine communications equipment uses assigned SITOR frequencies while general purpose equipment uses carrier frequencies. Note that stations share common frequencies.</strong></p>
+</div>
+
+<h3>USCG HF Voice</h3>
+
+<div>
+<h2>National Weather Service Marine Products via U.S. Coast Guard HF Voice</h2>
+
+<p>Also see <a href="/marine/commercial_services">Commercial Maritime Coast Stations and Weather Nets</a></p>
+
+<p>The U.S. Coast Guard broadcasts National Weather Service high seas forecasts and storm warnings from six high seas communication stations. These broadcasts are prepared cooperatively by the <a href="https://ocean.weather.gov/">Ocean Prediction Center </a>, <a href="https://www.nhc.noaa.gov/marine/">National Hurricane Center</a>, <a href="https://www.weather.gov/hfo/marine">Honolulu Forecast Office</a>. Offshore and coastal forecasts are available in areas such as Alaska. See table below for station locations and schedules. Transmission range is dependent upon operating frequency, time of day and atmospheric conditions and can vary from only short distances to several thousand miles. Best reception can be achieved by proper selection of frequency and an adequate antenna system.</p>
+
+<p>U.S. Coast Guard HF voice broadcasts are performed in the upper sideband mode using a synthesized voice known as &quot;Iron Mike.&quot; This voice is very distinctive and serves as in aid in identifying and copying these weather broadcasts. Click <a href="/media/marine/audio/hfvoice.mp3" target="_blank"> here </a>to listen to a typical USCG HF voice broadcast by &quot;Iron Mike&quot;.</p>
+
+<p>Visit the <a href="http://www.navcen.uscg.gov/?pageName=maritimeTelecomms" target="_blank">U.S. Coast Guard Maritime Telecommunications Information webpage</a> for further information on U.S. Coast Guard telecommunications.</p>
+
+<p>A <a href="/marine/hfvprod" target="_blank">Listing of NWS Marine Products Broadcast via U.S. Coast Guard HF Voice </a> is available.</p>
+
+<p>For a complete listing of NWS marine text products (with links) visit the <a href="/marine/forecast" target="_blank">Marine Text Forecasts And Products Listing</a> webpage.</p>
+
+<p>Refer to <a href="https://msi.nga.mil/api/publications/download?key=16694477/SFH00000/Pub117bk.pdf&amp;type=view" target="_blank">NGA Publication 117</a>, which is updated through the Notice to Mariners, for the latest official listing of U.S. Coast Guard broadcast schedules. <a href="https://www.admiralty.co.uk/publications/publications-and-reference-guides/admiralty-list-of-radio-signals" target="_blank">The British Admiralty List of Radio Signals </a>, is an excellent reference source for weather broadcast information.</p>
+
+<p>All NWS marine forecasts rely heavily on the <a href="https://www.vos.noaa.gov/" target="_blank">Voluntary Observing Ship (VOS)</a> program for obtaining meteorological observations.</p>
+
+<p><a href="https://www.weather.gov/media/marine/uscgbroadcastlist.pdf">National Weather Service Products Recommended for Broadcast by the US Coast Guard</a></p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="7">Chesapeake (NMN)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>4426, 6501, 8764 kHz (USB)</td>
+			<td>0330Z<sup>1</sup>&nbsp;</td>
+			<td>0515Z<sup>2</sup></td>
+			<td>0930Z<sup>1</sup></td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>6501, 8764, 13089 kHz (USB)</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1115Z<sup>2</sup></td>
+			<td>1530Z<sup>1</sup></td>
+			<td>2130Z<sup>1</sup></td>
+			<td>2315Z<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>8764, 13089, 17314 kHz (USB)</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1715Z<sup>2</sup></td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td colspan="7">
+			<p><sup>1</sup> Offshore Forecasts, hurricane information</p>
+
+			<p><sup>2</sup> High seas Forecast, hurricane information</p>
+
+			<p>Broadcast of hurricane and other weather broadcasts from this station may on occasion be preempted, as the frequencies are shared with other USCG stations.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="9">New Orleans (NMG)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>4316, 8502, 12788 kHz (USB)</td>
+			<td>0330Z<sup>1</sup>&nbsp;</td>
+			<td>0515Z<sup>2</sup></td>
+			<td>0930Z<sup>1</sup></td>
+			<td>1115Z<sup>2</sup></td>
+			<td>1530Z<sup>1</sup></td>
+			<td>1715Z<sup>2</sup></td>
+			<td>2130Z<sup>1</sup></td>
+			<td>2315Z<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td colspan="9">
+			<p><sup>1</sup> Offshore Forecasts, hurricane information</p>
+
+			<p><sup>2</sup> Highseas Forecast, hurricane information</p>
+
+			<p>Broadcast of hurricane and other weather broadcasts from this station may on occasion be preempted, as the transmitters are shared with the radiofax broadcast.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="5">Pt. Reyes (NMC)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>4426, 8764, 13089 kHz (USB)</td>
+			<td>0430Z</td>
+			<td>1030Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>8764, 13089, 17314 kHz (USB)</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1630Z</td>
+			<td>2230Z</td>
+		</tr>
+		<tr>
+			<td colspan="5">
+			<p>Broadcast of hurricane and other weather broadcasts from this station may on occasion be preempted, as the frequencies are shared with other USCG stations, and the transmitters are shared with the radiofax broadcast.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="3">Kodiak (NOJ)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>6501 kHz (USB)</td>
+			<td>0203Z</td>
+			<td>1645Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="5">Honolulu (NMO)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>6501, 8764 kHz (USB)</td>
+			<td>&nbsp;</td>
+			<td>0600Z</td>
+			<td>1200Z</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>8764, 13089 kHz (USB)</td>
+			<td>0005Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>1800Z&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th colspan="5">Guam (NRV)<br />
+			HF Voice Broadcast Schedule</th>
+		</tr>
+		<tr>
+			<td>6501 kHz (USB)</td>
+			<td>&nbsp;</td>
+			<td>0930Z</td>
+			<td>1530Z</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>13089 kHz (USB)</td>
+			<td>0330Z</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>2130Z</td>
+		</tr>
+	</tbody>
+</table>
+
+<h5>HF voice broadcasts may be terminated if longer than the available broadcast period. This will most likely occur during the hurricane season when supplementary advisories are broadcast in addition to the routine forecasts.</h5>
+
+<h5>Carrier frequencies shown.&nbsp; HF voice broadcasts use a synthesized voice &quot;Iron Mike&quot;.</h5>
+
+<h5>ITU channel numbers as follows:<br />
+4426(#424), 6501(#601), 8764(#816), 13089(#1205), 17314(#1625)</h5>
+
+<h5>Note that stations share common frequencies.</h5>
+
+<p>&nbsp;</p>
+</div>
+
+<h3>USCG VHF Voice</h3>
+
+<div>
+<h2>National Weather Service Marine Products via&nbsp;USCG VHF Voice</h2>
+
+<p>Ch 16&nbsp;&nbsp;&nbsp; 156.8 MHz VHF FM (Calling/Announcement frequency)<br />
+Ch 22A 157.1 MHz VHF FM (Broadcast frequency)</p>
+
+<p>The U.S. Coast Guard broadcasts coastal forecasts and storm Warnings of interest to the mariner on VHF channel 22A following an initial announcement on VHF channel 16. These forecasts are produced by <a href="https://weather.gov/marine">local National Weather Service Forecast Offices</a><a href="https://www.weather.gov/marine/marine_map">.</a> The USCG VHF network provides near continuous coverage of coastal U.S., Great Lakes, Hawaii, and populated Alaska coastline. Typical coverage is 20 nautical miles offshore, but can be significantly greater. Visit the <a href="http://www.navcen.uscg.gov/?pageName=maritimeTelecomms">U.S. Coast Guard Maritime Telecommunications Information webpage</a> for further information on U.S. Coast Guard telecommunications including maps showing areas of VHF coverage and <a href="http://www.navcen.uscg.gov/?pageName=mtWatch">Rules Which Require Listening to your VHF Marine Radio</a>. See tables below for a listing of current broadcast schedules of U.S. Coast Guard Group stations performing VHF voice broadcasts.</p>
+
+<p>Click <a href="/media/marine/audio/vhfvoice.wav"> here </a>to listen to a typical USCG VHF broadcast.</p>
+
+<p>In areas where <a href="https://www.weather.gov/nwr/">NOAA Weather Radio</a> broadcasts provide complete overlapping coverage of the U.S. Coast Guard VHF network, the U.S. Coast Guard may elect to broadcast warnings only and not routinely broadcast NWS marine forecasts.</p>
+
+<p>Refer to <a href="https://msi.nga.mil/api/publications/download?key=16694477/SFH00000/Pub117bk.pdf&amp;type=view">NGA Publication 117</a>, which is updated through the Notice to Mariners, for the latest official listing of U.S. Coast Guard broadcast schedules. <a href="https://www.admiralty.co.uk/publications/publications-and-reference-guides/admiralty-list-of-radio-signals">The British Admiralty List of Radio Signals </a>, is an excellent reference source for weather broadcast information.</p>
+
+<p>All NWS marine forecasts rely heavily on the <a href="http://www.vos.noaa.gov/">Voluntary Observing Ship (VOS)</a> program for obtaining meteorological observations.</p>
+
+<p><a href="https://www.weather.gov/media/marine/uscgbroadcastlist.pdf">National Weather Service Products Recommended for Broadcast by the US Coast Guard</a></p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">First Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Northern New England</td>
+			<td>1105z, 2305z</td>
+		</tr>
+		<tr>
+			<td>Sector Boston</td>
+			<td>1035z, 2235z</td>
+		</tr>
+		<tr>
+			<td>Sector Southeastern New England</td>
+			<td>1005z, 2205z</td>
+		</tr>
+		<tr>
+			<td>Sector Long Island Sound</td>
+			<td>1120z, 2320z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Fifth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Delaware Bay</td>
+			<td>1103z, 2303z (Coastal)<br />
+			1235z, 0035z (Rivers)</td>
+		</tr>
+		<tr>
+			<td>Sector Baltimore</td>
+			<td>0130z, 1205z</td>
+		</tr>
+		<tr>
+			<td>Sector Hampton Roads</td>
+			<td>0230z, 1120z</td>
+		</tr>
+		<tr>
+			<td>Sector North Carolina</td>
+			<td>Warnings only</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Seventh Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Charleston</td>
+			<td>1200z, 2200z</td>
+		</tr>
+		<tr>
+			<td>Sector Jacksonville</td>
+			<td>Warnings only</td>
+		</tr>
+		<tr>
+			<td>Sector Miami</td>
+			<td>Warnings only</td>
+		</tr>
+		<tr>
+			<td>Sector Key West</td>
+			<td>1200z, 2200z</td>
+		</tr>
+		<tr>
+			<td>Sector San Juan</td>
+			<td>1210z, 2210z</td>
+		</tr>
+		<tr>
+			<td>Sector St. Petersburg</td>
+			<td>1300z, 2300z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Eighth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Ohio Valley</td>
+			<td>None</td>
+		</tr>
+		<tr>
+			<td>Sector Upper Mississippi River</td>
+			<td>None</td>
+		</tr>
+		<tr>
+			<td>Sector Lower Mississippi River</td>
+			<td>None</td>
+		</tr>
+		<tr>
+			<td>Sector Mobile</td>
+			<td>1020z, 1220z, 1620z, 2220z</td>
+		</tr>
+		<tr>
+			<td>Sector New Orleans</td>
+			<td>1035z, 1235z, 1635z, 2235z</td>
+		</tr>
+		<tr>
+			<td>Sector Houston-Galveston</td>
+			<td>1050z, 1250z, 1650z, 2250z</td>
+		</tr>
+		<tr>
+			<td>Sector Corpus Christi</td>
+			<td>1040z, 1240z, 1640z, 2240z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Ninth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Buffalo</td>
+			<td>0255z, 1455z</td>
+		</tr>
+		<tr>
+			<td>Sector Detroit</td>
+			<td>0135z, 1335z</td>
+		</tr>
+		<tr>
+			<td>Sector Lake Michigan</td>
+			<td>0255z, 1455z</td>
+		</tr>
+		<tr>
+			<td>Sector Sault Ste. Marie</td>
+			<td>0005z, 1205z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Eleventh Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Humboldt Bay</td>
+			<td>1615z, 2315z</td>
+		</tr>
+		<tr>
+			<td>Sector San Francisco</td>
+			<td>1630z, 1900z, 2130z(winter)</td>
+		</tr>
+		<tr>
+			<td>Sector Los Angeles/Long Beach</td>
+			<td>0200z, 1800z</td>
+		</tr>
+		<tr>
+			<td>Sector San Diego</td>
+			<td>0100z, 1700z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Thirteenth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Seattle</td>
+			<td>0630z, 1830z</td>
+		</tr>
+		<tr>
+			<td>Sector Columbia River</td>
+			<td>1745z</td>
+		</tr>
+		<tr>
+			<td>Sector North Bend</td>
+			<td>0603z, 1803z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Fourteenth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Honolulu</td>
+			<td>0500z, 1700z</td>
+		</tr>
+		<tr>
+			<td>Sector Guam</td>
+			<td>0900z, 2100z</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="2" width="75%">
+	<tbody>
+		<tr>
+			<th colspan="2">Seventeenth Coast Guard District<br />
+			VHF Voice Weather Broadcast CH 16/22A</th>
+		</tr>
+		<tr>
+			<td>Sector Juneau</td>
+			<td>None</td>
+		</tr>
+		<tr>
+			<td>Sector Anchorage</td>
+			<td>None</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p><a href="https://www.weather.gov/media/marine/uscgbroadcastlist.pdf">National Weather Service Products Recommended for Broadcast by the US Coast Guard</a></p>
+</div>
+
+<h3>NAVTEX Broadcast Schedule</h3>
+
+<div>
+<h2>&nbsp;</h2>
+
+<p>NAVTEX Broadcast Schedule (Station, Identifier and time of weather broadcast in UTC)&nbsp;</p>
+
+<table border="2" width="95%">
+	<tbody>
+		<tr>
+			<th>Station</th>
+			<th>Identifier</th>
+			<th>WX Broadcast Schedule (UTC)</th>
+		</tr>
+		<tr>
+			<td>Adak</td>
+			<td>X</td>
+			<td>(Broadcast no longer available)</td>
+		</tr>
+		<tr>
+			<td>Kodiak<sup>1</sup></td>
+			<td>J<br />
+			X</td>
+			<td>0130, 0530, 0930<sup>2</sup>, 1330, 1730, 2130<sup>2</sup><br />
+			0350, 0750, 1150<sup>2</sup>, 1550, 1950, 2350<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>Astoria</td>
+			<td>W</td>
+			<td>0340<sup>2</sup>, 0740, 1140, 1540<sup>2</sup>, 1940, 2340</td>
+		</tr>
+		<tr>
+			<td>San Francisco</td>
+			<td>C</td>
+			<td>0020, 0420<sup>2</sup>, 0820, 1220, 1620<sup>2</sup>, 2020</td>
+		</tr>
+		<tr>
+			<td>Cambria</td>
+			<td>Q</td>
+			<td>0240<sup>2</sup>, 0640, 1040, 1440<sup>2</sup>, 1840, 2240</td>
+		</tr>
+		<tr>
+			<td>Marianas</td>
+			<td>V</td>
+			<td>0330, 0730, 1130, 1530, 1930, 2330</td>
+		</tr>
+		<tr>
+			<td>Honolulu</td>
+			<td>O</td>
+			<td>0220, 0620, 1020<sup>2</sup>, 1420, 1820, 2220<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>Boston</td>
+			<td>F</td>
+			<td>0050, 0450, 0850<sup>2</sup>, 1250, 1650, 2050<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>Portsmouth</td>
+			<td>N</td>
+			<td>0210<sup>2</sup>, 0610, 1010, 1410<sup>2</sup>, 1810, 2210</td>
+		</tr>
+		<tr>
+			<td>Charleston</td>
+			<td>E</td>
+			<td>0040, 0440, 0840<sup>2</sup>, 1240, 1640, 2040<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>Miami</td>
+			<td>A</td>
+			<td>0000, 0400, 0800<sup>2</sup>, 1200, 1600, 2000<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td>San Juan</td>
+			<td>R</td>
+			<td>0250<sup>2</sup>, 0650, 1050, 1450<sup>2</sup>, 1850, 2250</td>
+		</tr>
+		<tr>
+			<td>New Orleans</td>
+			<td>G</td>
+			<td>0100, 0500, 0900<sup>2</sup>, 1300, 1700, 2100<sup>2</sup></td>
+		</tr>
+		<tr>
+			<td colspan="3">
+			<p>1. Kodiak also broadcasts weather forecasts during time slots initially allocated to Adak.</p>
+
+			<p>2. Routine weather forecasts are broadcast four times per day with these being the normal times when repeats of Notices to Mariners are broadcast in lieu of weather. Weather warnings may be broadcast at any time.</p>
+
+			<p>The U.S. Coast Guard may on occasion have to defer or shorten the broadcast of a scheduled weather forecast via NAVTEX to ensure delivery of more urgent navigational and safety warnings.</p>
+
+			<p>NAVTEX receivers must be programmed with proper NAVTEX station and subject identifiers in order to receive weather broadcasts.</p>
+
+			<p>U.S. NAVTEX broadcasts of weather forecasts containing a warning or a Dense Fog Advisory will be broadcast with a Subject Indicator of &quot;B&quot; vs. &quot;E&quot;, such that receipt cannot be suppressed on the user&#39;s equipment. Mariners are encouraged to include subject indicator &quot;E&quot; in programming their NAVTEX in order to receive routine weather forecasts as well as weather warnings via NAVTEX.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<div>&nbsp;</div>
+</div>
+</div>
+
+</div>
+</div>
+<div style="clear:both"></div>
+                        </div>
+  
+                    </div><!-- end of <div class="partial-width-borderbottom"> -->
+                </div><!-- <div class="full-width-border"> -->
+
+                <div class="partial-width-borderbottom feature-block">
+                    <!-- area for features, frontpage thumbs, and custom page -->
+                    
+                    
+                </div><!-- end of <div class="partial-width-borderbottom feature-block"> -->
+
+                <div class="full-width-first">
+                    
+                </div>
+
+
+                <div style="clear:both;"></div>
+
+            </div><!-- <div class="center-content"> -->
+
+        </div><!-- end of <div class="center"> -->
+
+        <!-- sitemap area -->
+        <div class="footer">
+            <style type="text/css">
+    .footer-column-head a:link, .footer-column-head a:visited {
+        color: #ED7A08;
+    }
+</style>
+<div class="footer-content">
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="/marine/forecast">Marine Forecasts</a>
+                        </span><br />
+                                                    <a href="/marine/hsmz">High Seas Forecasts</a><br />
+                                                    <a href="/marine/wrdoffmz">Offshore Forecasts</a><br />
+                                                    <a href="/marine/usamz">Coastal/Great Lakes Forecasts</a><br />
+                                            </p>
+                                    </div>
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="/marine/uscg_broadcasts">Radiofax Charts</a>
+                        </span><br />
+                                                    <a href="/marine/fax_graph">Weather Charts</a><br />
+                                                    <a href="/marine/rfax_hardware">Radiofax Hardware</a><br />
+                                                    <a href="/marine/radiofax_charts">Radiofax Charts</a><br />
+                                            </p>
+                                    </div>
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="#">Dissemination</a>
+                        </span><br />
+                                                    <a href="/marine/uscg_broadcasts">USCG Broadcasts</a><br />
+                                                    <a href="/marine/nws_dissemination">NWS Dissemination Methods</a><br />
+                                                    <a href="/marine/gmdss">Global Maritime Distress and Safety System</a><br />
+                                            </p>
+                                    </div>
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="marine/faq#3">Products Via Email</a>
+                        </span><br />
+                                            </p>
+                                    </div>
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="#">Items of Interest</a>
+                        </span><br />
+                                                    <a href="/marine/ham">Amateur Radio</a><br />
+                                                    <a href="/marine/blog">Latest News</a><br />
+                                                    <a href="/marine/cwd">Coastal Warning Display Program</a><br />
+                                            </p>
+                                    </div>
+            <div class="footer-column" style="padding:10px 10px;">
+                                                            <p>
+                        <span class="footer-column-head">
+                            <a href="/marine/mttservices">Program Information</a>
+                        </span><br />
+                                                    <a href="/safety">Safety</a><br />
+                                                    <a href="/marine/pub">Publications</a><br />
+                                                    <a href="/marine/feedback">Feedback</a><br />
+                                                    <a href="/marine/blog">Recent Updates</a><br />
+                                                    <a href="/marine/phone">Contacts</a><br />
+                                                    <a href="/marine/mttservices">About</a><br />
+                                                    <a href="/marine/mlinks">Links</a><br />
+                                            </p>
+                                    </div>
+    </div>
+
+        </div><!-- end of <div class="footer"> -->
+
+        <!-- legal footer area -->
+        <div class="footer-legal">
+            <div class="footer-legal">
+    <div class="footer-legal-content">
+
+        <div class="one-sixth-first" id="footer_legal_gov">
+            <a href="http://www.usa.gov"><img src="/bundles/templating/images/footer/usa_gov.png" alt="usa.gov" width="110" height="30" /></a>
+        </div>
+
+        <div class="one-half-first" id="footer_legal_info">
+            <p>
+                <a href="http://www.commerce.gov">US Dept of Commerce</a><br />
+                <a href="http://www.noaa.gov">National Oceanic and Atmospheric Administration</a><br />
+                <a href="https://www.weather.gov">National Weather Service</a><br />
+                NOAA NWS Marine Weather Services<br />                1325 East-West Hwy, 13th floor<br />
+                Communications Office<br />                Silver Spring, MD 20910
+                <br /><br />
+                <br /><a href="mailto:marine.weather@noaa.gov">Comments? Questions? Please Contact Us.</a>
+            </p>
+        </div>
+
+        <div class="one-third-last" id="footer_required_links">
+            <div class="div-half">
+                <a href="https://www.weather.gov/disclaimer">Disclaimer</a><br />
+                <a href="http://www.cio.noaa.gov/services_programs/info_quality.html">Information Quality</a><br />
+                <a href="https://www.weather.gov/help">Help</a><br />
+                <a href="/glossary">Glossary</a>
+            </div>
+
+            <div class="div-half">
+                <a href="https://www.weather.gov/privacy">Privacy Policy</a><br />
+                <a href="https://www.noaa.gov/foia-freedom-of-information-act">Freedom of Information Act (FOIA)</a><br />
+                <a href="https://www.weather.gov/about">About Us</a><br />
+                <a href="https://www.weather.gov/careers">Career Opportunities</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div><!-- end of <div class="footer-legal"> -->
+
+        <script type="text/javascript" src="//www.weather.gov/js/govshutdown.js"></script>
+    </body>
+</html>

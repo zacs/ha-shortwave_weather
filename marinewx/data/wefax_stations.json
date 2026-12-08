@@ -1,0 +1,5376 @@
+{
+ "note": "Frequencies are ASSIGNED (centre) frequencies unless noted; tune the receiver to them. A USB voice dial would read 1.9 kHz lower.",
+ "sources": [
+  "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)",
+  "NOAA https://tgftp.nws.noaa.gov/fax/hfak.txt (modified 2023-03-27)",
+  "NOAA https://tgftp.nws.noaa.gov/fax/hfreyes.txt (modified 2023-03-27)",
+  "NOAA https://tgftp.nws.noaa.gov/fax/hfhi.txt (modified 2023-03-27)",
+  "NOAA https://tgftp.nws.noaa.gov/fax/hfmarsh.txt (modified 2023-03-27)",
+  "NOAA https://tgftp.nws.noaa.gov/fax/hfgulf.txt (modified 2026-03-12)"
+ ],
+ "stations": [
+  {
+   "callsigns": [
+    "CBV",
+    "CBM"
+   ],
+   "frequencies": [
+    {
+     "khz": 4228.0,
+     "times": "all"
+    },
+    {
+     "khz": 8677.0,
+     "times": "all"
+    },
+    {
+     "khz": 17146.4,
+     "times": "all"
+    },
+    {
+     "khz": 4322.0,
+     "times": "all"
+    },
+    {
+     "khz": 8696.0,
+     "times": "all"
+    }
+   ],
+   "id": "CBV",
+   "name": "PUNTA ARENAS MAGALLANES, CHILE (CBM)",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 230,
+     "product": "48 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 245,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 660,
+     "product": "TEST CHART CBV CBM SCHEDULES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 675,
+     "product": "SURFACE CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 690,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 950,
+     "product": "TEST CHART CBV CBM SCHEDULES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 965,
+     "product": "12HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 980,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 990,
+     "product": "24 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1005,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1050,
+     "product": "SURFACE CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1065,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1155,
+     "product": "SURFACE CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1170,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1205,
+     "product": "SIGNIFICANT WAVE MAP FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1220,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1320,
+     "product": "36 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1335,
+     "product": "SURFACE CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1350,
+     "product": "WINDS BARB ISOTACHS FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1360,
+     "product": "36 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1375,
+     "product": "SURFACE CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1390,
+     "product": "48 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1390,
+     "product": "WINDS BARB ISOTACHS FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1405,
+     "product": "SATELLITE IMAGE"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "DDH3",
+    "DDK3",
+    "DDK6"
+   ],
+   "frequencies": [
+    {
+     "khz": 3855.0,
+     "times": "all"
+    },
+    {
+     "khz": 7880.0,
+     "times": "all"
+    },
+    {
+     "khz": 13882.5,
+     "times": "all"
+    }
+   ],
+   "id": "DDH3",
+   "name": "HAMBURG/PINNEBERG, GERMANY",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 270,
+     "product": "Surface Analysis North Atlantic, Europe"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 312,
+     "product": "36HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 325,
+     "product": "00.00"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 398,
+     "product": "Information of tropical storms, North Atlantic (during season only)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 411,
+     "product": "12HR, 24HR 500 hPa H+T, surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 424,
+     "product": "12HR, 24HR 850 hPa H+T, 700 hPa relative humidity"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 437,
+     "product": "Repetition chart 05.12 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 450,
+     "product": "48HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 463,
+     "product": "60HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 484,
+     "product": "84HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 497,
+     "product": "108HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 510,
+     "product": "24HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 522,
+     "product": "48HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 534,
+     "product": "72HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 546,
+     "product": "96HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 570,
+     "product": "36HR, 48HR 500 hPa H+T, surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 585,
+     "product": "Sea surface temperature North Sea"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 607,
+     "product": "Ice conditions chart Western Baltic Sea or special area if ice situation requires"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 629,
+     "product": "48HR wave prediction North Atlantic"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 650,
+     "product": "Surface Analysis North Atlantic, Europe"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 671,
+     "product": "36HR, 48HR 850 hPa H+T, 700 hPa relative humidity"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 683,
+     "product": "60HR, 72HR 500 hPa H+T, surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 695,
+     "product": "60HR, 72HR 850 hPa H+T, 700 hPa relative humidity"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 756,
+     "product": "Repetition chart 10.50 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 776,
+     "product": "Repetition chart 05.12 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 788,
+     "product": "Repetition chart 07.30 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 800,
+     "product": "Repetition chart 07.43 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 812,
+     "product": "Repetition chart 08.04 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 824,
+     "product": "Repetition chart 08.17 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 836,
+     "product": "Repetition chart 10.50 UTC"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 865,
+     "product": "Transmission schedule part 1"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 885,
+     "product": "Transmission schedule part 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 908,
+     "product": "Ice conditions chart Northwest Atlantic, Canadian Ice serv., or int. Ice Patrol"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 920,
+     "product": "Ice conditions chart Baltic Sea or special area"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 940,
+     "product": "Ice conditions chart European Arctic Sea or special area"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 996,
+     "product": "Surface Analysis North Atlantic, Europe"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1080,
+     "product": "12.00"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1101,
+     "product": "Information of tropical storms, North Atlantic (during season only)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1114,
+     "product": "36HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1127,
+     "product": "48HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1140,
+     "product": "84HR-forecast surface pressure"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1153,
+     "product": "24HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1166,
+     "product": "48HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1179,
+     "product": "72HR-forecast significant height of combined wind waves and swell, wind 10m"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1260,
+     "product": "Ice conditions chart Northwest Atlantic"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1275,
+     "product": "Ice conditions chart Baltic Sea or special area"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1296,
+     "product": "48HR wave prediction Surface weather chart North Atlantic"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1320,
+     "product": "Surface Analysis North Atlantic, Europe"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "GYA"
+   ],
+   "frequencies": [
+    {
+     "khz": 2618.5,
+     "times": [
+      [
+       1320,
+       300
+      ]
+     ]
+    },
+    {
+     "khz": 4610.0,
+     "times": "all"
+    },
+    {
+     "khz": 8040.0,
+     "times": "all"
+    },
+    {
+     "khz": 11086.5,
+     "times": [
+      [
+       360,
+       1200
+      ]
+     ]
+    }
+   ],
+   "id": "GYA",
+   "name": "NORTHWOOD, UNITED KINGDOM",
+   "schedule": [
+    {
+     "minute": 168,
+     "product": "1448"
+    },
+    {
+     "minute": 192,
+     "product": "00Z ANPS PROGNOSIS T+24"
+    },
+    {
+     "minute": 252,
+     "product": "1612"
+    },
+    {
+     "minute": 336,
+     "product": "1736"
+    },
+    {
+     "minute": 360,
+     "product": "12Z SFC ANALYSIS"
+    },
+    {
+     "minute": 552,
+     "product": "12Z PRECIPITATION AND REDUCED VIS T+24"
+    },
+    {
+     "minute": 588,
+     "product": "2148"
+    },
+    {
+     "minute": 624,
+     "product": "2224"
+    },
+    {
+     "minute": 648,
+     "product": "2248"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "HLL2"
+   ],
+   "frequencies": [
+    {
+     "khz": 3585.0,
+     "times": [
+      [
+       720,
+       0
+      ]
+     ]
+    },
+    {
+     "khz": 5857.5,
+     "times": "all"
+    },
+    {
+     "khz": 7433.5,
+     "times": "all"
+    },
+    {
+     "khz": 9165.0,
+     "times": "all"
+    },
+    {
+     "khz": 13570.0,
+     "times": [
+      [
+       0,
+       720
+      ]
+     ]
+    }
+   ],
+   "id": "HLL2",
+   "name": "SEOUL, REPUBLIC OF KOREA",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 0,
+     "product": "SPECIAL WEATHER REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 33,
+     "product": "SEA-SHORE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 47,
+     "product": "FISHERY WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 60,
+     "product": "MANAM"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 93,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 107,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "WARNING TYPHOON REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 134,
+     "product": "GENERAL WEATHER CONDITIONS REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 194,
+     "product": "LIGHTHOUSE SIGN WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 213,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 240,
+     "product": "SURFACE ANALYSIS FAR ASIA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 287,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 300,
+     "product": "500 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 313,
+     "product": "650 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 326,
+     "product": "700 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 339,
+     "product": "300 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 360,
+     "product": "SPECIAL WEATHER REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 393,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 407,
+     "product": "FISHERY WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 420,
+     "product": "12HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 434,
+     "product": "24HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 448,
+     "product": "36HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 467,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "WARNING TYPHOON REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 494,
+     "product": "GENERAL WEATHER CONDITIONS REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 508,
+     "product": "SST OBSERVATION CHART OF NEAR KOREAN PENINSULA AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 526,
+     "product": "MAIN SEASHORE WEATHER FORECAST FOR SHIP ROUTE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 540,
+     "product": "SEA FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 554,
+     "product": "LIGHTHOUSE SIGN WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 573,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 587,
+     "product": "WEEKLY SEA WEATHER FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 647,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 720,
+     "product": "SPECIAL WEATHER REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 753,
+     "product": "SEA-SHORE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 767,
+     "product": "FISHERY WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 827,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "WARNING TYPHOON REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 900,
+     "product": "SPECIAL WEATHER REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 930,
+     "product": "SST OBSERVATION CHART OF NEAR KOREAN PENINSULA AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 947,
+     "product": "LIGHTHOUSE SIGN WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 960,
+     "product": "SURFACE ANALYSIS FAR ASIA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1007,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1020,
+     "product": "500 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1033,
+     "product": "650 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1046,
+     "product": "700 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1059,
+     "product": "300 hPa UPPER AIR WEATHER CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1080,
+     "product": "SPECIAL WEATHER REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1113,
+     "product": "SEA-SHORE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1127,
+     "product": "FISHERY WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1140,
+     "product": "12HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1154,
+     "product": "24HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1168,
+     "product": "36HR WAVE HEIGHT & SEA SURFACE WIND FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1187,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1200,
+     "product": "WARNING TYPHOON REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1214,
+     "product": "GENERAL WEATHER CONDITIONS REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1246,
+     "product": "MAIN SEASHORE WEATHER FORECAST FOR SHIP ROUTE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1260,
+     "product": "SEA FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1274,
+     "product": "LIGHTHOUSE SIGN WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1293,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1307,
+     "product": "WEEKLY SEA WEATHER FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1353,
+     "product": "LIGHTHOUSE WEATHER OBSERVATION REPORT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1367,
+     "product": "SURFACE ANALYSIS FAR EAST"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "HSW64"
+   ],
+   "frequencies": [
+    {
+     "khz": 7395.0,
+     "note": "may be the carrier frequency (assigned = carrier + 1.9 kHz)",
+     "times": "all"
+    },
+    {
+     "khz": 16971.0,
+     "times": "all"
+    }
+   ],
+   "id": "HSW64",
+   "name": "BANGKOK, THAILAND",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 50,
+     "product": "TEST CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 60,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 80,
+     "product": "SURFACE PRESSURE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "BROADCAST SCHEDULE"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 120,
+     "product": "KYODO NEWS (EVENING) (1)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 120,
+     "product": "KYODO FURUSATO NEWS (2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 180,
+     "product": "24 HR SURFACE PROG"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 180,
+     "product": "KYODO NEWS (MORNING), KYODO NEWS SPORTS (MORNING), JAPAN NAVIGATIONAL WARNINGS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 200,
+     "product": "48 HR SURFACE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 220,
+     "product": "72 HR SURFACE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 240,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 260,
+     "product": "24 HR 850 mb WIND/TEMP PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 300,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 320,
+     "product": "850 mb ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 340,
+     "product": "700 mb ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 360,
+     "product": "500 mb ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 420,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 420,
+     "product": "OCEAN CURRENT FORECASTING (MAP) (3) Sunday, Monday"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 430,
+     "product": "KYODO NEWS (ENGLISH EDITION) (4) Tue Wed Thu Fri? Sat"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 440,
+     "product": "24 HR SURFACE PROG"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 450,
+     "product": "MARINE ADMINISTRATION NEWS (5) Sat"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 460,
+     "product": "48 HR SURFACE PROG"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 465,
+     "product": "KYODO NEWS (EVENING), KYODO KAIUN-SUISAN NEWS (6)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 465,
+     "product": "KYODO FURUSATO NEWS, MARINE ADMINISTRATION NEWS (7)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "72 HR SURFACE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 500,
+     "product": "24 HR 850 mb WIND/TEMP PROG"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 580,
+     "product": "SUMO MATCH TABLE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 600,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 600,
+     "product": "KYODO FURUSATO NEWS (7)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 620,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 620,
+     "product": "KYODO NEWS SPORTS (MORNING), KYODO NEWS (MORNING)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 690,
+     "product": "JAPAN NAVIGATIONAL WARNINGS, SUMO MATCH TABLE"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 720,
+     "product": "KYODO NEWS (ENGLISH EDITION) Mon Tue Wed Thu Fri? Sat?"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 780,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 840,
+     "product": "KYODO KAIUN-SUISAN NEWS Mon Tue Wed Thu Fri Sat?"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 900,
+     "product": "KYODO NEWS (MORNING), KYODO NEWS SPORTS (MORNING), JAPAN NAVIGATIONAL WARNINGS"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 1005,
+     "product": "KYODO NEWS (EVENING)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1020,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1040,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 1230,
+     "product": "JAPAN NAVIGATIONAL WARNINGS, MARINE ADMINISTRATION NEWS (5)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1380,
+     "product": "FORECAST FOR SHIPPING (IN ENGLISH)"
+    },
+    {
+     "freq_khz": 16971.0,
+     "minute": 1380,
+     "product": "KYODO NEWS (MORNING), KYODO NEWS SPORTS (MORNING), JAPAN NAVIGATIONAL WARNINGS, KYODO"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1400,
+     "product": "SURFACE ANALYSIS"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "JMH",
+    "JMH2",
+    "JMH4"
+   ],
+   "frequencies": [
+    {
+     "khz": 3622.5,
+     "times": "all"
+    },
+    {
+     "khz": 7795.0,
+     "times": "all"
+    },
+    {
+     "khz": 13988.5,
+     "times": "all"
+    },
+    {
+     "khz": 4274.0,
+     "times": "all"
+    },
+    {
+     "khz": 8658.0,
+     "times": "all"
+    },
+    {
+     "khz": 13074.0,
+     "times": "all"
+    },
+    {
+     "khz": 16907.5,
+     "times": "all"
+    },
+    {
+     "khz": 22559.6,
+     "times": "all"
+    }
+   ],
+   "id": "JMH",
+   "name": "TOKYO, JAPAN",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 0,
+     "product": "RETRANSMISSION OF 2200/0750 (1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 20,
+     "product": "96HR SURFACE PRESSURE, PRECIP PROGS"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 20,
+     "product": "SURFACE PRESSURE FORECAST"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 20,
+     "product": "SURFACE PRESSURE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 40,
+     "product": "120HR SURFACE PRESSURE, PRECIP PROGS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 63,
+     "product": "TEST CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 70,
+     "product": "METEOROLOGICAL SATELLITE PICTURE (MSAT)"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 70,
+     "product": "BROADCAST SCHEDULE (1)"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 70,
+     "product": "BROADCAST SCHEDULE (1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 90,
+     "product": "RETRANSMISSION OF 1019/0730"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 110,
+     "product": "TROPICAL CYCLONE FORECAST(1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 130,
+     "product": "SEA SURFACE CURRENT, WATER TEMPERATURE AT 100M DEPTH (2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 149,
+     "product": "RADIO PREDICTION (3)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 160,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 180,
+     "product": "SEA SURFACE WATER TEMPERATURE (2)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 190,
+     "product": "SURFACE ANALYSIS JMH ASAS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 200,
+     "product": "THE FIRST RETRANSMISSION OF 0240/1440"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 210,
+     "product": "FISH MARKET INFORMATION"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 210,
+     "product": "FISH MARKET INFORMATION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 220,
+     "product": "BROADCAST SCHEDULE and MANUAL AMENDMENTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 240,
+     "product": "TROPICAL CYCLONE FORECAST (6)"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 240,
+     "product": "SURFACE PRESSURE FORECAST (REBROADCAST)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 240,
+     "product": "SURFACE PRESSURE FORECAST (REBROADCAST)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 261,
+     "product": "OCEAN WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 280,
+     "product": "COASTAL WAVE ANALYSIS"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 280,
+     "product": "TROPICAL CYCLONE INFORMATION (2)"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 280,
+     "product": "TROPICAL CYCLONE INFORMATION (2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 299,
+     "product": "500 hPa HEIGHT, TEMPERATURE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 318,
+     "product": "850 hPa HEIGHT, TEMPERATURE, DEW POINT DEPRESSION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 337,
+     "product": "24HR 500 hPa HEIGHT, VORTICITY PROGNOSIS 24 HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 348,
+     "product": "24HR SURFACE PRESSURE, WIND, FOG, ICING, SEA ICE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 370,
+     "product": "RETRANSMISSION OF 0150/1350 (1)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 370,
+     "product": "JFX NOAA INFORMATION (REBROADCAST)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 390,
+     "product": "48/72 HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 411,
+     "product": "24HR WAVE PROG (NORTH PACIFIC)"
+    },
+    {
+     "freq_khz": 4274.0,
+     "minute": 420,
+     "product": "SEA SURFACE TEMPERATURE AROUND JAPAN (4)"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 420,
+     "product": "SEA SURFACE TEMPERATURE AROUND JAPAN (4)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 420,
+     "product": "MISAKI FISHING PORT FROZEN TUNA MARKET (3)"
+    },
+    {
+     "freq_khz": 22559.6,
+     "minute": 420,
+     "product": "MISAKI FISHING PORT FROZEN TUNA MARKET (3)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 430,
+     "product": "METEOROLOGICAL SATELLITE PICTURE (MSAT)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 450,
+     "product": "24HR COASTAL WAVE PROG"
+    },
+    {
+     "freq_khz": 4274.0,
+     "minute": 450,
+     "product": "WEATHER INFORMATION (4)"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 450,
+     "product": "WEATHER INFORMATION (4)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 470,
+     "product": "TROPICAL CYCLONE FORECAST (1)"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 480,
+     "product": "PACIFIC SAURY FISHING INFORMATION (5)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 480,
+     "product": "PACIFIC SAURY FISHING INFORMATION (5)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 489,
+     "product": "36HR 500 hPa HEIGHT, VORTICITY PROGNOSIS 36HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 500,
+     "product": "48HR SURFACE PRESSURE, WIND, FOG, ICING, SEA ICE PROG"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 510,
+     "product": "TUNA MARKET INFORMATION"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 510,
+     "product": "TUNA MARKET INFORMATION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 520,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 540,
+     "product": "TROPICAL CYCLONE FORECAST (6)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 560,
+     "product": "THE FIRST RETRANSMISSION OF 0840/2040"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 570,
+     "product": "COAST GUARD NAVIGATIONAL WARNINGS"
+    },
+    {
+     "freq_khz": 13074.0,
+     "minute": 570,
+     "product": "COAST GUARD NAVIGATIONAL WARNINGS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 580,
+     "product": "RETRANSMISSION OF 0630/1950"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 600,
+     "product": "RETRANSMISSION OF 0820"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 619,
+     "product": "SEA ICE CONDITION ANAL(4), 48HR & 168 HR PROGS(5)"
+    },
+    {
+     "freq_khz": 16907.5,
+     "minute": 630,
+     "product": "MARITIME SECURITY INTELLIGENCE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 640,
+     "product": "RETRANSMISSION OF 0548/1950"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 660,
+     "product": "RETRANSMISSION OF 0421/1930"
+    },
+    {
+     "freq_khz": 4274.0,
+     "minute": 660,
+     "product": "NOTIFICATIONS FROM RADIO STATIONS"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 660,
+     "product": "NOTIFICATIONS FROM RADIO STATIONS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 679,
+     "product": "RETRANSMISSION OF 0440/1719"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 700,
+     "product": "RETRANSMISSION OF 0651/2100"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 720,
+     "product": "RETRANSMISSION OF 2200/0750 (1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 740,
+     "product": "12/24/48/72HR OCEAN WAVE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 760,
+     "product": "24 HR 500hPa TEMPERATURE AND 700hPa DEWPOINT DEPRESSION PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 771,
+     "product": "36 HR 500hPa TEMPERATURE AND 700hPa DEWPOINT DEPRESSION PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 783,
+     "product": "TEST CHART"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 790,
+     "product": "METEOROLOGICAL SATELLITE PICTURE (MSAT)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 810,
+     "product": "RETRANSMISSION OF 1019/0730"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 830,
+     "product": "TROPICAL CYCLONE FORECAST(1)"
+    },
+    {
+     "minute": 860,
+     "product": "RETRANSMISSION OF 0210 (2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 880,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 920,
+     "product": "THE FIRST RETRANSMISSION OF 0240/1440"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 940,
+     "product": "TROPICAL CYCLONE FORECAST (6)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 960,
+     "product": "SEA SURFACE WATER TEMPERATURE (2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 980,
+     "product": "OCEAN WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1000,
+     "product": "500 hPa HEIGHT, TEMPERATURE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1020,
+     "product": "850 hPa HEIGHT, TEMPERATURE, DEW POINT DEPRESSION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1039,
+     "product": "COASTAL WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1059,
+     "product": "24HR 500 hPa HEIGHT, VORTICITY PROGNOSIS 24 HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1070,
+     "product": "RETRANSMISSION OF 0150/1350 (1)"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 1080,
+     "product": "JFX NOAA INFORMATION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1090,
+     "product": "36HR 500 hPa HEIGHT, VORTICITY PROGNOSIS 36HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1101,
+     "product": "24 HR 500 hPa TEMPERATURE AND 700 hPa DEWPOINT DEPRESSION PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1112,
+     "product": "36 HR 500 hPa TEMPERATURE AND 700 hPa DEWPOINT DEPRESSION PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1130,
+     "product": "12/24/48/72HR OCEAN WAVE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1150,
+     "product": "METEOROLOGICAL SATELLITE PICTURE (MSAT)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1170,
+     "product": "24HR SURFACE PRESSURE, WIND, FOG, ICING, SEA ICE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1190,
+     "product": "TROPICAL CYCLONE FORECAST (1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1210,
+     "product": "24HR COASTAL WAVE PROG (1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1240,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1260,
+     "product": "48HR SURFACE PRESSURE, WIND, FOG, ICING, SEA ICE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1280,
+     "product": "THE FIRST RETRANSMISSION OF 0840/2040"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1300,
+     "product": "TROPICAL CYCLONE FORECAST(6)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1320,
+     "product": "48/72HR SURFACE PRESSURE, PRECIPITATION PROGNOSIS"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 1320,
+     "product": "GENERAL NAVIGATIONAL WARNINGS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1340,
+     "product": "24HR OCEAN WAVE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1360,
+     "product": "RETRANSMISSION OF 0548/1950"
+    },
+    {
+     "freq_khz": 8658.0,
+     "minute": 1360,
+     "product": "MARINE WEATHER (KAGOSHIMA, NAGASAKI, OKINAWA)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1380,
+     "product": "RETRANSMISSION OF 0421/1930"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1400,
+     "product": "RETRANSMISSION OF 0440/1719"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1420,
+     "product": "RETRANSMISSION OF 0651/2100"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "KVM70"
+   ],
+   "frequencies": [
+    {
+     "khz": 9982.5,
+     "times": [
+      [
+       319,
+       956
+      ]
+     ]
+    },
+    {
+     "khz": 11090.0,
+     "times": "all"
+    },
+    {
+     "khz": 16135.0,
+     "times": [
+      [
+       1039,
+       236
+      ]
+     ]
+    }
+   ],
+   "id": "KVM70",
+   "name": "HONOLULU, HAWAII, U.S.A.",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 14,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 34,
+     "product": "EAST PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 48,
+     "product": "SW PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 60,
+     "product": "SCHEDULE PART I"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 80,
+     "product": "SCHEDULE PART II"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 100,
+     "product": "SYMBOLS OR PRODUCT NOTICE BULLETIN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "24HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 130,
+     "product": "48HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 140,
+     "product": "72HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 150,
+     "product": "48/72HR TROPICAL WAVE PERIOD,SWELL DIR"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 160,
+     "product": "TROPICAL SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 170,
+     "product": "rebroadcast 24HR WIND/WAVE FORECASTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 180,
+     "product": "48HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 190,
+     "product": "72HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 200,
+     "product": "rebroadcast/SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 210,
+     "product": "SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 223,
+     "product": "SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 236,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 319,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 335,
+     "product": "CYCLONE DANGER AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 355,
+     "product": "STREAMLINE ANALYSIS"
+    },
+    {
+     "minute": 375,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 395,
+     "product": "EAST PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 409,
+     "product": "SW PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 421,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 434,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 447,
+     "product": "72HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 460,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 473,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 486,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 496,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 506,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 516,
+     "product": "48/96HR WAVE PERIOD,SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 526,
+     "product": "rebroadcast/ 96HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 536,
+     "product": "rebroadcast/ 96HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 546,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 557,
+     "product": "SURFACE ANALYSIS (PART 1 NE PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 570,
+     "product": "SURFACE ANALYSIS (PART 2 NW PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 583,
+     "product": "TROPICAL GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 594,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 608,
+     "product": "24HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "minute": 642,
+     "product": "CYCLONE DANGER AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 662,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 675,
+     "product": "72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 688,
+     "product": "SEA SURFACE TEMPS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 701,
+     "product": "rebroadcast 24HR WIND/WAVE FORECASTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 714,
+     "product": "STREAMLINE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 734,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 754,
+     "product": "EAST PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 768,
+     "product": "SW PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 780,
+     "product": "SCHEDULE PART I"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 800,
+     "product": "SCHEDULE PART II"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 820,
+     "product": "SYMBOLS OR PRODUCT NOTICE BULLETIN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "24HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 850,
+     "product": "48HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 860,
+     "product": "72HR TROPICAL SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 870,
+     "product": "48/72HR TROPICAL WAVE PERIOD,SWELL DIR"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 880,
+     "product": "TROPICAL SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 890,
+     "product": "rebroadcast 24HR WIND/WAVE FORECASTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 900,
+     "product": "48HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 910,
+     "product": "72HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 920,
+     "product": "rebroadcast/SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 930,
+     "product": "SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 943,
+     "product": "SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 956,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1039,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1055,
+     "product": "CYCLONE DANGER AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1075,
+     "product": "STREAMLINE ANALYSIS"
+    },
+    {
+     "minute": 1095,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1115,
+     "product": "EAST PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1129,
+     "product": "SW PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1141,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1154,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1167,
+     "product": "72HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1180,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1193,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1206,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1216,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1226,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1236,
+     "product": "48/96HR WAVE PERIOD,SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1246,
+     "product": "rebroadcast/ 96HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1256,
+     "product": "rebroadcast/ 96HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1266,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1277,
+     "product": "SURFACE ANALYSIS (PART 1 NE PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1290,
+     "product": "SURFACE ANALYSIS (PART 2 NW PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1303,
+     "product": "TROPICAL GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1314,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1328,
+     "product": "24HR TROPICAL WIND/WAVE FORECAST"
+    },
+    {
+     "minute": 1362,
+     "product": "CYCLONE DANGER AREA"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1382,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1395,
+     "product": "72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1408,
+     "product": "SEA SURFACE TEMPS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1421,
+     "product": "rebroadcast 24HR WIND/WAVE FORECASTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1434,
+     "product": "STREAMLINE ANALYSIS"
+    }
+   ],
+   "source": "NOAA https://tgftp.nws.noaa.gov/fax/hfhi.txt (modified 2023-03-27)"
+  },
+  {
+   "callsigns": [
+    "NMC"
+   ],
+   "frequencies": [
+    {
+     "khz": 4346.0,
+     "times": [
+      [
+       100,
+       968
+      ]
+     ]
+    },
+    {
+     "khz": 8682.0,
+     "times": "all"
+    },
+    {
+     "khz": 12786.0,
+     "times": "all"
+    },
+    {
+     "khz": 17151.2,
+     "times": "all"
+    },
+    {
+     "khz": 22527.0,
+     "times": [
+      [
+       1120,
+       1436
+      ]
+     ]
+    }
+   ],
+   "id": "NMC",
+   "name": "PT. REYES, CALIFORNIA, U.S.A.",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 100,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 103,
+     "product": "NE PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 114,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 125,
+     "product": "TROPICAL SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 135,
+     "product": "TROPICAL 48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 145,
+     "product": "TROPICAL 48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 155,
+     "product": "TROPICAL 72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 165,
+     "product": "500MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 175,
+     "product": "SEA STATE ANALYSIS, WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 185,
+     "product": "PRELIM SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 198,
+     "product": "PRELIM SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 211,
+     "product": "FINAL SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 224,
+     "product": "FINAL SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 237,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 248,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "minute": 415,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 417,
+     "product": "2033Z REBROADCAST (96HR 500MB)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 427,
+     "product": "2043Z REBROADCAST (96HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 437,
+     "product": "2053Z REBROADCAST (96HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 447,
+     "product": "2103Z REBROADCAST (96HR WAVE PERIOD)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 457,
+     "product": "TROPICAL GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 468,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 478,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 488,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 498,
+     "product": "24HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 508,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 518,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 528,
+     "product": "48HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 538,
+     "product": "48HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 548,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 559,
+     "product": "SURFACE ANALYSIS (PART 1 NE PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 572,
+     "product": "SURFACE ANALYSIS (PART 2 NW PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 585,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 599,
+     "product": "TROPICAL 24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 609,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 680,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 684,
+     "product": "BROADCAST SCHEDULE (PART 1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 695,
+     "product": "BROADCAST SCHEDULE (PART 2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 706,
+     "product": "REQUEST FOR COMMENTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 717,
+     "product": "PRODUCT NOTICE BULLETIN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 728,
+     "product": "TROPICAL 48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 738,
+     "product": "TROPICAL 72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 748,
+     "product": "TROPICAL 48HR WAVE PERIOD/SWELL DIR"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 843,
+     "product": "NE PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 854,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 865,
+     "product": "TROPICAL SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 875,
+     "product": "TROPICAL 48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 885,
+     "product": "500MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 895,
+     "product": "SEA STATE ANALYSIS, WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 905,
+     "product": "PRELIM SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 918,
+     "product": "PRELIM SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 931,
+     "product": "FINAL SURFACE ANALYSIS(PART 1 NE PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 944,
+     "product": "FINAL SURFACE ANALYSIS(PART 2 NW PAC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 957,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 968,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "minute": 1100,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1102,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1112,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1122,
+     "product": "24HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1132,
+     "product": "SST ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1142,
+     "product": "SST ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1153,
+     "product": "TROPICAL GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1163,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1173,
+     "product": "96HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1183,
+     "product": "96HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1193,
+     "product": "96HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1203,
+     "product": "96HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1213,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1223,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1233,
+     "product": "48HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1243,
+     "product": "48HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1253,
+     "product": "72HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1263,
+     "product": "72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1273,
+     "product": "PACIFIC GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1284,
+     "product": "SURFACE ANALYSIS (PART 1 NE PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1297,
+     "product": "SURFACE ANALYSIS (PART 2 NW PACIFIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1310,
+     "product": "TROPICAL SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1324,
+     "product": "TROPICAL 24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1334,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1400,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1404,
+     "product": "BROADCAST SCHEDULE (PART 1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1415,
+     "product": "BROADCAST SCHEDULE (PART 2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1426,
+     "product": "TROPICAL 48HR WAVE PERIOD/SWELL DIR"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1436,
+     "product": "TROPICAL 72HR WAVE PERIOD/SWELL DIR"
+    }
+   ],
+   "source": "NOAA https://tgftp.nws.noaa.gov/fax/hfreyes.txt (modified 2023-03-27)"
+  },
+  {
+   "callsigns": [
+    "NMF"
+   ],
+   "frequencies": [
+    {
+     "khz": 4235.0,
+     "times": "all"
+    },
+    {
+     "khz": 6340.5,
+     "times": "all"
+    },
+    {
+     "khz": 9110.0,
+     "times": "all"
+    },
+    {
+     "khz": 12750.0,
+     "times": "all"
+    }
+   ],
+   "id": "NMF",
+   "name": "BOSTON, MASSACHUSETTS, U.S.A.",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 150,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 153,
+     "product": "PRELIMINARY SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 163,
+     "product": "BROADCAST SCHEDULE (PART 1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 174,
+     "product": "BROADCAST SCHEDULE (PART 2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 185,
+     "product": "REQUEST FOR COMMENTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 195,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 205,
+     "product": "SURFACE ANALYSIS (PART 1 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 218,
+     "product": "SURFACE ANALYSIS (PART 2 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 231,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 242,
+     "product": "(REBROADCAST OF 0325/1525 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 255,
+     "product": "(REBROADCAST OF 0338/1538 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 268,
+     "product": "500MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 278,
+     "product": "ICE CHART (REBROADCAST)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 292,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 465,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 475,
+     "product": "PRELIMINARY SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 485,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 495,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 505,
+     "product": "24HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 515,
+     "product": "36HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 525,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 535,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 545,
+     "product": "48HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 555,
+     "product": "48HR WAVE PERIOD FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 565,
+     "product": "SURFACE ANALYSIS (PART 1 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 578,
+     "product": "SURFACE ANALYSIS (PART 2 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 591,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 602,
+     "product": "(REBROADCAST OF 0925/2125 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 615,
+     "product": "(REBROADCAST OF 0938/2138 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 628,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 639,
+     "product": "REBROADCAST/N American Ice Service Chart"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 845,
+     "product": "BROADCAST SCHEDULE (PART 1)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 860,
+     "product": "BROADCAST SCHEDULE (PART 2)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 873,
+     "product": "REQUEST FOR COMMENTS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 883,
+     "product": "PRODUCT NOTICE BULLETIN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 893,
+     "product": "PRELIMINARY SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 903,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 915,
+     "product": "WIND/WAVE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 925,
+     "product": "SURFACE ANALYSIS (PART 1 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 938,
+     "product": "SURFACE ANALYSIS (PART 2 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 960,
+     "product": "ICE CHART (REBROADCAST)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1040,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1043,
+     "product": "(REBROADCAST OF 0325/1525 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1056,
+     "product": "(REBROADCAST OF 0338/1538 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1069,
+     "product": "500MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1079,
+     "product": "SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1090,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1104,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1115,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1135,
+     "product": "24HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1145,
+     "product": "36HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1155,
+     "product": "96HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1165,
+     "product": "96HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1175,
+     "product": "96HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1185,
+     "product": "96HR WAVE PERIOD FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1195,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1205,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1215,
+     "product": "48HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1225,
+     "product": "48HR WAVE PERIOD FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1235,
+     "product": "PRELIMINARY SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1245,
+     "product": "72HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1255,
+     "product": "72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1265,
+     "product": "72HR 500MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1275,
+     "product": "72HR WAVE PERIOD FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1285,
+     "product": "SURFACE ANALYSIS (PART 1 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1298,
+     "product": "SURFACE ANALYSIS (PART 2 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1311,
+     "product": "SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1322,
+     "product": "(REBROADCAST OF 0925/2125 NE ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1335,
+     "product": "(REBROADCAST OF 0938/2138 NW ATLANTIC)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1348,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1359,
+     "product": "REBROADCAST/N American Ice Service Chart"
+    }
+   ],
+   "source": "NOAA https://tgftp.nws.noaa.gov/fax/hfmarsh.txt (modified 2023-03-27)"
+  },
+  {
+   "callsigns": [
+    "NMG"
+   ],
+   "frequencies": [
+    {
+     "khz": 4317.9,
+     "times": "all"
+    },
+    {
+     "khz": 8503.9,
+     "times": "all"
+    },
+    {
+     "khz": 12789.9,
+     "times": "all"
+    },
+    {
+     "khz": 17146.4,
+     "times": [
+      [
+       720,
+       1245
+      ]
+     ]
+    }
+   ],
+   "id": "NMG",
+   "name": "NEW ORLEANS, LOUISIANA, U.S.A.",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 0,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 5,
+     "product": "U.S./TROPICAL SURFACE ANALYSIS (W HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 20,
+     "product": "TROPICAL SURFACE ANALYSIS (E HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 35,
+     "product": "REBROADCAST OF 1925/0725 (24 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 45,
+     "product": "REBROADCAST OF 1950/0750 (48 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 55,
+     "product": "REBROADCAST OF 2015/0815 (72 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 65,
+     "product": "REBROADCAST OF 1855/0655 (24 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 75,
+     "product": "REBROADCAST OF 1905/0705 (48 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 85,
+     "product": "REBROADCAST OF 1915/0715 (72 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 95,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 110,
+     "product": "REBROADCAST OF 0825 (72 HR WAVE PD/SWELL)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "GOES IR TROPICAL SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 135,
+     "product": "SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 145,
+     "product": "REQUEST FOR COMMENTS/PRODUCT NOTICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 165,
+     "product": "HIGH SEAS FORECAST (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 360,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 365,
+     "product": "U.S./TROPICAL SURFACE ANALYSIS (W HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 380,
+     "product": "TROPICAL SURFACE ANALYSIS (E HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 395,
+     "product": "48 HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 405,
+     "product": "REBROADCAST OF 0215/1415 (SEA STATE ANAL')"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 415,
+     "product": "24 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 425,
+     "product": "48 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 435,
+     "product": "72 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 445,
+     "product": "24 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 455,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 470,
+     "product": "48 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "GOES IR TROPICAL SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 495,
+     "product": "72 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 505,
+     "product": "72 HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 515,
+     "product": "REBROADCAST OF 0215 (SEA STATE ANALYSIS)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 525,
+     "product": "HIGH SEAS FORECAST (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 720,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 725,
+     "product": "U.S./TROPICAL SURFACE ANALYSIS (W HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 740,
+     "product": "TROPICAL SURFACE ANALYSIS (E HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 755,
+     "product": "REBROADCAST OF 1925/0725 (24 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 765,
+     "product": "REBROADCAST OF 1950/0750 (48 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 775,
+     "product": "REBROADCAST OF 2015/0815 (72 HR WIND/WAVE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 785,
+     "product": "REBROADCAST OF 1855/0655 (24 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 795,
+     "product": "REBROADCAST OF 1905/0705 (48 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 805,
+     "product": "REBROADCAST OF 1915/0715 (72 HR SURFACE)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 815,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 830,
+     "product": "36 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "GOES IR TROPICAL SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 855,
+     "product": "SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 865,
+     "product": "REQUEST FOR COMMENTS/PRODUCT NOTICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 885,
+     "product": "HIGH SEAS FORECAST (IN ENGLISH)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1080,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1085,
+     "product": "U.S./TROPICAL SURFACE ANALYSIS (W HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1100,
+     "product": "TROPICAL SURFACE ANALYSIS (E HALF)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1115,
+     "product": "48 HR WAVE PERIOD/SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1125,
+     "product": "REBROADCAST OF 0215/1415 (SEA STATE ANAL')"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1135,
+     "product": "24 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1145,
+     "product": "48 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1155,
+     "product": "72 HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1165,
+     "product": "24 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1175,
+     "product": "CYCLONE DANGER AREA* or HIGH WIND/WAVES"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1190,
+     "product": "48 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1200,
+     "product": "GOES IR TROPICAL SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1215,
+     "product": "72 HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1225,
+     "product": "BROADCAST SCHEDULE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1245,
+     "product": "HIGH SEAS FORECAST (IN ENGLISH)"
+    }
+   ],
+   "source": "NOAA https://tgftp.nws.noaa.gov/fax/hfgulf.txt (modified 2026-03-12)"
+  },
+  {
+   "callsigns": [
+    "NOJ"
+   ],
+   "frequencies": [
+    {
+     "khz": 2054.0,
+     "times": "all"
+    },
+    {
+     "khz": 4298.0,
+     "times": "all"
+    },
+    {
+     "khz": 8459.0,
+     "times": "all"
+    },
+    {
+     "khz": 12412.5,
+     "times": "all"
+    }
+   ],
+   "id": "NOJ",
+   "name": "KODIAK, ALASKA, U.S.A.",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 8,
+     "product": "96HR WAVE PERIOD, SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 18,
+     "product": "96HR 500 MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 220,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 223,
+     "product": "SEA ICE ANALYSIS/REBROADCAST 1057"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 243,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 267,
+     "product": "REBROADCAST 24HR SURFACE F'CAST 2227/1027"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 277,
+     "product": "REBROADCAST 48HR SURFACE F'CAST 2237/1037"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 287,
+     "product": "REBROADCAST 96HR SURFACE F'CAST 2348"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 296,
+     "product": "SEA STATE ANALYSIS/REBROADCAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 306,
+     "product": "GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 317,
+     "product": "500 MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 327,
+     "product": "SYMBOLS AND CONTRACTIONS/SCHEDULE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 348,
+     "product": "REQUEST FOR COMMENTS/PRODUCT NOTICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 358,
+     "product": "24HR 500 MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 590,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 593,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 617,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 627,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 637,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 647,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 657,
+     "product": "5-DAY SEA ICE FORECAST/REBROADCAST 0343"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 677,
+     "product": "GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 688,
+     "product": "48HR WAVE PERIOD, SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 698,
+     "product": "48HR 500 MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 708,
+     "product": "SEA SURFACE TEMPERATURE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 719,
+     "product": "COOK INLET SEA ICE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 940,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 943,
+     "product": "SEA ICE ANALYSIS/REBROADCAST 1057"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 963,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 987,
+     "product": "REBROADCAST 24HR SURFACE F'CAST 2227/1027"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 997,
+     "product": "REBROADCAST 48HR SURFACE F'CAST 2237/1037"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1007,
+     "product": "REBROADCAST 96HR SURFACE F'CAST 2348"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1016,
+     "product": "SEA STATE ANALYSIS/REBROADCAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1026,
+     "product": "GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1037,
+     "product": "500 MB ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1047,
+     "product": "SYMBOLS AND CONTRACTIONS/SCHEDULE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1068,
+     "product": "REQUEST FOR COMMENTS/PRODUCT NOTICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1078,
+     "product": "24HR 500 MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1088,
+     "product": "48HR 500 MB FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1310,
+     "product": "TEST PATTERN"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1313,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1323,
+     "product": "24HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1337,
+     "product": "24HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1347,
+     "product": "48HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1357,
+     "product": "48HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1367,
+     "product": "48HR WAVE PERIOD, SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1377,
+     "product": "5-DAY SEA ICE FORECAST/REBROADCAST 0343"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1387,
+     "product": "GOES IR SATELLITE IMAGE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1397,
+     "product": "72HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1408,
+     "product": "72HR WIND/WAVE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1418,
+     "product": "72HR WAVE PERIOD, SWELL DIRECTION"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1428,
+     "product": "96HR SURFACE FORECAST"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1438,
+     "product": "96HR WIND/WAVE FORECAST"
+    }
+   ],
+   "source": "NOAA https://tgftp.nws.noaa.gov/fax/hfak.txt (modified 2023-03-27)"
+  },
+  {
+   "callsigns": [],
+   "frequencies": [
+    {
+     "khz": 148.0,
+     "times": "all"
+    }
+   ],
+   "id": "PEVEK_CHUKOTKA_PENINSULA",
+   "name": "PEVEK, CHUKOTKA PENINSULA",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 90,
+     "minute": 330,
+     "product": "ICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 90,
+     "minute": 690,
+     "product": "ICE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 90,
+     "minute": 870,
+     "product": "ICE (INFORMATION DATED 11/97)"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "RBW41",
+    "RBW48"
+   ],
+   "frequencies": [
+    {
+     "khz": 5336.0,
+     "times": "all"
+    },
+    {
+     "khz": 6445.5,
+     "times": "all"
+    },
+    {
+     "khz": 7908.8,
+     "times": [
+      [
+       1140,
+       360
+      ]
+     ]
+    },
+    {
+     "khz": 10130.0,
+     "times": [
+      [
+       360,
+       1140
+      ]
+     ]
+    }
+   ],
+   "id": "RBW41",
+   "name": "MURMANSK, RUSSIA",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 420,
+     "product": "36HR SURFACE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "SEA STATE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "SURFACE TEMP ANALYSIS/ICEBERG POSITIONS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "ANAL OF ICEBERG POSITIONS FOR PAST+24HR"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 870,
+     "product": "24HR SEA STATE PROG"
+    },
+    {
+     "ioc": 576,
+     "lpm": 90,
+     "minute": 1130,
+     "product": "BROADCAST SCHEDULE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1200,
+     "product": "ICEBERG PROGNOSIS"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "SVJ4"
+   ],
+   "frequencies": [
+    {
+     "khz": 4481.0,
+     "note": "may be the carrier frequency (assigned = carrier + 1.9 kHz)",
+     "times": "all"
+    },
+    {
+     "khz": 8105.0,
+     "note": "may be the carrier frequency (assigned = carrier + 1.9 kHz)",
+     "times": "all"
+    }
+   ],
+   "id": "SVJ4",
+   "name": "ATHENS, GREECE",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 525,
+     "product": "SURFACE ANALYSIS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 537,
+     "product": "SURFACE PROG (H+42)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 549,
+     "product": "SURFACE PROG (H+66)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 561,
+     "product": "WAVE HEIGHT PROG (H+30)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 573,
+     "product": "WAVE HEIGHT PROG (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 585,
+     "product": "WAVE HEIGHT PROG (H+42)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 597,
+     "product": "WAVE HEIGHT PROG (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 609,
+     "product": "WAVE HEIGHT PROG (H+30)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 621,
+     "product": "WAVE HEIGHT PROG (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 633,
+     "product": "WAVE HEIGHT PROG (H+42)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 644,
+     "product": "WAVE HEIGHT PROG (H+48)"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "VCO"
+   ],
+   "frequencies": [
+    {
+     "khz": 4416.0,
+     "times": [
+      [
+       1320,
+       1411
+      ]
+     ]
+    },
+    {
+     "khz": 6915.1,
+     "times": [
+      [
+       681,
+       1061
+      ]
+     ]
+    }
+   ],
+   "id": "VCO",
+   "name": "SYDNEY - NOVA SCOTIA, CANADA",
+   "schedule": [
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 681,
+     "product": "ICE ANALYSIS GULF OF ST. LAWRENCE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 702,
+     "product": "ICE ANALYSIS EAST OR SOUTHEAST NEWFOUNDLAND WATERS"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1061,
+     "product": "ICE ANALYSIS ICEBERG LIMIT"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1320,
+     "product": "ICE ANALYSIS GULF OF ST. LAWRENCE"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1411,
+     "product": "ICE ANALYSIS EAST OR SOUTHEAST NEWFOUNDLAND WATERS"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "VMC"
+   ],
+   "frequencies": [
+    {
+     "khz": 2628.0,
+     "times": [
+      [
+       540,
+       1140
+      ]
+     ]
+    },
+    {
+     "khz": 5100.0,
+     "times": "all"
+    },
+    {
+     "khz": 11030.0,
+     "times": "all"
+    },
+    {
+     "khz": 13920.0,
+     "times": "all"
+    },
+    {
+     "khz": 20469.0,
+     "times": [
+      [
+       1140,
+       540
+      ]
+     ]
+    }
+   ],
+   "id": "VMC",
+   "name": "CHARLEVILLE, AUSTRALIA",
+   "schedule": [
+    {
+     "minute": 0,
+     "product": "Indian Ocean MSLP Anal (Manual) Valid 1200"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 15,
+     "product": "VMC/VMW Schedule Page 1 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 30,
+     "product": "VMC/VMW Schedule Page 2 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 45,
+     "product": "VMC/VMW Information Notice"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 60,
+     "product": "IPS Recommended Frequencies for VMC (Charleville)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 90,
+     "product": "IPS RECOMMENDED FREQUENCIES FOR VMW"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 165,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 180,
+     "product": "Australian 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 195,
+     "product": "Voice Broadcast Information for VMW (Wiluna) and VMC (Charleville)"
+    },
+    {
+     "minute": 225,
+     "product": "Australian MSLP Anal (Manual) Valid 0000"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 240,
+     "product": "Australian 500 hPa (H+24) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 270,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 285,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4"
+    },
+    {
+     "minute": 300,
+     "product": "Australian MSLP 4-day Forecast, Days 1 and 2"
+    },
+    {
+     "minute": 315,
+     "product": "Australian MSLP 4-day Forecast, Days 3 and 4"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 360,
+     "product": "Asian (Part A) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 383,
+     "product": "Asian (Part B) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 450,
+     "product": "Indian Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 465,
+     "product": "Australian Wind Waves Ht(m) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "Australian Swell Waves Ht(m) Prog (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 510,
+     "product": "South Pacific Ocean MSLP Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 525,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 540,
+     "product": "Australian MSLP Prog (H+36) (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 555,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2 (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 570,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4 (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 615,
+     "product": "Casey Eastern and Western High Seas (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 630,
+     "product": "S.H. 500 hPa Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 645,
+     "product": "S.H. MSLP Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 660,
+     "product": "Casey Eastern and Western High Seas (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 675,
+     "product": "S.H. 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 690,
+     "product": "Asian Sea Surface Temp Anal (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 705,
+     "product": "VMC/VMW Information Notice"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 720,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 735,
+     "product": "VMC/VMW Schedule Page 1 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 750,
+     "product": "VMC/VMW Schedule Page 2 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 765,
+     "product": "Indian Ocean MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 795,
+     "product": "South Pacific Ocean Total Waves (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 810,
+     "product": "Indian Ocean Total Waves (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 825,
+     "product": "Pacific Ocean Sea Surface Temps (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "Indian Ocean Sea Surface Temps (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 855,
+     "product": "Casey Eastern and Western High Seas (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 870,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 900,
+     "product": "Australian 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 915,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 930,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 945,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 960,
+     "product": "Australian 500 hPa (H+24) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 990,
+     "product": "IPS Recommended Frequencies for VMC (Charleville)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1020,
+     "product": "IPS Recommended Frequencies for VMW (Wiluna)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1080,
+     "product": "Asian (Part A) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1103,
+     "product": "Asian (Part B) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1155,
+     "product": "Indian Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1170,
+     "product": "Australian Wind Waves Ht(m) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1185,
+     "product": "Australian Swell Waves Ht(m) Prog (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1200,
+     "product": "South Pacific Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1215,
+     "product": "Casey Eastern and Western High Seas (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1230,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1335,
+     "product": "Casey Eastern and Western High Seas (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1350,
+     "product": "S.H. 500 hPa Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1365,
+     "product": "S.H. MSLP Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1380,
+     "product": "S.H. 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1395,
+     "product": "Casey Eastern and Western High Seas (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1410,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1425,
+     "product": "Indian Ocean MSLP Prog (H+48)"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "VMW"
+   ],
+   "frequencies": [
+    {
+     "khz": 5755.0,
+     "times": [
+      [
+       660,
+       1260
+      ]
+     ]
+    },
+    {
+     "khz": 7535.0,
+     "times": "all"
+    },
+    {
+     "khz": 10555.0,
+     "times": "all"
+    },
+    {
+     "khz": 15615.0,
+     "times": "all"
+    },
+    {
+     "khz": 18060.0,
+     "times": [
+      [
+       1260,
+       660
+      ]
+     ]
+    }
+   ],
+   "id": "VMW",
+   "name": "WILUNA, AUSTRALIA",
+   "schedule": [
+    {
+     "minute": 0,
+     "product": "Indian Ocean MSLP Anal (Manual) Valid 1200"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 15,
+     "product": "VMC/VMW Schedule Page 1 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 30,
+     "product": "VMC/VMW Schedule Page 2 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 45,
+     "product": "VMC/VMW Information Notice"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 60,
+     "product": "IPS Recommended Frequencies for VMC (Charleville)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 90,
+     "product": "IPS RECOMMENDED FREQUENCIES FOR VMW"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 120,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 165,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 180,
+     "product": "Australian 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 195,
+     "product": "Voice Broadcast Information for VMW (Wiluna) and VMC (Charleville)"
+    },
+    {
+     "minute": 225,
+     "product": "Australian MSLP Anal (Manual) Valid 0000"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 240,
+     "product": "Australian 500 hPa (H+24) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 270,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 285,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4"
+    },
+    {
+     "minute": 300,
+     "product": "Australian MSLP 4-day Forecast, Days 1 and 2"
+    },
+    {
+     "minute": 315,
+     "product": "Australian MSLP 4-day Forecast, Days 3 and 4"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 360,
+     "product": "Asian (Part A) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 383,
+     "product": "Asian (Part B) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 450,
+     "product": "Indian Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 465,
+     "product": "Australian Wind Waves Ht(m) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 480,
+     "product": "Australian Swell Waves Ht(m) Prog (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 510,
+     "product": "South Pacific Ocean MSLP Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 525,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 540,
+     "product": "Australian MSLP Prog (H+36) (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 555,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2 (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 570,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4 (Repeat)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 615,
+     "product": "Casey Eastern and Western High Seas (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 630,
+     "product": "S.H. 500 hPa Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 645,
+     "product": "S.H. MSLP Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 660,
+     "product": "Casey Eastern and Western High Seas (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 675,
+     "product": "S.H. 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 690,
+     "product": "Asian Sea Surface Temp Anal (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 705,
+     "product": "VMC/VMW Information Notice"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 720,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 735,
+     "product": "VMC/VMW Schedule Page 1 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 750,
+     "product": "VMC/VMW Schedule Page 2 of 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 765,
+     "product": "Indian Ocean MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 795,
+     "product": "South Pacific Ocean Total Waves (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 810,
+     "product": "Indian Ocean Total Waves (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 825,
+     "product": "Pacific Ocean Sea Surface Temps (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 840,
+     "product": "Indian Ocean Sea Surface Temps (Weekly)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 855,
+     "product": "Casey Eastern and Western High Seas (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 870,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 900,
+     "product": "Australian 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 915,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 930,
+     "product": "Australian MSLP 4-day forecast, Days 1 and 2"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 945,
+     "product": "Australian MSLP 4-day forecast, Days 3 and 4"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 960,
+     "product": "Australian 500 hPa (H+24) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 990,
+     "product": "IPS Recommended Frequencies for VMC (Charleville)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1020,
+     "product": "IPS Recommended Frequencies for VMW (Wiluna)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1080,
+     "product": "Asian (Part A) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1103,
+     "product": "Asian (Part B) Gradient Level Wind Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1155,
+     "product": "Indian Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1170,
+     "product": "Australian Wind Waves Ht(m) Prog"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1185,
+     "product": "Australian Swell Waves Ht(m) Prog (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1200,
+     "product": "South Pacific Ocean MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1215,
+     "product": "Casey Eastern and Western High Seas (H+24)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1230,
+     "product": "Australian MSLP Anal (Manual)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1335,
+     "product": "Casey Eastern and Western High Seas (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1350,
+     "product": "S.H. 500 hPa Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1365,
+     "product": "S.H. MSLP Prog (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1380,
+     "product": "S.H. 500 hPa Anal"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1395,
+     "product": "Casey Eastern and Western High Seas (H+48)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1410,
+     "product": "Australian MSLP Prog (H+36)"
+    },
+    {
+     "ioc": 576,
+     "lpm": 120,
+     "minute": 1425,
+     "product": "Indian Ocean MSLP Prog (H+48)"
+    }
+   ],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  },
+  {
+   "callsigns": [
+    "XSQ"
+   ],
+   "frequencies": [
+    {
+     "khz": 4199.75,
+     "times": "all"
+    },
+    {
+     "khz": 8412.5,
+     "times": "all"
+    },
+    {
+     "khz": 12629.25,
+     "times": "all"
+    },
+    {
+     "khz": 16826.25,
+     "times": "all"
+    }
+   ],
+   "id": "XSQ",
+   "name": "GUANGZHOU COAST RADIO STATION, CHINA",
+   "schedule": [],
+   "source": "NOAA Worldwide Marine Radiofacsimile Broadcast Schedules, March 7, 2025 (https://weather.gov/marine/media/rfax.pdf)"
+  }
+ ]
+}
