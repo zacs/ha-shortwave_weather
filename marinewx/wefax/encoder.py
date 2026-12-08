@@ -58,8 +58,8 @@ def _resample_line(img: np.ndarray, width: int) -> np.ndarray:
     return im[:, x0] * (1 - t) + im[:, x1] * t
 
 
-def encode(img: np.ndarray, spec: WefaxSignalSpec) -> tuple[np.ndarray, dict]:
-    """Return (complex64 samples, info) for one broadcast of `img` (H×W uint8)."""
+def deviation(img: np.ndarray, spec: WefaxSignalSpec) -> tuple[np.ndarray, dict]:
+    """Instantaneous deviation in Hz per sample (NaN = no carrier), and info."""
     fs = spec.fs
     W = line_width(spec.ioc)
     rows = _resample_line(np.asarray(img), W)  # H×W float 0..255
@@ -112,8 +112,14 @@ def encode(img: np.ndarray, spec: WefaxSignalSpec) -> tuple[np.ndarray, dict]:
         add(np.where(np.sin(2 * math.pi * STOP_TONE_HZ * t) >= 0, DEV_HZ, -DEV_HZ))
         add(np.full(int(spec.black_after_s * fs), -DEV_HZ))
     add(np.full(int(1.0 * fs), np.nan))
+    info = dict(marks=marks, width=W, height=H, line_s=line_s, n_phasing=n_ph, fs=fs)
+    return np.concatenate(segs), info
 
-    dev = np.concatenate(segs)
+
+def encode(img: np.ndarray, spec: WefaxSignalSpec) -> tuple[np.ndarray, dict]:
+    """Return (complex64 samples, info) for one broadcast of `img` (H×W uint8)."""
+    fs = spec.fs
+    dev, info = deviation(img, spec)
     carrier = ~np.isnan(dev)
     dev = np.where(carrier, dev, 0.0)
     f_inst = dev + spec.carrier_offset_hz + spec.tone_shift_hz
@@ -133,7 +139,6 @@ def encode(img: np.ndarray, spec: WefaxSignalSpec) -> tuple[np.ndarray, dict]:
         sigma2 = (10 ** (-spec.snr_db / 10)) * fs / 2500.0
         noise = (rng.standard_normal(len(x)) + 1j * rng.standard_normal(len(x))) * math.sqrt(sigma2 / 2)
         x = (x + noise).astype(np.complex64)
-    info = dict(marks=marks, width=W, height=H, line_s=line_s, n_phasing=n_ph, fs=fs)
     return x, info
 
 

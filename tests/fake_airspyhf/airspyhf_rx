@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Fake airspyhf_rx for tests. Behaviour from FAKE_AIRSPY_MODE:
+
+emit (default)    write float32 I/Q noise until SIGINT, then print "Caught signal 2" to stdout
+stall             write for 0.5 s, then nothing (still answers SIGINT)
+exit              write for 0.5 s, then exit 1 with a message on stderr
+crash             write for 0.3 s, then die with SIGSEGV
+garbage           misaligned bytes, NaN and Inf values
+never             "No devices attached." on stderr, exit 1 at once
+ignore_sigint     like emit, but SIGINT is ignored (needs SIGKILL)
+file              copy FAKE_AIRSPY_FILE to stdout, then exit 1 (unplug)
+fail_first:N      exit 1 at once on the first N runs (counted in FAKE_AIRSPY_STATE), then emit
+Every run appends its argv to FAKE_AIRSPY_LOG.
+"""
+import os
+import signal
+import struct
+import sys
+import time
+
+mode = os.environ.get("FAKE_AIRSPY_MODE", "emit")
+logf = os.environ.get("FAKE_AIRSPY_LOG")
+if logf:
+    with open(logf, "a") as f:
+        f.write(" ".join(sys.argv[1:]) + "\n")
+out = sys.stdout.buffer
+stop = False
+
+
+def on_int(signum, frame):
+    global stop
+    stop = True
+
+
+if mode == "ignore_sigint":
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+else:
+    signal.signal(signal.SIGINT, on_int)
+
+if mode.startswith("fail_first:"):
+    n = int(mode.split(":")[1])
+    state = os.environ["FAKE_AIRSPY_STATE"]
+    runs = int(open(state).read()) if os.path.exists(state) else 0
+    open(state, "w").write(str(runs + 1))
+    if runs < n:
+        sys.stderr.write("airspyhf_open() failed\n")
+        sys.exit(1)
+    mode = "emit"
+
+if mode == "never":
+    sys.stderr.write("No devices attached.\n")
+    sys.exit(1)
+
+sys.stderr.write("************** [low]\n")
+sys.stderr.flush()
+
+if mode == "file":
+    with open(os.environ["FAKE_AIRSPY_FILE"], "rb") as f:
+        while True:
+            b = f.read(1 << 16)
+            if not b or stop:
+                break
+            out.write(b)
+    out.flush()
+    sys.stderr.write("USB transfer error\n")
+    sys.exit(1)
+
+chunk = struct.pack("<2048f", *([0.001, -0.002] * 1024))
+t0 = time.monotonic()
+while not stop:
+    el = time.monotonic() - t0
+    if mode == "stall" and el > 0.5:
+        time.sleep(0.05)
+        continue
+    if mode == "exit" and el > 0.5:
+        sys.stderr.write("device lost\n")
+        sys.exit(1)
+    if mode == "crash" and el > 0.3:
+        os.kill(os.getpid(), signal.SIGSEGV)
+    if mode == "garbage":
+        out.write(b"\x01\x02\x03")
+        out.write(struct.pack("<4f", float("nan"), float("inf"), 1e30, -float("inf")))
+    else:
+        out.write(chunk)
+    out.flush()
+    time.sleep(0.01)
+out.write(b"Caught signal 2\n")
+out.flush()
+sys.exit(0)

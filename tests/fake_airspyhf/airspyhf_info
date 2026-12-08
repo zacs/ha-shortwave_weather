@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Fake airspyhf_info. FAKE_AIRSPY_NODEV=1: no device. FAKE_AIRSPY_RATES: kS/s list."""
+import os
+import sys
+
+print("AirSpy HF library version: 1.8.1")
+if os.environ.get("FAKE_AIRSPY_NODEV") == "1":
+    sys.stderr.write("No devices attached.\n")
+    sys.exit(1)
+rates = os.environ.get("FAKE_AIRSPY_RATES", "912 768 456 384 256 192").split()
+print("S/N: 0x3652A8C82A1B2C3D")
+print("Part ID: 0x00000000")
+print("Firmware Version: R3.0.7-CD")
+print("Available sample rates: " + " ".join(f"{r} kS/s" for r in rates))
+print("")
