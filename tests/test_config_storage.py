@@ -112,10 +112,9 @@ def test_atomic_write_and_jsonl(tmp_path):
     files.append_jsonl(j, {"a": 1})
     with open(j, "a") as f:
         f.write('{"torn": ')  # simulated crash mid-line
-    files.append_jsonl(j, {"a": 2})
-    assert [o.get("a") for o in files.read_jsonl(j)] == [1]  # torn line swallowed the next one
+    files.append_jsonl(j, {"a": 2})  # starts a new line: the torn one cannot swallow it
     files.append_jsonl(j, {"a": 3})
-    assert [o["a"] for o in files.read_jsonl(j) if "a" in o] == [1, 3]
+    assert [o.get("a") for o in files.read_jsonl(j)] == [1, 2, 3]
 
 
 def test_disk_guard(tmp_path):
