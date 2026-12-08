@@ -54,8 +54,11 @@ def append_jsonl(path: str, obj: Any) -> None:
     """Append one JSON line with a single write() on an O_APPEND descriptor."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     line = (json.dumps(obj, sort_keys=True, default=str, ensure_ascii=False) + "\n").encode("utf-8")
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    fd = os.open(path, os.O_RDWR | os.O_APPEND | os.O_CREAT, 0o644)
     try:
+        size = os.fstat(fd).st_size
+        if size and os.pread(fd, 1, size - 1) != b"\n":
+            line = b"\n" + line  # a torn last line must not swallow this record
         os.write(fd, line)
         os.fsync(fd)
     finally:
