@@ -10,6 +10,8 @@
 IMAGE ?= marinewx
 BUILD_FLAGS ?=
 SOAK_S ?= 3600
+# host port of the web UI: HOST_PORT from .env, else 8080
+HOST_PORT ?= $(or $(shell sed -n 's/^HOST_PORT=//p' .env 2>/dev/null | tail -1),8080)
 
 .PHONY: build test-image test soak up down logs status clean
 
@@ -38,7 +40,7 @@ logs:
 
 status:
 	docker compose ps
-	@curl -fsS http://127.0.0.1:8080/healthz && echo
+	@curl -fsS http://127.0.0.1:$(HOST_PORT)/healthz && echo
 
 clean:
 	rm -rf soak

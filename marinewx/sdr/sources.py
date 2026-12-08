@@ -29,8 +29,9 @@ from . import usb
 log = logging.getLogger("sdr")
 
 # Used only by the synthetic source, and by the planner until a real device
-# has reported its own rates.
-DEFAULT_RATES = [192000.0, 256000.0, 384000.0, 456000.0, 768000.0, 912000.0]
+# has reported its own rates. These are what an HF+ Discovery with firmware
+# R5.0.1-CD reports (airspyhf_info, library 1.8.1).
+DEFAULT_RATES = [192000.0, 228000.0, 384000.0, 456000.0, 650000.0, 768000.0, 912000.0]
 
 
 class NoDevice(Exception):

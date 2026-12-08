@@ -20,7 +20,7 @@ from marinewx.navtex import encoder as NE
 from marinewx.plan import Target, pack
 from marinewx.radio import ChannelRunner, ImageSink, RadioWorker, worker_main
 from marinewx.sdr import usb
-from marinewx.sdr.sources import (FileSource, NoDevice, ProcessCapture, SourceError, SyntheticSource,
+from marinewx.sdr.sources import (DEFAULT_RATES, FileSource, NoDevice, ProcessCapture, SourceError, SyntheticSource,
                                   parse_info, sanitize)
 from marinewx.storage.files import DiskGuard
 
@@ -127,6 +127,40 @@ def test_parse_info_and_sanitize():
     assert np.all(np.isfinite(y)) and y[0] == 1 + 1j and y[1] == 0 and y[3].real == 100 and y[3].imag == 0.5
     clean = np.ones(8, dtype=np.complex64)
     assert sanitize(clean) is clean
+
+
+# airspyhf_info from a real HF+ Discovery (library 1.8.1), serial replaced.
+REAL_INFO = """AirSpy HF library version: 1.8.1
+
+S/N: 0x3652A8C82A1B2C3D
+Part ID: 0x00000002
+Firmware Version: R5.0.1-CD
+Available sample rates: 912 kS/s 768 kS/s 650 kS/s 456 kS/s 384 kS/s 228 kS/s 192 kS/s
+"""
+
+
+def test_real_device_info_and_plans():
+    (d,) = parse_info(REAL_INFO)
+    rates = [912e3, 768e3, 650e3, 456e3, 384e3, 228e3, 192e3]
+    assert d == {"serial": SERIAL, "rates": rates, "part_id": "0x00000002", "firmware": "R5.0.1-CD"}
+    assert sorted(DEFAULT_RATES) == sorted(rates)
+    assert pack("wefax", [8682e3], rates).sample_rate == 192e3
+    assert pack("navtex", [518e3, 490e3], rates).sample_rate == 192e3
+    assert pack("wefax", [8682e3, 8459e3], rates).sample_rate == 384e3
+    # two channels about 400 kHz apart need the 650 kS/s rate
+    p = pack("wefax", [8682e3, 8682e3 - 420e3], rates)
+    assert p.sample_rate == 650e3 and len(p.channels_hz) == 2
+
+
+@pytest.mark.parametrize("fs", [228000.0, 650000.0])
+def test_navtex_at_the_newer_firmware_rates(tmp_path, fs):
+    """228 and 650 kS/s give fractional decimated rates; decode must not care."""
+    x, _ = NE.modulate(_navtex_bits(), NE.NavtexSignalSpec(fs=fs, carrier_offset_hz=0.3 * fs, snr_db=15, seed=3))
+    p = tmp_path / f"nav_{int(518e3 - 0.3 * fs)}Hz_{int(fs)}sps.cf32"
+    x.astype(np.complex64).tofile(p)
+    assert FileSource(f"file:{p}", Clock()).fixed_tuning == (518e3 - 0.3 * fs, fs)
+    r, _ = _decode_navtex_file(tmp_path, f"file:{p}?speed=max")
+    assert (r["b1"], r["b2"], r["serial"], r["errors"]) == ("W", "A", "42", 0)
 
 
 # ------------------------------------------------------------------ the capture process

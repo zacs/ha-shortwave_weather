@@ -54,8 +54,8 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
    cd ha-shortwave_weather
    ```
 
-2. **Optional: secrets.** For Home Assistant or a web password, copy the
-   example and fill it in. `.env` is gitignored.
+2. **Optional: `.env`.** For Home Assistant, a web password or a different
+   web port, copy the example and fill it in. `.env` is gitignored.
 
    ```bash
    cp .env.example .env
@@ -84,9 +84,13 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
    docker compose up -d --build
    ```
 
-5. Open `http://<host>:8080/`. The **Status** page shows the radio state,
-   the plan in use and why, and the next switch. Within a few seconds it
-   should say *streaming*.
+   If it fails with `Bind for 0.0.0.0:8080 failed: port is already
+   allocated`, something else on the host uses port 8080. Set another port
+   in `.env` (e.g. `HOST_PORT=8090`) and run the command again.
+
+5. Open `http://<host>:8080/` (or your `HOST_PORT`). The **Status** page
+   shows the radio state, the plan in use and why, and the next switch.
+   Within a few seconds it should say *streaming*.
 
 The defaults are WEFAX from NMC Point Reyes on 8682 kHz, plus NAVTEX on
 518 kHz during USCG Astoria's (W) slots. Change them on **Settings**, or in
@@ -123,7 +127,7 @@ several, or to pin this one:
 
 * **From the app:** the **Status** page shows the device's serial, firmware
   and supported sample rates. The log has a line like
-  `Airspy HF device 0x3652A8C82A1B2C3D firmware … rates …`.
+  `Airspy HF device 0x3652A8C82A1B2C3D firmware R5.0.1-CD rates 912k,768k,…`.
 * **With `airspyhf_info`.** Stop the app first, because the radio can be open
   in only one program at a time.
 
@@ -135,6 +139,17 @@ several, or to pin this one:
   ```
   ```bash
   docker compose start
+  ```
+
+  The output looks like this (firmware R5.0.1):
+
+  ```
+  AirSpy HF library version: 1.8.1
+
+  S/N: 0x3652A8C82A1B2C3D
+  Part ID: 0x00000002
+  Firmware Version: R5.0.1-CD
+  Available sample rates: 912 kS/s 768 kS/s 650 kS/s 456 kS/s 384 kS/s 228 kS/s 192 kS/s
   ```
 
   Look for `S/N: 0x…`. Set `SDR_SERIAL` (Settings → Radio, or compose) to
@@ -517,6 +532,7 @@ asks for.
 | Image entity: forbidden (403) | Token isn't an administrator's | Use an admin's token once, or create the helper by hand |
 | HA image entity shows nothing | HA can't fetch the image | Set `PUBLIC_BASE_URL` to an address HA can reach; open `<PUBLIC_BASE_URL>/latest.png` from the HA host |
 | Sensors vanish after an HA restart | Expected for REST states | They come back within `HA_REPUBLISH_S` |
+| `docker compose up`: `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another program or container uses host port 8080 | Find it with `docker ps --filter publish=8080` or `sudo ss -ltnp 'sport = :8080'`. Or set `HOST_PORT=8090` in `.env`, run `docker compose up -d` again and use that port in `PUBLIC_BASE_URL` |
 | Container unhealthy | Web server or supervisor stuck | `docker compose logs`; a restart is automatic (`unless-stopped` plus the healthcheck); report it |
 | Settings field greyed out | Set in compose or `.env` | Change it there and `docker compose up -d` |
 | Status: "Free disk space is below … MB" | Below `MIN_FREE_DISK_MB`; decoding continues, nothing is saved | Free space, or lower `RETENTION_DAYS`/`RETENTION_MAX_GB` |
@@ -553,6 +569,9 @@ like.
 1. **Device seen.** Plug in the HF+ and run `lsusb` on the host: expect
    `03eb:800c`. Then run `docker compose run --rm marinewx airspyhf_info`:
    expect `S/N: 0x…`, a firmware version and a list of sample rates.
+   (Seen on one device with firmware R5.0.1-CD: 912, 768, 650, 456, 384, 228
+   and 192 kS/s. The app picks the lowest rate that covers the plan, and all
+   seven decode in tests.)
 2. **Streaming.** `docker compose up -d`, open Status. Within 10 s you
    should see:
    * state *streaming*;

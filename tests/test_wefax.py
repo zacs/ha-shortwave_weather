@@ -86,6 +86,18 @@ def test_second_fixture_and_ioc288():
     assert similarity(img, px) > 0.9
 
 
+@pytest.mark.parametrize("fs", [5078.125, 4750.0, 7125.0])
+def test_decoder_rates_from_real_firmware_rates(fs):
+    """What the channelizer hands the decoder at 650, 228/912 and 456 kS/s."""
+    img = fixture_img(lines=120)
+    x, _ = E.encode(img, E.WefaxSignalSpec(fs=fs, snr_db=18, carrier_offset_hz=30, clock_ppm=-20, seed=5))
+    d, sink = run(x, fs=fs)
+    assert len(sink.images) == 1
+    meta, px = sink.images[0]
+    assert meta["end_reason"] == "stop" and not meta["partial"]
+    assert similarity(img, px) > 0.92
+
+
 @pytest.mark.parametrize("lpm", [60, 90, 240])
 def test_other_lpm(lpm):
     img = E.test_chart(height=60)
