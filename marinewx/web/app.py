@@ -231,7 +231,7 @@ async def auth_mw(request: web.Request, handler):
                 ok = False
         if not ok:
             return web.Response(status=401, text="Authentication required.",
-                                headers={"WWW-Authenticate": 'Basic realm="marinewx", charset="UTF-8"'})
+                                headers={"WWW-Authenticate": 'Basic realm="Shortwave Weather", charset="UTF-8"'})
     return await handler(request)
 
 

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Marine WX{% endblock %} · marinewx</title>
+<title>{% block title %}{% endblock %}{% if self.title() %} · {% endif %}Shortwave Weather</title>
 <link rel="stylesheet" href="/static/style.css">
 <script src="/static/app.js" defer></script>
 </head>
 <body>
 <header>
   <nav>
-    <a href="/" class="brand">Marine WX</a>
+    <a href="/" class="brand">Shortwave Weather</a>
     <a href="/" {% if path == "/" or path.startswith("/image") %}class="on"{% endif %}>Fax</a>
     <a href="/navtex" {% if path.startswith("/navtex") %}class="on"{% endif %}>NAVTEX</a>
     <a href="/status" {% if path.startswith("/status") %}class="on"{% endif %}>Status</a>
@@ -26,6 +26,6 @@
 {% endif %}
 {% block content %}{% endblock %}
 </main>
-<footer>marinewx {{ version }} · times shown in {{ cfg.TZ }}, stored in UTC</footer>
+<footer>Shortwave Weather {{ version }} · times shown in {{ cfg.TZ }}, stored in UTC</footer>
 </body>
 </html>

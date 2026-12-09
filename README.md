@@ -1,4 +1,4 @@
-# ha-shortwave_weather (marinewx)
+# Shortwave Weather
 
 A self-contained Docker image (amd64) that receives two marine weather
 services with an **Airspy HF+ Discovery** and a **YouLoop** antenna:

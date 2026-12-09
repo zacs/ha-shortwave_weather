@@ -624,6 +624,6 @@ def main() -> int:
         port = int(env.get("WEB_PORT", "8080"))
     except ValueError:
         port = 8080
-    log.info("marinewx %s starting", __version__)
+    log.info("Shortwave Weather %s starting", __version__)
     asyncio.run(serve(env, data_dir, host, port))
     return 0

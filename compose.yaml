@@ -1,4 +1,4 @@
-# Marine WEFAX + NAVTEX receiver for the Airspy HF+ Discovery.
+# Shortwave Weather: WEFAX + NAVTEX receiver for the Airspy HF+ Discovery.
 #
 # This file is the install. To set it up:
 #   1. Check the two lines marked ">>>" below: the web port and the data folder.

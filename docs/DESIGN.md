@@ -1,4 +1,4 @@
-# Design: marine WEFAX + NAVTEX receiver
+# Design: Shortwave Weather (WEFAX + NAVTEX receiver)
 
 One amd64 Docker image. An Airspy HF+ Discovery with a YouLoop receives HF
 radiofacsimile (WEFAX) and 518/490 kHz NAVTEX. Results show on a small web UI

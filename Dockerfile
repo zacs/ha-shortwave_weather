@@ -75,7 +75,7 @@ CMD ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]
 
 # ---------------------------------------------------------------- runtime (default)
 FROM base AS runtime
-LABEL org.opencontainers.image.title="marinewx" \
+LABEL org.opencontainers.image.title="Shortwave Weather" \
       org.opencontainers.image.description="WEFAX and NAVTEX receiver for the Airspy HF+ Discovery, with a web UI and Home Assistant publishing"
 # Runs as root: libusb must open /dev/bus/usb/BBB/DDD read-write, and the
 # host's device nodes are root-owned unless a udev rule says otherwise. See the
