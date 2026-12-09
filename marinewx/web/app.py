@@ -155,6 +155,8 @@ def alerts(app) -> list[dict]:
 
 def html(request: web.Request, name: str, status: int = 200, **ctx) -> web.Response:
     app = _app(request)
+    if status == 200 and hasattr(app, "learn_origin"):
+        app.learn_origin(_origin(request))  # Home Assistant's image links need it
     ctx.setdefault("alerts", alerts(app))
     ctx.setdefault("msg", request.query.get("msg"))
     ctx.setdefault("msg_ok", request.query.get("ok") == "1")
@@ -187,7 +189,7 @@ def _image_urls(app, row: dict) -> dict:
     r["url"] = f"/images/{row['id']}.png"
     r["thumb_url"] = f"/thumbs/{row['id']}.jpg"
     r["page_url"] = f"/image/{row['id']}"
-    base = (app.cfg.PUBLIC_BASE_URL or "").rstrip("/")
+    base = app.base_url()
     if base:
         r["absolute_url"] = base + r["url"]
     return r
@@ -357,12 +359,22 @@ def _settings_fields(app, submitted: dict | None = None, errs: dict | None = Non
 
 async def settings_page(request: web.Request) -> web.Response:
     app = _app(request)
+    app.learn_origin(_origin(request))  # before the hints below are worked out
     return html(request, "settings.html", sections=_settings_fields(app), ha=app.publisher.status(),
-                image_url_template=_image_template(app))
+                image_url_template=_image_template(app, request), this_origin=_origin(request),
+                learned_origin=app.learned_origin)
 
 
-def _image_template(app) -> str:
-    base = (app.cfg.PUBLIC_BASE_URL or "http://<this-host>:8080").rstrip("/")
+def _origin(request: web.Request) -> str:
+    """This app's address as the browser sees it, with the host port.
+
+    Inside the container the app can't know which host port compose
+    published, but the browser that opened the page does."""
+    return f"{request.scheme}://{request.host}"
+
+
+def _image_template(app, request: web.Request) -> str:
+    base = app.base_url() or _origin(request)
     p = app.cfg.HA_ENTITY_PREFIX
     return "{{ state_attr('sensor.%s_fax_last_image', 'image_url') or '%s/latest.png' }}" % (p, base)
 
@@ -390,7 +402,8 @@ async def settings_post(request: web.Request) -> web.Response:
     errs = app.save_settings(updates, clear)
     if errs:
         return html(request, "settings.html", sections=_settings_fields(app, updates, errs),
-                    ha=app.publisher.status(), image_url_template=_image_template(app),
+                    ha=app.publisher.status(), image_url_template=_image_template(app, request),
+                    this_origin=_origin(request), learned_origin=app.learned_origin,
                     msg="Some fields were not saved: " + ", ".join(sorted(errs)), msg_ok=False)
     raise redirect("/settings", "Settings saved.")
 

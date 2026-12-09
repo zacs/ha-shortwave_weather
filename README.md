@@ -26,7 +26,7 @@ Design notes and the reasons behind them: [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Contents
 
-* [First-time setup](#first-time-setup)
+* [Install with Docker Compose](#install-with-docker-compose)
 * [Finding the radio's serial number](#finding-the-radios-serial-number)
 * [Aiming the YouLoop](#aiming-the-youloop)
 * [WEFAX frequencies](#wefax-frequencies)
@@ -38,31 +38,17 @@ Design notes and the reasons behind them: [docs/DESIGN.md](docs/DESIGN.md).
 * [Troubleshooting](#troubleshooting)
 * [Unverified without hardware](#unverified-without-hardware)
 
-## First-time setup
+## Install with Docker Compose
+
+`compose.yaml` is the install. The web port, the data folder and every
+setting are in that one file. Until a ready-made image is published, Compose
+builds the image from this repository, so the file stays next to the source.
 
 You need a Linux x86-64 host with Docker Engine and the Compose plugin, the
 HF+ Discovery on a USB port, and the YouLoop on its HF input.
 
-1. **Get the code and build the image.** The first build fetches Debian
-   packages and the libairspyhf source, so it needs internet. After that,
-   nothing does.
-
-   ```bash
-   git clone https://github.com/zacs/ha-shortwave_weather.git
-   ```
-   ```bash
-   cd ha-shortwave_weather
-   ```
-
-2. **Optional: `.env`.** For Home Assistant, a web password or a different
-   web port, copy the example and fill it in. `.env` is gitignored.
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Turn off USB autosuspend for the radio** on the host. Autosuspend can
-   stop the HF+ between retunes. For a quick test:
+1. **Turn off USB autosuspend for the radio** on the host (once).
+   Autosuspend can stop the HF+ between retunes. For a quick test:
 
    ```bash
    echo -1 | sudo tee /sys/module/usbcore/parameters/autosuspend
@@ -78,23 +64,86 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
    Laptop power managers such as TLP have their own USB autosuspend setting.
    Exclude `03eb:800c` there too.
 
-4. **Start it.**
+2. **Get the files.** The first build fetches Debian packages and the
+   libairspyhf source, so it needs internet. After that, nothing does.
+
+   ```bash
+   git clone https://github.com/zacs/ha-shortwave_weather.git
+   ```
+   ```bash
+   cd ha-shortwave_weather
+   ```
+
+3. **Edit `compose.yaml`.** Two lines are marked `>>>`:
+
+   * **Web port:** `- "8080:8080"`, meaning *port on this machine : port
+     in the container*. If 8080 is already used on this machine, change the
+     **first** number only, e.g. `- "8090:8080"`. Leave the second at 8080.
+   * **Data folder:** `- ./data:/data`. Images, the NAVTEX log, the
+     database and settings saved on the Settings page are kept here. Change
+     the left side to keep them somewhere else.
+
+   Under `environment:` every setting is listed, commented out, with its
+   default. Uncomment one to fix its value:
+
+   ```yaml
+       environment:
+         DATA_DIR: /data
+         TZ: America/Los_Angeles
+         NAVTEX_STATIONS: W
+   ```
+
+   A setting fixed here shows read-only (*set in compose*) on the Settings
+   page. Anything left commented out can be changed on the Settings page
+   instead, and is saved in the data folder.
+
+4. **Optional: the Home Assistant token and the web password.** These don't
+   go in `compose.yaml`. Enter them on the Settings page, or copy
+   `.env.example` to `.env` next to `compose.yaml` and fill them in. `.env`
+   is gitignored.
+
+5. **Start it.**
 
    ```bash
    docker compose up -d --build
    ```
 
-   If it fails with `Bind for 0.0.0.0:8080 failed: port is already
-   allocated`, something else on the host uses port 8080. Set another port
-   in `.env` (e.g. `HOST_PORT=8090`) and run the command again.
-
-5. Open `http://<host>:8080/` (or your `HOST_PORT`). The **Status** page
-   shows the radio state, the plan in use and why, and the next switch.
-   Within a few seconds it should say *streaming*.
+6. Open `http://<host>:8080/`, using the first number of your port line.
+   The **Status** page shows the radio state, the plan in use and why, and
+   the next switch. Within a few seconds it should say *streaming*.
 
 The defaults are WEFAX from NMC Point Reyes on 8682 kHz, plus NAVTEX on
 518 kHz during USCG Astoria's (W) slots. Change them on **Settings**, or in
 `compose.yaml`.
+
+**Changing `compose.yaml` later.** Run `docker compose up -d` after editing:
+Compose recreates the container with the new values. Changes on the Settings
+page apply at once.
+
+**Updating.** Pull and rebuild:
+
+```bash
+git pull
+```
+```bash
+docker compose up -d --build
+```
+
+If `git pull` refuses because you edited `compose.yaml`, set your edits
+aside, pull, and put them back:
+
+```bash
+git stash
+```
+```bash
+git pull
+```
+```bash
+git stash pop
+```
+
+Once an image is published, `compose.yaml` on its own will be the whole
+install: its `build: .` line goes and `image:` names the published image.
 
 **How the container reaches the radio.** `compose.yaml` mounts the whole
 `/dev/bus/usb` and allows USB character devices (`device_cgroup_rules:
@@ -291,20 +340,26 @@ token. No integration needs installing in HA.
 1. In HA: your profile → **Security** → **Long-lived access tokens** →
    create one. To create the image entity automatically it must belong to an
    **administrator**.
-2. In `.env` (or on **Settings → Home Assistant**):
+2. On **Settings → Home Assistant**, or in `.env`:
 
    ```
    HA_URL=http://192.168.1.10:8123
    HA_TOKEN=eyJ...
-   PUBLIC_BASE_URL=http://192.168.1.20:8080
    ```
 
-   * Use **IP addresses**. `homeassistant.local` usually does not resolve
+   * Use an **IP address**. `homeassistant.local` usually does not resolve
      inside Docker, because mDNS doesn't reach containers.
-   * `PUBLIC_BASE_URL` is this app's address *as the HA server sees it*. HA
-     fetches the fax images from there. Without it the image URL is empty.
    * The token is write-only: it never appears in a page, the API or the
      logs.
+
+   **This app's address.** HA fetches each fax image from this app by URL,
+   so it needs this app's address on your network, with the port from
+   `compose.yaml`, e.g. `http://192.168.1.20:8090`. Nothing is public: it's
+   a LAN address. The app can't see that address from inside Docker, so it
+   learns it from your browser. The first time you open the web UI by the
+   machine's network address (not `localhost`), it remembers that address.
+   **Settings → PUBLIC_BASE_URL** shows the address in use. Set it only if HA
+   reaches this app by a different address, e.g. through a reverse proxy.
 3. Press **Test connection** on Settings.
 
 ### What gets published
@@ -530,11 +585,12 @@ asks for.
 | HA test: cannot connect | Name doesn't resolve in Docker, firewall, https | Use the IP address in `HA_URL`; for https with a self-signed certificate set `HA_VERIFY_SSL=false` |
 | HA test: 401 | Token wrong or revoked | Create a new long-lived token |
 | Image entity: forbidden (403) | Token isn't an administrator's | Use an admin's token once, or create the helper by hand |
-| HA image entity shows nothing | HA can't fetch the image | Set `PUBLIC_BASE_URL` to an address HA can reach; open `<PUBLIC_BASE_URL>/latest.png` from the HA host |
+| HA image entity shows nothing | HA can't fetch the image | Settings → `PUBLIC_BASE_URL` shows the address in use. Open `<that address>/latest.png` from the HA host. If it fails, set `PUBLIC_BASE_URL` to an address HA can reach |
+| Status → Home Assistant: "This app's address isn't known yet" | The web UI was only opened via `localhost` | Open it once from another device by the machine's IP, or set `PUBLIC_BASE_URL` |
 | Sensors vanish after an HA restart | Expected for REST states | They come back within `HA_REPUBLISH_S` |
-| `docker compose up`: `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another program or container uses host port 8080 | Find it with `docker ps --filter publish=8080` or `sudo ss -ltnp 'sport = :8080'`. Or set `HOST_PORT=8090` in `.env`, run `docker compose up -d` again and use that port in `PUBLIC_BASE_URL` |
+| `docker compose up`: `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another program or container uses port 8080 on this machine | In `compose.yaml` change the port line to e.g. `- "8090:8080"` (first number only) and run `docker compose up -d`. Use the new port in the browser. To see what holds 8080: `docker ps --filter publish=8080` or `sudo ss -ltnp 'sport = :8080'` |
 | Container unhealthy | Web server or supervisor stuck | `docker compose logs`; a restart is automatic (`unless-stopped` plus the healthcheck); report it |
-| Settings field greyed out | Set in compose or `.env` | Change it there and `docker compose up -d` |
+| Settings field greyed out | Set in `compose.yaml` or `.env` | Change it there and run `docker compose up -d` |
 | Status: "Free disk space is below … MB" | Below `MIN_FREE_DISK_MB`; decoding continues, nothing is saved | Free space, or lower `RETENTION_DAYS`/`RETENTION_MAX_GB` |
 
 ## Unverified without hardware

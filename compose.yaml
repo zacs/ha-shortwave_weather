@@ -1,27 +1,39 @@
-# Marine WEFAX + NAVTEX receiver (Airspy HF+ Discovery).
+# Marine WEFAX + NAVTEX receiver for the Airspy HF+ Discovery.
 #
-#   cp .env.example .env        # optional: Home Assistant token, web password
-#   docker compose up -d
-#   open http://<this host>:8080/   (or the HOST_PORT you set in .env)
+# This file is the install. To set it up:
+#   1. Check the two lines marked ">>>" below: the web port and the data folder.
+#   2. Optional: uncomment any setting under "environment" to fix its value.
+#      Anything left commented out can be changed later on the Settings page.
+#   3. docker compose up -d --build
+#   4. Open http://<this host>:8080/ (the first number of the port line).
 #
-# Settings: anything set here (or in .env) wins and shows read-only ("set in
-# compose") on /settings. Everything left commented out can be changed on
-# /settings and is saved in ./data. Defaults are shown after each name.
+# The Home Assistant token and the web password don't belong in this file:
+# enter them on the Settings page, or put them in a file named .env next to
+# this one (see .env.example).
+#
+# A setting given here wins and shows read-only ("set in compose") on the
+# Settings page. Defaults are shown after each name. Apply edits to this file
+# with `docker compose up -d`.
 
 services:
   marinewx:
-    build: .
+    build: .                         # builds the image from this folder (until one is published)
     image: marinewx:latest
     container_name: marinewx
     restart: unless-stopped
     init: true                       # tini as PID 1: reaps children, forwards SIGTERM
     stop_grace_period: 30s           # time to stop capture and save a partial fax
     ports:
-      # Port on the host: HOST_PORT in .env (default 8080). Change it if 8080
-      # is taken ("port is already allocated"). The right side stays 8080.
-      - "${HOST_PORT:-8080}:8080"
+      # >>> WEB PORT, as "<port on this machine>:8080".
+      # If 8080 is already used here ("port is already allocated"), change
+      # the FIRST number only, e.g. "8090:8080", then open
+      # http://<this host>:8090/. The second number is the app's port inside
+      # the container: leave it at 8080.
+      - "8080:8080"
     volumes:
-      - ./data:/data                 # images, NAVTEX log, database, saved settings
+      # >>> DATA FOLDER: images, NAVTEX log, database, saved settings.
+      # ./data is next to this file; any host path works.
+      - ./data:/data
       # USB: the whole bus, so unplug/replug and renumbering keep working.
       # Don't map a single /dev/bus/usb/BBB/DDD path: it changes on replug.
       - /dev/bus/usb:/dev/bus/usb
@@ -32,7 +44,7 @@ services:
     # device_cgroup_rules above and use
     # privileged: true
     env_file:
-      - path: .env                   # secrets; gitignored; see .env.example
+      - path: .env                   # optional: token and password; gitignored; see .env.example
         required: false
     # Docker secret instead of a token in .env (uncomment both parts):
     # secrets:
@@ -45,9 +57,8 @@ services:
       # PRIORITY: navtex             # which service wins when the schedule rules don't settle it
       # TZ: UTC                      # display time zone only; everything is stored in UTC
       # LOG_LEVEL: info              # debug | info | warning | error
-      # WEB_USERNAME: ""             # basic auth for the web UI (empty = none); password in .env
+      # WEB_USERNAME: ""             # basic auth for the web UI (empty = none); password: .env or Settings
       # WEB_PUBLIC_IMAGES: "true"    # /latest.png and /images/*.png without auth (HA fetches them)
-      # WEB_PORT: "8080"             # port inside the container (change the right side of "ports" to match)
 
       # -------------------------------------------------- Radio
       # SDR_SOURCE: airspyhf         # airspyhf | synthetic | file:/data/rec.cf32?center_khz=8672&rate=192000
@@ -93,8 +104,9 @@ services:
       # MIN_FREE_DISK_MB: "500"      # below this nothing is saved (decoding continues)
 
       # -------------------------------------------------- Home Assistant
-      # HA_URL and HA_TOKEN go in .env. HA_URL must be reachable from inside
-      # the container: use an IP address, not homeassistant.local.
+      # HA_URL: ""                   # e.g. http://192.168.1.10:8123 (an IP address: .local names
+      #                              # usually don't resolve inside Docker). Empty = HA off.
+      # HA_TOKEN: the token goes in .env or on the Settings page, not here.
       # HA_TOKEN_FILE: /run/secrets/ha_token   # with the secrets block
       # HA_ENTITY_PREFIX: marine
       # HA_REPUBLISH_S: "60"         # republish all states this often
@@ -103,7 +115,8 @@ services:
       # HA_NAVTEX_TYPES: ""          # e.g. ABD (empty = all)
       # HA_NAVTEX_STATIONS: ""       # e.g. W (empty = all)
       # HA_VERIFY_SSL: "true"
-      # PUBLIC_BASE_URL: ""          # this app as HA sees it, e.g. http://192.168.1.20:8080 (the host port)
+      # PUBLIC_BASE_URL: ""          # this app's LAN address as HA sees it, e.g. http://192.168.1.20:8090.
+      #                              # Empty = learned from the first browser visit; set only to override.
     logging:
       driver: json-file
       options:

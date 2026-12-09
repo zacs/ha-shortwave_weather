@@ -70,6 +70,7 @@ RUN apt-get update \
 COPY pytest.ini /app/
 COPY tests /app/tests
 COPY tools /app/tools
+COPY compose.yaml .env.example Dockerfile /app/
 CMD ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]
 
 # ---------------------------------------------------------------- runtime (default)

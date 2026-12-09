@@ -28,6 +28,10 @@ class Publisher:
     def on_status(self, summary: dict) -> None:
         pass
 
+    def base_changed(self) -> None:
+        """This app's address (for image links) became known or changed."""
+        pass
+
     def status(self) -> dict:
         return {"enabled": False, "state": "off"}
 

@@ -339,7 +339,8 @@ SETTINGS: list[Setting] = [
             "Only publish these transmitter letters (empty = all)."),
     Setting("HA_VERIFY_SSL", "Home Assistant", True, p_bool, "Verify HA's TLS certificate.", widget="bool"),
     Setting("PUBLIC_BASE_URL", "Home Assistant", "", p_url,
-            "This app's URL as the HA server sees it, e.g. http://192.168.1.20:8080"),
+            "Optional. This app's address on your network as Home Assistant sees it, for image links."
+            " Empty: learned from the first browser visit."),
 ]
 
 BY_NAME: dict[str, Setting] = {s.name: s for s in SETTINGS}

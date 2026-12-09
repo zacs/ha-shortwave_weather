@@ -67,6 +67,9 @@ def fit_attributes(attrs: dict, text_key: str | None = None, link: str | None = 
     return a
 
 
+NO_BASE_NOTE = "Open this app's web UI once from a browser on your network (or set PUBLIC_BASE_URL) so Home Assistant can fetch the image."
+
+
 class RestPublisher(Publisher):
     def __init__(self, cfg, app=None, session_factory=None) -> None:
         self.cfg = cfg
@@ -113,7 +116,24 @@ class RestPublisher(Publisher):
         return {"Authorization": f"Bearer {self.cfg.HA_TOKEN}", "Content-Type": "application/json"}
 
     def _base(self) -> str:
+        """This app's address for HA: PUBLIC_BASE_URL, else the one the app learned from a browser."""
+        if self.app is not None and hasattr(self.app, "base_url"):
+            return self.app.base_url()
         return (self.cfg.PUBLIC_BASE_URL or "").rstrip("/")
+
+    def base_changed(self) -> None:
+        """Fill in (or correct) the last image's links once the address is known."""
+        st = self.states.get("fax_last_image")
+        if not st or not st["attributes"].get("image_id"):
+            return
+        base, a = self._base(), dict(st["attributes"])
+        i = a["image_id"]
+        a["image_url"] = f"{base}/images/{i}.png" if base else None
+        a["page_url"] = f"{base}/image/{i}" if base else None
+        a.pop("note", None)
+        if not base:
+            a["note"] = NO_BASE_NOTE
+        self._set("fax_last_image", st["entity"], st["state"], a, persist=True)
 
     def _persist_path(self) -> str:
         return os.path.join(self.data_dir, "state", "ha.json")
@@ -165,6 +185,8 @@ class RestPublisher(Publisher):
     def set_config(self, cfg) -> None:
         old = self.cfg
         self.cfg = cfg
+        if old.PUBLIC_BASE_URL != cfg.PUBLIC_BASE_URL:
+            self.base_changed()
         if (old.HA_URL, old.HA_TOKEN, old.HA_ENTITY_PREFIX, old.HA_VERIFY_SSL) != \
                 (cfg.HA_URL, cfg.HA_TOKEN, cfg.HA_ENTITY_PREFIX, cfg.HA_VERIFY_SSL):
             self.connected = False
@@ -210,7 +232,7 @@ class RestPublisher(Publisher):
                  "snr_db": meta.get("snr_db"), "partial": bool(meta.get("partial")),
                  "end_reason": meta.get("end_reason"), "lines": meta.get("height")}
         if not base:
-            attrs["note"] = "Set PUBLIC_BASE_URL so Home Assistant can fetch the image."
+            attrs["note"] = NO_BASE_NOTE
         self._set("fax_last_image", "fax_last_image", iso(started) if started else "unknown", attrs, persist=True)
         self._event("fax_image", {k: attrs[k] for k in ("image_id", "image_url", "page_url", "product", "station",
                                                        "frequency_khz", "quality", "partial")}
@@ -264,7 +286,8 @@ class RestPublisher(Publisher):
              "image_entity": self.image_entity["state"] + (f": {self.image_entity['message']}"
                                                           if self.image_entity.get("message") else "")}
         if not self._base():
-            s["warning"] = "PUBLIC_BASE_URL is not set: Home Assistant cannot fetch fax images."
+            s["warning"] = ("This app's address isn't known yet, so Home Assistant cannot fetch fax images."
+                            " Open the web UI once from a browser on your network, or set PUBLIC_BASE_URL.")
         if self.failed_entities:
             s["rejected_entities"] = dict(self.failed_entities)
         return s
@@ -444,7 +467,7 @@ class RestPublisher(Publisher):
         return f"{self.prefix} fax"
 
     def image_url_template(self) -> str:
-        fallback = (self._base() or "http://<this-host>:8080") + "/latest.png"
+        fallback = (self._base() or "http://<this-host>:<port>") + "/latest.png"
         return "{{ state_attr('sensor.%s_fax_last_image', 'image_url') or '%s' }}" % (self.prefix, fallback)
 
     def _entity_result(self, state: str, msg: str) -> tuple[bool, str]:

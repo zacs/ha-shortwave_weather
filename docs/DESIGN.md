@@ -319,6 +319,18 @@ discovery backend could be added later. Design points:
 * The token is **write-only**. It is never returned by any API, never rendered
   into HTML and never logged: a logging filter redacts it from messages,
   arguments and exception text.
+* **This app's address.** The image entity's URL is fetched by the HA server,
+  so it must be absolute: this app's LAN address with the *host* port. From
+  inside a bridge-networked container the app sees only its container IP and
+  port 8080. The browser knows the real one, so the first page view by a
+  non-loopback `Host` is kept in `state/web_origin.json` and used when
+  `PUBLIC_BASE_URL` is empty. It is not updated by later visits: a changing
+  base would change `image_url`, and HA would then see a "new" image and fire
+  automations falsely. When the address becomes known, the last image's links
+  are filled in and republished. Trade-offs: with basic auth off, any device
+  on the LAN that opens the UI first sets it, and a reverse proxy's scheme
+  isn't seen (`X-Forwarded-*` is not trusted). `PUBLIC_BASE_URL` overrides it
+  for those cases.
 
 **Image entity** (checked against Home Assistant `dev` source, 2026-12):
 
@@ -396,6 +408,17 @@ alternative.
   would lose. `privileged: true` is the documented fallback.
 * **Health.** The HEALTHCHECK runs Python's urllib against `/healthz` (no curl
   in the image). It stays healthy with no SDR.
+* **Compose is the install.** `compose.yaml` holds the port, the data folder
+  and every setting (commented, with defaults that a test checks against the
+  code); `.env` is optional and only for the HA token and web password, which
+  can also be entered in the UI. The app always listens on 8080 inside the
+  container, and the host port is the first number of one literal `ports`
+  line. An earlier `${HOST_PORT:-8080}` in `.env` fell back to 8080 silently
+  when the variable wasn't where Compose looks, and listing `WEB_PORT` with
+  the settings invited changing the inside port, which breaks the mapping and
+  the healthcheck. `build: .` stays
+  until an image is published; then `image:` alone makes the file the whole
+  install.
 * **Tests.** `make test` builds the `test` target and runs the suite in it;
   `make soak` runs `tests/soak.py` there for an hour: the real app as a
   subprocess, plan switches through the override form, random SIGKILLs of the

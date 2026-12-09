@@ -31,9 +31,9 @@
     {% elif f.widget == "textarea" %}
       <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="2">{{ f.value }}</textarea>
     {% else %}
-      <input id="f-{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}">
+      <input id="f-{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}"{% if f.name == "PUBLIC_BASE_URL" %} placeholder="{{ learned_origin or this_origin }}"{% endif %}>
     {% endif %}
-    <div class="help">{{ f.help }}{% if f.error %} <span class="error">{{ f.error }}</span>{% endif %}</div>
+    <div class="help">{{ f.help }}{% if f.name == "PUBLIC_BASE_URL" and not f.value %}{% if learned_origin %} Empty: <code>{{ learned_origin }}</code> is used, the address this app was first opened at from a browser. Set a value only if Home Assistant reaches this app by another address.{% else %} Empty, and not learned yet: you opened this page at <code>{{ this_origin }}</code>, a local-only address. Open the web UI once by this machine's network address, or set the value here.{% endif %}{% endif %}{% if f.error %} <span class="error">{{ f.error }}</span>{% endif %}</div>
     </div>
   </div>
   {% endfor %}
@@ -60,6 +60,6 @@
       - name: "{{ cfg.HA_ENTITY_PREFIX }} fax"
         url: "{{ image_url_template }}"
         verify_ssl: false</pre>
-  <p>Set <b>PUBLIC_BASE_URL</b> to this app's address as Home Assistant sees it (an IP address is safer than a <code>.local</code> name).</p>
+  <p>The address in the template is this app's as Home Assistant sees it: <b>PUBLIC_BASE_URL</b> if set, otherwise the one learned from your browser.</p>
 </details>
 {% endblock %}

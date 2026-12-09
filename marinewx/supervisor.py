@@ -9,18 +9,21 @@ events, and commands go out on a bounded queue.
 from __future__ import annotations
 
 import asyncio
+import ipaddress
+import json
 import logging
 import os
 import signal
 import sys
 import time
 from collections import defaultdict, deque
+from urllib.parse import urlsplit
 
 import numpy as np
 
 from . import __version__
 from .clock import Clock, iso
-from .config import load_config, save_ui_settings
+from .config import load_config, p_url, save_ui_settings
 from .ha.publisher import NullPublisher, Publisher
 from .logutil import set_level, setup_logging
 from .navtex.store import NavtexStore
@@ -29,7 +32,7 @@ from .radio import worker_main
 from .scheduler import Busy, Decision, Scheduler
 from .storage import images
 from .storage.db import Database
-from .storage.files import DiskGuard, cleanup_temp_files
+from .storage.files import DiskGuard, atomic_write_json, cleanup_temp_files
 from .wefax import schedule as wefax_schedule
 from .workers import SupervisedProcess
 
@@ -85,6 +88,7 @@ class App:
         self.navtex = NavtexStore(self.db, data_dir, self.cfg.NAVTEX_DEDUP_HOURS)
         self.scheduler = Scheduler(self.cfg, self.clock)
         self.disk = DiskGuard(data_dir, self.cfg.MIN_FREE_DISK_MB)
+        self.learned_origin = self._load_origin()
         self.publisher = publisher if publisher is not None else make_publisher(self)
         self.recent = RecentLog()
         self.radio = SupervisedProcess("radio", radio_target, lambda c, e: (c, e, self.env, self.data_dir),
@@ -113,6 +117,57 @@ class App:
         self.last_schedule_update: dict | None = None
         self._unindexed: list[dict] = []
         self._unthumbed: list[dict] = []
+
+    # ------------------------------------------------------------ this app's address
+    # Home Assistant fetches fax images by URL, so it needs this app's address
+    # on the LAN with the host port. Inside the container that is invisible
+    # (container IP, port 8080), but the browser that opens the web UI knows
+    # it. The first non-loopback address seen is kept; PUBLIC_BASE_URL wins.
+    def _origin_path(self) -> str:
+        return os.path.join(self.data_dir, "state", "web_origin.json")
+
+    def _load_origin(self) -> str:
+        try:
+            with open(self._origin_path(), encoding="utf-8") as f:
+                return p_url(json.load(f).get("origin", ""))
+        except FileNotFoundError:
+            return ""
+        except Exception as e:
+            log.warning("ignoring %s: %s", self._origin_path(), e)
+            return ""
+
+    def base_url(self) -> str:
+        """Address for links Home Assistant follows: PUBLIC_BASE_URL, else the learned one."""
+        return (self.cfg.PUBLIC_BASE_URL or self.learned_origin or "").rstrip("/")
+
+    def learn_origin(self, origin: str) -> None:
+        if self.learned_origin:
+            return
+        try:
+            origin = p_url(origin)
+            host = urlsplit(origin).hostname or ""
+            if host == "localhost" or host.endswith(".localhost"):
+                return
+            try:
+                ip = ipaddress.ip_address(host)
+                if ip.is_loopback or ip.is_unspecified:
+                    return
+            except ValueError:
+                pass  # a host name
+        except Exception:
+            return
+        self.learned_origin = origin
+        try:
+            atomic_write_json(self._origin_path(), {"origin": origin, "learned_at": iso(self.clock.time())})
+        except Exception as e:
+            log.warning("could not save this app's address: %s", e)
+        if not self.cfg.PUBLIC_BASE_URL:
+            log.info("this app's address is %s (from the browser; used for Home Assistant image links,"
+                     " PUBLIC_BASE_URL overrides it)", origin)
+        try:
+            self.publisher.base_changed()
+        except Exception:
+            log.exception("publisher base_changed failed")
 
     # ------------------------------------------------------------ storage
     def _rebuild(self, db: Database) -> None:

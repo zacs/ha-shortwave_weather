@@ -462,6 +462,46 @@ def test_every_settings_select_shows_its_current_value(tmp_path):
     assert dict((n, re.findall(r'value="([^"]+)" selected', b)[0]) for n, b in selects)["LOG_LEVEL"] == "info"
 
 
+
+def test_app_learns_its_address_from_the_browser(tmp_path):
+    """Home Assistant fetches fax images by URL, so it needs this app's LAN
+    address with the host port ("8090:8080" in compose). The container can't
+    see it; the first browser visit by a network address supplies it."""
+    app = make_app(tmp_path)
+    meta = add_image(app, time.time() - 600)
+    app.publisher.on_image(meta)
+    fax = lambda: app.publisher.states["fax_last_image"]["attributes"]  # noqa: E731
+    assert fax()["image_url"] is None and "Open this app's web UI" in fax()["note"]
+
+    def get(path, host):
+        async def go(c):
+            return await (await c.get(path, headers={"Host": host})).text()
+        return go
+
+    # a loopback visit (on the server itself) is not an address HA can use
+    page = http(app, get("/settings", "127.0.0.1:8090"))
+    assert app.learned_origin == "" and app.base_url() == ""
+    assert "not learned yet: you opened this page at <code>http://127.0.0.1:8090</code>" in page
+    http(app, get("/", "localhost:8090"))
+    assert app.learned_origin == ""
+    # the first visit by a network address is kept and used for HA links
+    http(app, get("/", "192.168.1.20:8090"))
+    assert app.base_url() == "http://192.168.1.20:8090"
+    assert fax()["image_url"] == f"http://192.168.1.20:8090/images/{meta['id']}.png" and "note" not in fax()
+    http(app, get("/status", "10.9.9.9:1234"))  # another address later doesn't move it
+    assert app.base_url() == "http://192.168.1.20:8090"
+    page = http(app, get("/settings", "10.9.9.9:1234"))
+    assert "Empty: <code>http://192.168.1.20:8090</code> is used" in page
+    assert "or &#39;http://192.168.1.20:8090/latest.png&#39;" in page and ":8080" not in page
+    # kept across restarts
+    assert make_app(tmp_path).base_url() == "http://192.168.1.20:8090"
+    # PUBLIC_BASE_URL, when set, wins
+    app2 = make_app(tmp_path, PUBLIC_BASE_URL="http://10.0.0.5:9000/")
+    assert app2.base_url() == "http://10.0.0.5:9000"
+    page = http(app2, get("/settings", "192.168.1.20:8090"))
+    assert "or &#39;http://10.0.0.5:9000/latest.png&#39;" in page and "Empty: <code>" not in page
+
+
 def test_waterfalls_are_compact_and_idle_channels_are_dropped(tmp_path):
     """Every new frequency (overrides, schedule changes) must not keep its
     waterfall forever: months of use would grow memory without bound."""
