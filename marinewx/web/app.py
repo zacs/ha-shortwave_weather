@@ -67,11 +67,11 @@ def make_env(app) -> jinja2.Environment:
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(os.path.join(HERE, "templates")),
                              autoescape=jinja2.select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
 
-    def dt(ts, fmt="%Y-%m-%d %H:%M"):
+    def dt(ts, fmt="%Y-%m-%d %H:%M", zone=True):
         if _missing(ts):
             return "—"
         d = _dt.datetime.fromtimestamp(float(ts), _tz(app.cfg))
-        return d.strftime(fmt) + " " + (d.tzname() or "UTC")
+        return d.strftime(fmt) + (" " + (d.tzname() or "UTC") if zone else "")
 
     def ago(ts):
         if _missing(ts):
@@ -319,16 +319,23 @@ async def navtex_message(request: web.Request) -> web.Response:
     return html(request, "navtex_msg.html", m=m)
 
 
+TIMELINE_CHOICES = (3, 6, 12, 24)
+
+
 async def status_page(request: web.Request) -> web.Response:
     app = _app(request)
     s = app.summary()
+    hours = _int(request.query.get("hours"), int(s["schedule"]["timeline_hours"]), 1, 24)
+    if hours != s["schedule"]["timeline_hours"]:
+        s["schedule"]["timeline"] = app.timeline(float(hours))
+        s["schedule"]["timeline_hours"] = hours
     plan = s["radio"].get("plan") or {}
     band = render.band_polyline(s["radio"].get("band"), usable_frac=app.cfg.USABLE_BW_FRACTION,
                                 channels=plan.get("channels_hz") or [])
     plan_channels = [c["id"] for c in s["radio"]["channels"]]
     wf = [ch for ch in plan_channels if ch in app.waterfall] or \
         [ch for ch in app.waterfall if app.waterfall[ch]][:4]
-    return html(request, "status.html", s=s, band=band, waterfalls=wf,
+    return html(request, "status.html", s=s, band=band, waterfalls=wf, timeline_choices=TIMELINE_CHOICES,
                 status_json=json.dumps(s, indent=1, default=str))
 
 

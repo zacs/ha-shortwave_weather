@@ -200,6 +200,20 @@ NAVTEX broadcasts outside the scheduled slots are missed, and urgent warnings
 can be sent at any time. `PRIORITY=navtex` with a WEFAX schedule limited to the
 products you care about reduces the gap.
 
+**Timeline** (`timeline.py`, Status → Schedule, `schedule.timeline` in
+`/api/status`). `Scheduler.target_at(t)` applies the override and rules 2–4
+for any time, which works because they depend only on the time of day.
+`simulate()` steps it minute by minute over the look-ahead (6 h by default,
+up to 24 h), and every change of target becomes a *switch* row, marked
+automatic or override. Those are merged with the WEFAX station's published
+products and the followed NAVTEX slots. Each broadcast is marked heard (with
+the frequencies) or missed (with the service the radio will be on), using the
+simulated plan at its start time. Busy holds and failure fallbacks depend on
+what happens on air, so they aren't predicted: a hold in progress is noted on
+the first switch. The rows are rebuilt at most once a minute, or when the plan,
+the override or the settings change, because the Status page polls
+`/api/status` every second.
+
 ## WEFAX decoder
 
 * **Demodulation**: shift the *assigned* frequency to 0 Hz, low-pass, then an

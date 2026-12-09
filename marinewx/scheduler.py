@@ -154,18 +154,26 @@ class Scheduler:
                 del self.failed[d.target.key]
         return d
 
-    def next_switch(self, current: Target | None, horizon_min: int = 24 * 60) -> dict | None:
-        """First minute (UTC) at which rules 0 and 2-4 would choose another target."""
+    def target_at(self, t: float) -> tuple[Target, str, str]:
+        """(target, source, reason) that rules 0 and 2-4 give at UTC time t.
+
+        source is "override" or "automatic". Busy holds and failure
+        fallbacks depend on what happens on air, so they are not predicted."""
+        ov = self.override
+        if ov and t < ov["until"]:
+            return ov["target"], "override", "manual override" + (", forced" if ov["force"] else "")
+        d = self.plan_for(minute_of_day(t))
+        return d.target, "automatic", d.reason
+
+    def simulate(self, minutes: int) -> list[tuple[float, Target, str, str]]:
+        """target_at() for each whole minute from the next one, `minutes` ahead."""
         now = self.clock.time()
         start = now - now % 60
-        ov = self.override
-        for k in range(1, horizon_min + 1):
-            t = start + 60 * k
-            if ov and t < ov["until"]:
-                tgt, reason = ov["target"], "manual override"
-            else:
-                d = self.plan_for(minute_of_day(t))
-                tgt, reason = d.target, d.reason
+        return [(start + 60 * k, *self.target_at(start + 60 * k)) for k in range(1, minutes + 1)]
+
+    def next_switch(self, current: Target | None, horizon_min: int = 24 * 60) -> dict | None:
+        """First minute (UTC) at which rules 0 and 2-4 would choose another target."""
+        for t, tgt, _source, reason in self.simulate(horizon_min):
             if current is None or tgt.key != current.key:
                 return {"at": t, "target": tgt.describe(), "reason": reason}
         return None

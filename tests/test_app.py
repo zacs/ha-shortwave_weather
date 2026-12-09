@@ -110,8 +110,15 @@ def test_pages_api_and_images(tmp_path):
                  "/status/waterfall/x.png"):
         assert out[path][0] == 404, path
     assert out["/images/../../etc/passwd.png"][0] == 404
-    assert b"Next fax broadcasts" in out["/status"][1]  # NMC's published schedule
-    assert len(json.loads(out["/api/status"][1])["schedule"]["next_fax"]) == 6
+    # one schedule timeline: now, predicted switches, NMC products and W's slots
+    page = out["/status"][1].decode()
+    assert '<table class="list timeline">' in page and "<b>On now</b>" in page and "<b>6 h</b>" in page
+    assert '<span class="svc svc-wefax">WEFAX</span>' in page and '<span class="svc svc-navtex">NAVTEX</span>' in page
+    sched = json.loads(out["/api/status"][1])["schedule"]
+    tl = sched["timeline"]
+    assert sched["timeline_hours"] == 6 and tl[0]["kind"] == "now" and tl[0]["at_iso"].endswith("Z")
+    assert {r["kind"] for r in tl} >= {"now", "switch", "broadcast"}
+    assert {r["service"] for r in tl if r["kind"] == "broadcast"} == {"wefax", "navtex"}
     # HTML security headers; no secret anywhere
     h = out["/"][2]
     assert "default-src 'self'" in h["Content-Security-Policy"] and h["X-Content-Type-Options"] == "nosniff"

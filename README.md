@@ -109,8 +109,9 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
    ```
 
 6. Open `http://<host>:8080/`, using the first number of your port line.
-   The **Status** page shows the radio state, the plan in use and why, and
-   the next switch. Within a few seconds it should say *streaming*.
+   The **Status** page shows the radio state and, under **Schedule**, a
+   timeline of what the radio is on and every upcoming switch and
+   broadcast. Within a few seconds it should say *streaming*.
 
 The defaults are WEFAX from NMC Point Reyes on 8682 kHz, plus NAVTEX on
 518 kHz during USCG Astoria's (W) slots. Change them on **Settings**, or in
@@ -234,8 +235,8 @@ A loop is directional: it picks up least from the directions its plane faces
 
 NAVTEX transmits only in its slots: with no signal outside them, SNR reads
 low there. WEFAX transmits on a schedule too, so aim during a broadcast.
-**Status → Next fax broadcasts** lists the station's next products and
-times.
+The **Status → Schedule** timeline lists the station's next products and
+the NAVTEX slots, and shows which ones the radio will be tuned for.
 
 `LNA` (preamp) and `AGC` are on by default. With strong local stations, try
 AGC with threshold `high`, or turn AGC off and use `ATTENUATION`.
@@ -468,7 +469,7 @@ actions:
 | `/` | latest fax, receiving now, image list |
 | `/image/{id}` | one fax with its details |
 | `/navtex`, `/navtex/{id}` | messages, fragments, stations heard; one message with all its copies |
-| `/status` | radio, signal meters, waterfalls, band spectrum, schedule, override, workers, storage, HA, errors |
+| `/status` | radio, signal meters, waterfalls, band spectrum, schedule timeline (`?hours=3`…`24`), override, workers, storage, HA, errors |
 | `/settings` | all settings; HA test and image-entity buttons |
 | `/latest.png` | newest complete fax (ETag/Last-Modified; a placeholder until the first one) |
 | `/images/{id}.png` | a fax (immutable, cached for a year) |
@@ -478,6 +479,21 @@ actions:
 Optional basic auth for the whole UI: `WEB_USERNAME` and `WEB_PASSWORD`.
 `/healthz` and, by default, the image paths stay public. Form posts must come
 from the app's own pages.
+
+**The schedule timeline** on Status is one table, in time order, for the
+next 6 hours (3, 12 or 24 on request):
+
+| Row | Type | What it says | Frequency |
+|---|---|---|---|
+| **now** | service on air | *automatic*, *override*, or *holding for a reception*, and the rule's reason | current frequencies |
+| **Switch** | service switched to | *automatic* (schedule rules) or *override*, and the reason, e.g. `NAVTEX slot W (Astoria) 1540+10m` | new frequencies |
+| **Override ends** | | when an override runs out without a change of frequency | |
+| broadcast | WEFAX or NAVTEX | the WEFAX product from the station's published schedule, or a followed NAVTEX station's slot | where it will be heard, or *missed: radio on …* |
+
+Switches are predicted with the same rules the scheduler uses live. A switch
+can wait while a fax or message is still being received
+(`MAX_IMAGE_MINUTES`, `NAVTEX_HOLD_MAX_MIN`). `/api/status` has the same rows
+under `schedule.timeline`.
 
 `/healthz`, and so Docker's health status, does **not** depend on the radio.
 No SDR, no signal or a quiet band is normal on HF and a restart would not
@@ -649,8 +665,8 @@ like.
 7. **Unplug and replug** while streaming, mid-fax if you can. Status should
    show *no device*. After replugging, *streaming* within a few seconds, and
    the interrupted fax saved as partial.
-8. **First real fax.** Wait for a broadcast listed under Status → Next fax
-   broadcasts.
+8. **First real fax.** Wait for a WEFAX broadcast that the Status →
+   Schedule timeline shows with a frequency (not *missed*).
    * Expect *receiving*, then a saved image labelled from the schedule.
    * Note *Clock error (phasing)* on the image page over a few images. If it
      is steady (e.g. +1.5 ppm), add it to `CLOCK_PPM`, so faxes joined after

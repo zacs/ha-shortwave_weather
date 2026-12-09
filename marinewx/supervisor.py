@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 import numpy as np
 
 from . import __version__
+from . import timeline as timeline_mod
 from .clock import Clock, iso
 from .config import load_config, p_url, save_ui_settings
 from .ha.publisher import NullPublisher, Publisher
@@ -43,6 +44,7 @@ HEARTBEAT_STALE_S = 30.0
 STATUS_FRESH_S = 10.0
 WATERFALL_ROWS = 300
 WATERFALL_KEEP_S = 3600.0  # drop an idle channel's waterfall after this
+TIMELINE_HOURS = 6.0  # default look-ahead of the schedule timeline
 RETENTION_EVERY_S = 3600.0
 SCHEDULE_UPDATE_EVERY_S = 24 * 3600.0
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,6 +105,7 @@ class App:
         self.decision: Decision | None = None
         self.next_switch: dict | None = None
         self._next_switch_at = 0.0
+        self._timeline_cache: tuple | None = None
         self._last_ha_status = -1e9
         self.switches: deque = deque(maxlen=50)
         self.pp_q: asyncio.Queue | None = None
@@ -552,7 +555,8 @@ class App:
                 "switches": [dict(s, at_iso=iso(s["at"])) for s in list(self.switches)[:20]],
                 "navtex_slots": self.scheduler.navtex_slots(),
                 "fax_station": self.cfg.WEFAX_STATION,
-                "next_fax": self._next_fax(),
+                "timeline_hours": TIMELINE_HOURS,
+                "timeline": self.timeline(TIMELINE_HOURS),
             },
             "live": list(self.live.values()),
             "storage": {"disk": self.disk.usage(), "images": n_images, "db_recoveries": self.db.recoveries,
@@ -565,15 +569,26 @@ class App:
             "schedule_update": self.last_schedule_update,
         }
 
-    def _next_fax(self) -> list[dict]:
-        if self.cfg.MODE == "navtex":
-            return []
+    def timeline(self, hours: float = TIMELINE_HOURS) -> list[dict]:
+        """Switches, broadcasts and the override end for the next `hours` (see timeline.py).
+
+        Rebuilt at most once a minute, or when the plan, override or settings change."""
+        now = self.clock.time()
+        ov = self.scheduler.override
+        d = self.decision
+        key = (int(now // 60), hours, self.current.key if self.current else None, id(self.cfg),
+               (ov["target"].key, ov["until"], ov["force"]) if ov else None, d.rule if d else None)
+        if self._timeline_cache and self._timeline_cache[0] == key:
+            return self._timeline_cache[1]
         try:
-            return wefax_schedule.next_broadcasts(wefax_schedule.load_table(), self.cfg.WEFAX_STATION,
-                                                  self.clock.time())
+            rows = timeline_mod.build(self.scheduler, self.current, d, now, hours)
         except Exception as e:  # a bad schedule file must not break /status
-            log.warning("WEFAX schedule unavailable: %s", e)
-            return []
+            log.warning("timeline unavailable: %s", e)
+            rows = []
+        for r in rows:
+            r["at_iso"] = iso(r["at"])
+        self._timeline_cache = (key, rows)
+        return rows
 
     def ha_summary(self) -> dict:
         rs = self.radio_status if self.radio_fresh() else {}
