@@ -248,7 +248,7 @@ class BandSpectrum:
         seg = x[: n * self.nfft].reshape(n, self.nfft) * self.win
         p = np.fft.fftshift((np.abs(np.fft.fft(seg, axis=1)) ** 2).mean(axis=0))
         p = p.reshape(self.bins, -1).mean(axis=1)
-        self.result = {"center_hz": plan.center_hz, "rate": plan.sample_rate,
+        self.result = {"center_hz": plan.center_hz, "rate": plan.sample_rate, "nfft": self.nfft,
                        "db": [round(float(v), 1) for v in 10 * np.log10(np.maximum(p, 1e-20))]}
 
 

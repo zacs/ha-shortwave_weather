@@ -57,17 +57,21 @@
 <h2 id="schedule">Schedule</h2>
 {% set sc = s.schedule %}
 {% set tl = sc.timeline %}
+{% set icons = {"ok": "✓", "partial": "◐", "fail": "✗", "skip": "–", "none": "–", "live": "●"} %}
 <div class="filters small">
-  <span class="muted">Frequency switches, broadcasts and overrides for the next</span>
-  {% for h in timeline_choices %}{% if h == sc.timeline_hours %}<b>{{ h }} h</b>{% else %}<a href="?hours={{ h }}#schedule">{{ h }} h</a>{% endif %}{% endfor %}
+  <span class="muted">Frequency switches, broadcasts and overrides. Past</span>
+  {% for b in timeline_back_choices %}{% if b == sc.timeline_back_hours %}<b>{{ b }} h</b>{% else %}<a href="?back={{ b }}&amp;hours={{ sc.timeline_hours }}#schedule">{{ b }} h</a>{% endif %}{% endfor %}
+  <span class="muted">· next</span>
+  {% for h in timeline_choices %}{% if h == sc.timeline_hours %}<b>{{ h }} h</b>{% else %}<a href="?back={{ sc.timeline_back_hours }}&amp;hours={{ h }}#schedule">{{ h }} h</a>{% endif %}{% endfor %}
 </div>
 <table class="list timeline">
-  <thead><tr><th>Time{% if tl %} ({{ tl[0].at|dt("%Z", False) }}){% endif %}</th><th>Starts</th><th>Type</th><th>What</th><th>Frequency</th></tr></thead>
-  {% set ns = namespace(day=(tl[0].at|dt("%a %d %b", False)) if tl else None) %}
+  <thead><tr><th>Time{% if tl %} ({{ tl[0].at|dt("%Z", False) }}){% endif %}</th><th>Starts</th><th>Type</th><th>What</th><th>Frequency</th><th>Result</th></tr></thead>
+  {# a day row wherever the day changes; today's rows at the top need none #}
+  {% set ns = namespace(day=s.time|dt("%a %d %b", False)) %}
   {% for r in tl %}
   {% set day = r.at|dt("%a %d %b", False) %}
-  {% if day != ns.day %}<tr class="day"><td colspan="5">{{ day }}</td></tr>{% set ns.day = day %}{% endif %}
-  <tr class="{{ r.kind }}{% if r.kind == 'broadcast' and not r.listening %} missed{% endif %}">
+  {% if day != ns.day %}<tr class="day"><td colspan="6">{{ day }}</td></tr>{% set ns.day = day %}{% endif %}
+  <tr{% if r.kind == "now" %} id="now"{% endif %} class="{{ r.kind }}{% if r.past %} past{% endif %}{% if r.result and r.result.status in ("skip", "none") %} missed{% endif %}">
     <td class="mono">{% if r.kind == "now" %}now{% else %}{{ r.at|dt("%H:%M", False) }}{% endif %}</td>
     <td class="muted">{% if r.kind != "now" %}{{ r.at|ago }}{% endif %}</td>
     <td>{% if r.service %}<span class="svc svc-{{ r.service }}">{{ r.service|upper }}</span>{% endif %}</td>
@@ -83,17 +87,28 @@
     {% elif r.kind == "override_end" %}
       <b>Override ends</b>
       <div class="small muted">{{ r.detail }}</div>
+    {% elif r.kind == "gap" %}
+      <b>App not running</b> <span class="small muted">{{ r.detail }}</span>
+    {% elif r.kind == "outage" %}
+      <b>Radio not receiving</b>
+      <div class="small muted">{{ r.detail }}</div>
     {% else %}
       {{ r.what }}{% if r.detail %} <span class="small muted">{{ r.detail }}</span>{% endif %}
       {% if r.service == "navtex" and not r.verified %}<span class="badge">unverified</span>{% endif %}
     {% endif %}
     </td>
-    <td>{% if r.freqs_khz %}<span class="mono">{% for f in r.freqs_khz %}{{ "%g"|format(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</span> kHz{% elif r.kind == "broadcast" %}<span class="muted">missed: radio on {{ (r.radio_on or "nothing")|upper }}</span>{% else %}—{% endif %}</td>
+    <td>{% if r.freqs_khz %}<span class="mono">{% for f in r.freqs_khz %}{{ "%g"|format(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</span> kHz{% else %}—{% endif %}</td>
+    <td>{% if r.result %}<span class="res res-{{ r.result.status }}">{{ icons[r.result.status] }} {{ r.result.text }}</span>{% for l in r.result.links %} <a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}{% endif %}</td>
   </tr>
   {% endfor %}
 </table>
 <p class="muted small">
-  Switches are predicted from the schedule rules and the override. A switch waits while a fax (up to {{ cfg.MAX_IMAGE_MINUTES }} min)
+  Past rows: what the radio was on (checked every second) and what came of each broadcast.
+  <span class="res res-ok">✓</span> received (links open the fax or the messages),
+  <span class="res res-partial">◐</span> partial,
+  <span class="res res-fail">✗</span> the radio was on it and nothing was decoded, or it delivered no samples,
+  <span class="res res-skip">–</span> not listening, or the app wasn't running.
+  Future switches are predicted from the schedule rules and the override; a switch waits while a fax (up to {{ cfg.MAX_IMAGE_MINUTES }} min)
   or a NAVTEX message (up to {{ cfg.NAVTEX_HOLD_MAX_MIN }} min) is still being received.
   WEFAX products: {{ sc.fax_station }}'s published schedule. While the radio is on WEFAX, NAVTEX broadcasts outside the followed slots are missed.
 </p>
@@ -116,16 +131,6 @@
   {% endfor %}
 </table>
 </details>
-
-{% if sc.switches %}
-<details>
-<summary>Recent switches ({{ sc.switches|length }})</summary>
-<table class="list">
-  <thead><tr><th>At</th><th>To</th><th>Reason</th></tr></thead>
-  {% for w in sc.switches %}<tr><td>{{ w.at|dt("%m-%d %H:%M:%S") }}</td><td>{{ w.to }}</td><td>{{ w.reason }}</td></tr>{% endfor %}
-</table>
-</details>
-{% endif %}
 
 <h2>Workers</h2>
 {% set wk = s.worker %}

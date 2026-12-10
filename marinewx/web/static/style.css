@@ -75,6 +75,14 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 table.timeline tr.now td { background: #eef4fc; }
 table.timeline tr.switch td, table.timeline tr.override_end td { background: #fff6df; }
 table.timeline tr.missed td { color: var(--muted); }
+table.timeline tr.past td:nth-child(-n+2) { color: var(--muted); }
+table.timeline tr.gap td, table.timeline tr.outage td { background: #fdeeee; }
+.res { font-weight: 600; }
+.res-ok { color: #1d6b33; }
+.res-partial { color: #8a5a00; }
+.res-fail { color: #a1261f; }
+.res-live { color: var(--accent); }
+.res-skip, .res-none { color: var(--muted); font-weight: 400; }
 table.timeline tr.missed .svc { opacity: .55; }
 table.timeline tr.day td { background: #eef1f4; font-size: 12.5px; font-weight: 600; padding: 2px 8px; }
 table.timeline td:first-child { white-space: nowrap; }

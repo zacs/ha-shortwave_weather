@@ -320,15 +320,18 @@ async def navtex_message(request: web.Request) -> web.Response:
 
 
 TIMELINE_CHOICES = (3, 6, 12, 24)
+TIMELINE_BACK_CHOICES = (0, 1, 3, 6, 12, 24)
 
 
 async def status_page(request: web.Request) -> web.Response:
     app = _app(request)
     s = app.summary()
-    hours = _int(request.query.get("hours"), int(s["schedule"]["timeline_hours"]), 1, 24)
-    if hours != s["schedule"]["timeline_hours"]:
-        s["schedule"]["timeline"] = app.timeline(float(hours))
-        s["schedule"]["timeline_hours"] = hours
+    sc = s["schedule"]
+    hours = _int(request.query.get("hours"), int(sc["timeline_hours"]), 1, 24)
+    back = _int(request.query.get("back"), int(sc["timeline_back_hours"]), 0, 24)
+    if (hours, back) != (sc["timeline_hours"], sc["timeline_back_hours"]):
+        sc["timeline"] = app.timeline(float(hours), float(back))
+        sc["timeline_hours"], sc["timeline_back_hours"] = hours, back
     plan = s["radio"].get("plan") or {}
     band = render.band_polyline(s["radio"].get("band"), usable_frac=app.cfg.USABLE_BW_FRACTION,
                                 channels=plan.get("channels_hz") or [])
@@ -336,6 +339,7 @@ async def status_page(request: web.Request) -> web.Response:
     wf = [ch for ch in plan_channels if ch in app.waterfall] or \
         [ch for ch in app.waterfall if app.waterfall[ch]][:4]
     return html(request, "status.html", s=s, band=band, waterfalls=wf, timeline_choices=TIMELINE_CHOICES,
+                timeline_back_choices=TIMELINE_BACK_CHOICES,
                 status_json=json.dumps(s, indent=1, default=str))
 
 

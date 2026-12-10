@@ -211,8 +211,36 @@ the frequencies) or missed (with the service the radio will be on), using the
 simulated plan at its start time. Busy holds and failure fallbacks depend on
 what happens on air, so they aren't predicted: a hold in progress is noted on
 the first switch. The rows are rebuilt at most once a minute, or when the plan,
-the override or the settings change, because the Status page polls
-`/api/status` every second.
+the override, the settings or what has been received change, because the
+Status page polls `/api/status` every second.
+
+**The past** (look-back 3 h by default, up to 24 h). Predictions can't say
+what happened, so the supervisor keeps a **listening log**
+(`listening.py`, table `listening`): stretches of (service, frequencies,
+receiving, rule, reason). A plan change starts a stretch at once; the radio
+starting or stopping samples starts one only after the new state has held
+20 s, dated from when it changed, so a capture restart at a switch isn't an
+outage. The open stretch's end is written every minute, so a crash
+overstates it by at most that. Past switches, *app not running* gaps
+(holes over 2 min) and *radio not receiving* outages (over 1 min) come from
+the log. Each past broadcast is then matched to what was stored:
+* WEFAX: an image belongs to the latest product of the configured station
+  scheduled no more than 1 min after it started and no more than 30 min
+  before; images of other stations, or with no product near, get rows of
+  their own. With no image, the log over the product's first 5 minutes
+  (start tone and phasing) decides: on the station's frequency and receiving
+  → *nothing received*; on it with no samples → *radio not receiving*; on
+  something else → *not listening*; no stretch → *no record*. A product
+  whose start was heard stays *listening* until it could have ended (next
+  product, at most 25 min) and been post-processed (2 min).
+* NAVTEX: copies whose B1 is the slot's station, heard from 1 min before
+  the slot to 2 min after it; else fragments on the station's frequency
+  (they have no B1); else the log over the slot. Copies matched to no slot
+  are grouped per station (gaps under 20 min) into rows of their own.
+The log is kept 30 days (pruned with retention). It is the one thing in
+the database not rebuilt from files: after a rebuild the log restarts from
+that minute. Stored images and messages still show as received; broadcasts
+before the rebuild that left nothing show *no record*.
 
 ## WEFAX decoder
 
@@ -313,6 +341,9 @@ state/                           HA flags etc.
   trailing lines are ignored when rebuilding.
 * If the database fails `PRAGMA quick_check` at startup, or raises "malformed"
   at runtime, it is moved aside and rebuilt from the sidecars and JSONL.
+* The `listening` table (what the radio was on, for the Status timeline's
+  past rows) exists only in the database: it is not rebuilt, and is pruned
+  after 30 days.
 * Retention runs hourly: maximum age, then maximum total size (oldest first).
   Below `MIN_FREE_DISK_MB`, decoding continues but nothing is saved, and the UI
   shows a warning.

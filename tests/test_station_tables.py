@@ -89,7 +89,9 @@ def test_navtex_slot_precedence():
     assert slots["H"]["starts"] == NS.imo_slot_starts("H") and not slots["H"]["verified"]
     assert slots["H"]["starts"][0] == 70  # H = 0110
     assert slots["Q"] == {"starts": [100], "duration": 12, "verified": True,
-                          "source": "configured (NAVTEX_SLOTS)", "name": slots["Q"]["name"]}
+                          "source": "configured (NAVTEX_SLOTS)", "name": slots["Q"]["name"],
+                          "freq_khz": slots["Q"]["freq_khz"]}
+    assert slots["W"]["freq_khz"] == 518.0 and slots["H"]["freq_khz"] in (490.0, 518.0)
     # every bundled slot agrees with the IMO allocation for its letter
     for st in NS.load_table()["stations"]:
         assert sorted(NS._hhmm(x) for x in st["slots"]) == sorted(NS.imo_slot_starts(st["b1"]))

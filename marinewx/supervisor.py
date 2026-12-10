@@ -26,6 +26,8 @@ from . import timeline as timeline_mod
 from .clock import Clock, iso
 from .config import load_config, p_url, save_ui_settings
 from .ha.publisher import NullPublisher, Publisher
+from .listening import KEEP_DAYS as LISTENING_KEEP_DAYS
+from .listening import ListeningLog
 from .logutil import set_level, setup_logging
 from .navtex.store import NavtexStore
 from .plan import Target
@@ -45,6 +47,7 @@ STATUS_FRESH_S = 10.0
 WATERFALL_ROWS = 300
 WATERFALL_KEEP_S = 3600.0  # drop an idle channel's waterfall after this
 TIMELINE_HOURS = 6.0  # default look-ahead of the schedule timeline
+TIMELINE_BACK_HOURS = 3.0  # default look-back (past rows with their results)
 RETENTION_EVERY_S = 3600.0
 SCHEDULE_UPDATE_EVERY_S = 24 * 3600.0
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +92,8 @@ class App:
         self.db = Database(os.path.join(data_dir, "db", "marine.sqlite"), rebuild=self._rebuild)
         self.navtex = NavtexStore(self.db, data_dir, self.cfg.NAVTEX_DEDUP_HOURS)
         self.scheduler = Scheduler(self.cfg, self.clock)
+        self.listening = ListeningLog(self.db)
+        self._listening_warned = -1e9
         self.disk = DiskGuard(data_dir, self.cfg.MIN_FREE_DISK_MB)
         self.learned_origin = self._load_origin()
         self.publisher = publisher if publisher is not None else make_publisher(self)
@@ -226,6 +231,10 @@ class App:
             await asyncio.wait_for(self.publisher.stop(), timeout=3.0)
         except Exception:
             pass
+        try:
+            self.listening.close(self.clock.time())
+        except Exception:
+            pass
         self.db.close()
         logging.getLogger().removeHandler(self.recent)
         log.info("stopped")
@@ -247,6 +256,7 @@ class App:
         if self.current is None or d.target.key != self.current.key:
             self._switch(d)
         self.decision = d
+        self._log_listening()
         now = self.clock.monotonic()
         if now >= self._next_switch_at:
             self.next_switch = self.scheduler.next_switch(self.current)
@@ -257,6 +267,26 @@ class App:
                 self.publisher.on_status(self.ha_summary())
             except Exception:
                 log.exception("publisher status failed")
+
+    def _log_listening(self) -> None:
+        """Record what the radio is on and whether samples are flowing (listening.py)."""
+        cur = self.current
+        rs = self.radio_status if self.radio_fresh() else {}
+        receiving = bool(cur is not None and rs.get("state") == "streaming"
+                         and rs.get("target") == [cur.service, list(cur.freqs_hz)])
+        if rs:
+            detail = str(rs.get("detail") or rs.get("state") or "")
+        else:
+            detail = {"disabled": "radio worker paused after repeated crashes",
+                      "backoff": "radio worker restarting"}.get(self.radio.state, "no status from the radio worker")
+        d = self.decision
+        try:
+            self.listening.update(self.clock.time(), cur, receiving, d.rule if d else None,
+                                  d.reason if d else None, detail)
+        except Exception as e:
+            if self.clock.monotonic() - self._listening_warned > 600:
+                self._listening_warned = self.clock.monotonic()
+                log.warning("cannot record what the radio is on: %s", e)
 
     def _busy(self) -> Busy | None:
         if self.radio_status_mono is None or self.clock.monotonic() - self.radio_status_mono > STATUS_FRESH_S:
@@ -446,6 +476,10 @@ class App:
         except OSError:
             pass
         res["orphan_thumbs_removed"] = removed
+        try:
+            self.listening.prune(self.clock.time() - LISTENING_KEEP_DAYS * 86400)
+        except Exception as e:
+            log.warning("cannot prune the listening log: %s", e)
         res["at"] = self.clock.time()
         self.last_retention = res
         return res
@@ -556,7 +590,8 @@ class App:
                 "navtex_slots": self.scheduler.navtex_slots(),
                 "fax_station": self.cfg.WEFAX_STATION,
                 "timeline_hours": TIMELINE_HOURS,
-                "timeline": self.timeline(TIMELINE_HOURS),
+                "timeline_back_hours": TIMELINE_BACK_HOURS,
+                "timeline": self.timeline(TIMELINE_HOURS, TIMELINE_BACK_HOURS),
             },
             "live": list(self.live.values()),
             "storage": {"disk": self.disk.usage(), "images": n_images, "db_recoveries": self.db.recoveries,
@@ -569,26 +604,53 @@ class App:
             "schedule_update": self.last_schedule_update,
         }
 
-    def timeline(self, hours: float = TIMELINE_HOURS) -> list[dict]:
-        """Switches, broadcasts and the override end for the next `hours` (see timeline.py).
+    def timeline(self, hours: float = TIMELINE_HOURS, back_hours: float = TIMELINE_BACK_HOURS) -> list[dict]:
+        """The last `back_hours` with results and the next `hours` (see timeline.py).
 
-        Rebuilt at most once a minute, or when the plan, override or settings change."""
+        Rebuilt at most once a minute, or when the plan, override, settings or
+        what has been received change."""
         now = self.clock.time()
         ov = self.scheduler.override
         d = self.decision
-        key = (int(now // 60), hours, self.current.key if self.current else None, id(self.cfg),
-               (ov["target"].key, ov["until"], ov["force"]) if ov else None, d.rule if d else None)
+        c = self.counters
+        lr = self.listening.row
+        key = (int(now // 60), hours, back_hours, self.current.key if self.current else None, id(self.cfg),
+               (ov["target"].key, ov["until"], ov["force"]) if ov else None, d.rule if d else None,
+               c.get("images_saved"), c.get("navtex_copies"), c.get("navtex_fragments"), len(self.live),
+               (lr["id"], lr["receiving"]) if lr else None)
         if self._timeline_cache and self._timeline_cache[0] == key:
             return self._timeline_cache[1]
         try:
-            rows = timeline_mod.build(self.scheduler, self.current, d, now, hours)
-        except Exception as e:  # a bad schedule file must not break /status
+            past = self._past(now - back_hours * 3600 - 3600, now)
+        except Exception as e:  # the future part still works
+            log.warning("timeline: past results unavailable: %s", e)
+            past = None
+        try:
+            rows = timeline_mod.build(self.scheduler, self.current, d, now, hours,
+                                      back_hours=back_hours, past=past)
+        except Exception as e:  # a bad schedule file or database trouble must not break /status
             log.warning("timeline unavailable: %s", e)
             rows = []
         for r in rows:
             r["at_iso"] = iso(r["at"])
         self._timeline_cache = (key, rows)
         return rows
+
+    def _past(self, t0: float, t1: float) -> dict:
+        """What happened in [t0, t1], for the timeline's past rows."""
+        q = self.db.query
+        return {
+            "log": self.listening.rows(t0, t1, t1),
+            "images": q("SELECT id, started_at, ended_at, freq_hz, station, product, quality, partial, end_reason "
+                        "FROM images WHERE started_at >= ? AND started_at <= ? ORDER BY started_at",
+                        (t0, t1)),
+            "copies": q("SELECT c.heard_at, c.freq_hz, c.message_id, c.complete, m.b1, m.b2, m.serial, "
+                        "m.first_heard FROM navtex_copies c JOIN navtex_messages m ON m.id = c.message_id "
+                        "WHERE c.heard_at >= ? AND c.heard_at <= ? ORDER BY c.heard_at", (t0, t1)),
+            "fragments": q("SELECT heard_at, freq_hz FROM navtex_fragments WHERE heard_at >= ? AND heard_at <= ?",
+                           (t0, t1)),
+            "live": list(self.live.values()),
+        }
 
     def ha_summary(self) -> dict:
         rs = self.radio_status if self.radio_fresh() else {}

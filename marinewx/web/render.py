@@ -42,14 +42,22 @@ def band_polyline(band: dict | None, width: int = 760, height: int = 180, usable
     lo = float(np.percentile(db, 2)) - 3
     hi = max(float(db.max()) + 3, lo + 20)
     n = len(db)
-    xs = np.arange(n) * (width - 1) / max(1, n - 1)
-    ys = height - 1 - (db - lo) / (hi - lo) * (height - 1)
-    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
     rate = float(band["rate"])
     center = float(band["center_hz"])
 
     def xof(f_hz: float) -> float:
         return (f_hz - (center - rate / 2)) / rate * (width - 1)
+
+    # Each point at the centre frequency of its bin: a bin is the mean of
+    # nfft/n FFT bins, FFT bin j (after fftshift) being centre + (j - nfft/2)
+    # * rate/nfft. Spreading the points evenly edge to edge instead would
+    # misplace them by up to one bin (750 Hz at 192 kS/s).
+    nfft = int(band.get("nfft") or n)
+    g = max(1, nfft // n)
+    fk = center + (np.arange(n) * g + (g - 1) / 2 - nfft / 2) * rate / nfft
+    xs = (fk - (center - rate / 2)) / rate * (width - 1)
+    ys = height - 1 - (db - lo) / (hi - lo) * (height - 1)
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
 
     ticks = []
     step = 50e3 if rate > 300e3 else 25e3

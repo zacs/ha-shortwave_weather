@@ -110,8 +110,9 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
 
 6. Open `http://<host>:8080/`, using the first number of your port line.
    The **Status** page shows the radio state and, under **Schedule**, a
-   timeline of what the radio is on and every upcoming switch and
-   broadcast. Within a few seconds it should say *streaming*.
+   timeline of what the radio is on, every upcoming switch and broadcast,
+   and how the past ones went. Within a few seconds it should say
+   *streaming*.
 
 The defaults are WEFAX from NMC Point Reyes on 8682 kHz, plus NAVTEX on
 518 kHz during USCG Astoria's (W) slots. Change them on **Settings**, or in
@@ -236,7 +237,8 @@ A loop is directional: it picks up least from the directions its plane faces
 NAVTEX transmits only in its slots: with no signal outside them, SNR reads
 low there. WEFAX transmits on a schedule too, so aim during a broadcast.
 The **Status → Schedule** timeline lists the station's next products and
-the NAVTEX slots, and shows which ones the radio will be tuned for.
+the NAVTEX slots, and shows which ones the radio will be tuned for. Its past
+rows say what came of each one, so you can compare aims over a few hours.
 
 `LNA` (preamp) and `AGC` are on by default. With strong local stations, try
 AGC with threshold `high`, or turn AGC off and use `ATTENUATION`.
@@ -469,7 +471,7 @@ actions:
 | `/` | latest fax, receiving now, image list |
 | `/image/{id}` | one fax with its details |
 | `/navtex`, `/navtex/{id}` | messages, fragments, stations heard; one message with all its copies |
-| `/status` | radio, signal meters, waterfalls, band spectrum, schedule timeline (`?hours=3`…`24`), override, workers, storage, HA, errors |
+| `/status` | radio, signal meters, waterfalls, band spectrum, schedule timeline (`?back=0`…`24` hours past, `?hours=3`…`24` ahead), override, workers, storage, HA, errors |
 | `/settings` | all settings; HA test and image-entity buttons |
 | `/latest.png` | newest complete fax (ETag/Last-Modified; a placeholder until the first one) |
 | `/images/{id}.png` | a fax (immutable, cached for a year) |
@@ -481,19 +483,43 @@ Optional basic auth for the whole UI: `WEB_USERNAME` and `WEB_PASSWORD`.
 from the app's own pages.
 
 **The schedule timeline** on Status is one table, in time order, for the
-next 6 hours (3, 12 or 24 on request):
+last 3 hours and the next 6 (choose 0 to 24 hours either way):
 
-| Row | Type | What it says | Frequency |
-|---|---|---|---|
-| **now** | service on air | *automatic*, *override*, or *holding for a reception*, and the rule's reason | current frequencies |
-| **Switch** | service switched to | *automatic* (schedule rules) or *override*, and the reason, e.g. `NAVTEX slot W (Astoria) 1540+10m` | new frequencies |
-| **Override ends** | | when an override runs out without a change of frequency | |
-| broadcast | WEFAX or NAVTEX | the WEFAX product from the station's published schedule, or a followed NAVTEX station's slot | where it will be heard, or *missed: radio on …* |
+| Row | Type | What it says | Frequency | Result |
+|---|---|---|---|---|
+| **now** | service on air | *automatic*, *override*, or *holding for a reception*, and the rule's reason | current frequencies | |
+| **Switch** | service switched to | *automatic* (schedule rules) or *override*, and the reason, e.g. `NAVTEX slot W (Astoria) 1540+10m`; *app started* after a restart | new frequencies | past: *receiving*, or *not receiving* and why |
+| **Override ends** | | when an override runs out without a change of frequency | | |
+| broadcast | WEFAX or NAVTEX | the WEFAX product from the station's published schedule, or a followed NAVTEX station's slot | where it is (was) heard | see below |
+| **Radio not receiving** | | the radio was on the plan but delivered no samples, with the radio's reason and for how long | | ✗ |
+| **App not running** | | a hole in the record (stopped, restarted, power cut) and for how long | | |
 
-Switches are predicted with the same rules the scheduler uses live. A switch
-can wait while a fax or message is still being received
+What came of a past broadcast:
+
+| Result | Meaning |
+|---|---|
+| ✓ *received · quality 88*, ✓ *2 messages, 1 new* | decoded; the links open the fax (`/image/…`) or each message (`/navtex/…`) |
+| ◐ *partial*, ◐ *fragments only* | a fax cut short, NAVTEX copies without a complete ending, or text with no decodable header |
+| ✗ *nothing received* / *nothing heard* | the radio was on the right frequency and delivering samples, and nothing was decoded. Usually no signal (aim, propagation, or the station not transmitting) |
+| ✗ *radio not receiving* | the radio was on it but delivered no samples (device unplugged, capture restarting) |
+| – *not listening: radio on …* | the plan had the radio elsewhere |
+| – *no record* | the app wasn't running |
+| ● *listening* / *receiving* | on air now |
+
+Faxes and NAVTEX messages that fit no scheduled broadcast (another station,
+a station you don't follow, a message outside its slot) get rows of their
+own. A future broadcast the plan will miss says *will be missed: radio on …*.
+
+Past rows come from a log of what the radio was on and whether it was
+delivering samples, checked every second and written to the database on
+each change and once a minute (kept 30 days; lost if the database is ever
+rebuilt).
+Future switches are predicted with the same rules the scheduler uses live. A
+switch can wait while a fax or message is still being received
 (`MAX_IMAGE_MINUTES`, `NAVTEX_HOLD_MAX_MIN`). `/api/status` has the same rows
-under `schedule.timeline`.
+under `schedule.timeline`, each past one with `"past": true` and a `result`
+(`status`: `ok`, `partial`, `fail`, `skip`, `none` or `live`, `text`, and
+`links`).
 
 `/healthz`, and so Docker's health status, does **not** depend on the radio.
 No SDR, no signal or a quiet band is normal on HF and a restart would not
@@ -666,8 +692,9 @@ like.
    show *no device*. After replugging, *streaming* within a few seconds, and
    the interrupted fax saved as partial.
 8. **First real fax.** Wait for a WEFAX broadcast that the Status →
-   Schedule timeline shows with a frequency (not *missed*).
-   * Expect *receiving*, then a saved image labelled from the schedule.
+   Schedule timeline shows with a frequency (not *will be missed*).
+   * Expect *receiving*, then a saved image labelled from the schedule, and
+     a ✓ with a link on that broadcast's row afterwards.
    * Note *Clock error (phasing)* on the image page over a few images. If it
      is steady (e.g. +1.5 ppm), add it to `CLOCK_PPM`, so faxes joined after
      phasing are straight too.
@@ -675,7 +702,9 @@ like.
    saved image should be a real chart, complete or partial.
 10. **First real NAVTEX.** In an Astoria slot, expect a message with a `W…`
     ID on the NAVTEX page. Check that the type names (B2) match the text
-    (e.g. B for gale warnings), and that W appears in Stations heard.
+    (e.g. B for gale warnings), and that W appears in Stations heard. After
+    the slot, its timeline row says ✓ with links, or ✗ *nothing heard*:
+    then aim (see above) and watch the next slot.
 11. **Canadian stations** (optional). Confirm the letters and times as
     described in [NAVTEX stations](#navtex-stations), then enable them.
 12. **Home Assistant.**

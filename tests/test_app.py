@@ -116,7 +116,8 @@ def test_pages_api_and_images(tmp_path):
     assert '<span class="svc svc-wefax">WEFAX</span>' in page and '<span class="svc svc-navtex">NAVTEX</span>' in page
     sched = json.loads(out["/api/status"][1])["schedule"]
     tl = sched["timeline"]
-    assert sched["timeline_hours"] == 6 and tl[0]["kind"] == "now" and tl[0]["at_iso"].endswith("Z")
+    assert sched["timeline_hours"] == 6 and sched["timeline_back_hours"] == 3
+    assert [r["kind"] for r in tl].count("now") == 1 and tl[0]["at_iso"].endswith("Z")
     assert {r["kind"] for r in tl} >= {"now", "switch", "broadcast"}
     assert {r["service"] for r in tl if r["kind"] == "broadcast"} == {"wefax", "navtex"}
     # HTML security headers; no secret anywhere
@@ -378,6 +379,49 @@ def test_supervised_process_commands_events_and_clean_stop():
     assert sp.state == "stopped" and not sp.send({"type": "ping"})
 
 
+def test_status_timeline_past_results_link_to_the_data(tmp_path):
+    """The supervisor records what the radio is on; the Status timeline then
+    shows how each past broadcast went, linked to the fax and the messages."""
+    import datetime as dt
+
+    def T(hh, mm, ss=0):
+        return dt.datetime(2026, 12, 9, hh, mm, ss, tzinfo=dt.timezone.utc).timestamp()
+
+    clock = FakeClock(dt.datetime(2026, 12, 9, 14, 30, tzinfo=dt.timezone.utc))
+    app = S.App({"DATA_DIR": str(tmp_path), "MIN_FREE_DISK_MB": "0", "SDR_SOURCE": "synthetic",
+                 "NAVTEX_STATIONS": "W"}, str(tmp_path), clock=clock)
+    app._open_storage()
+    while clock.time() < T(15, 50):  # the radio streams whatever it is told to
+        app.tick()
+        cur = app.current
+        app._on_event({"type": "status", "state": "streaming", "detail": "",
+                       "target": [cur.service, list(cur.freqs_hz)]})
+        clock.advance(10)
+    log = app.listening.rows(0, clock.time(), clock.time())
+    assert [(r["service"], r["freqs"], r["receiving"]) for r in log] == [
+        ("wefax", "8682", True), ("navtex", "518", True)]
+    assert log[1]["start"] == T(15, 38) and log[1]["rule"] == "navtex_slot"
+    img = add_image(app, T(14, 35, 20))
+    add_navtex(app, at=T(15, 41))
+
+    async def go(c):
+        r = await c.get("/status?back=3&hours=3")
+        return await r.text(), json.loads(await (await c.get("/api/status")).text())
+
+    page, api = http(app, go)
+    assert f'<a href="/image/{img["id"]}">image</a>' in page and "✓ received · quality 90" in page
+    assert '<a href="/navtex/1">WE12</a>' in page and "✓ 1 message, 1 new" in page
+    assert "✗ nothing received" in page  # 14:45: on 8682, receiving, nothing decoded
+    assert "– not listening: radio on NAVTEX 518 kHz" in page  # 15:44
+    assert page.count("<b>3 h</b>") == 2 and 'href="?back=1&amp;hours=3#schedule"' in page and 'id="now"' in page
+    tl = api["schedule"]["timeline"]
+    past = [r for r in tl if r.get("past")]
+    assert past and all(r["at"] <= api["time"] for r in past)
+    assert any(r["kind"] == "switch" and r["service"] == "navtex" for r in past)
+    app.listening.close(clock.time())
+    app.db.close()
+
+
 # ------------------------------------------------------------------ render helpers
 def test_render_helpers():
     png = render.waterfall_png([[float(i % 10) for i in range(96)] for _ in range(20)])
@@ -389,6 +433,27 @@ def test_render_helpers():
     b = render.band_polyline({"center_hz": 8672e3, "rate": 192e3, "db": [-90.0] * 256}, channels=[8682e3])
     assert b["usable"][0] < b["center_x"] < b["usable"][1] and b["channels"][0]["x"] > b["center_x"]
     assert render.band_polyline(None) is None
+
+
+@pytest.mark.parametrize("k", [141, 211, 25])
+def test_band_plot_puts_a_carrier_at_its_frequency(k):
+    """A carrier peaks on the plot where the axis says its frequency is. The
+    carriers sit on the centres of plot bins (750 Hz wide at 192 kS/s, each
+    the mean of 4 FFT bins), so the peak must land within a tenth of a bin."""
+    from types import SimpleNamespace
+    from marinewx.radio import BandSpectrum
+    fs, center = 192e3, 508e3
+    offset_hz = (4 * k + 1.5 - 512) * fs / 1024  # k=141: 10.03 kHz, 211: 62.53, 25: -76.97
+    n = np.arange(16 * 1024)
+    x = (np.exp(2j * np.pi * offset_hz * n / fs) + 1e-3 * np.random.default_rng(1).standard_normal(len(n))
+         ).astype(np.complex64)
+    bs = BandSpectrum()
+    bs.maybe_update(x, SimpleNamespace(center_hz=center, sample_rate=fs), now=10.0)
+    b = render.band_polyline(bs.result, channels=[center + offset_hz])
+    pts = [tuple(map(float, p.split(","))) for p in b["points"].split()]
+    peak_x = min(pts, key=lambda p: p[1])[0]  # smallest y = highest level
+    px_per_hz = (b["w"] - 1) / fs
+    assert abs(peak_x - b["channels"][0]["x"]) <= 0.1 * 750 * px_per_hz
 
 
 # ------------------------------------------------------------------ the whole thing

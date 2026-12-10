@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS navtex_copies (
   copy_uid TEXT UNIQUE
 );
 CREATE INDEX IF NOT EXISTS navtex_copies_msg ON navtex_copies(message_id);
+CREATE INDEX IF NOT EXISTS navtex_copies_heard ON navtex_copies(heard_at);
 
 CREATE TABLE IF NOT EXISTS navtex_fragments (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -78,6 +79,20 @@ CREATE TABLE IF NOT EXISTS navtex_fragments (
   copy_uid TEXT UNIQUE
 );
 CREATE INDEX IF NOT EXISTS navtex_frag_heard ON navtex_fragments(heard_at DESC);
+
+-- what the radio was on and whether it was receiving (listening.py)
+CREATE TABLE IF NOT EXISTS listening (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  start REAL NOT NULL,
+  end REAL NOT NULL,
+  service TEXT NOT NULL,
+  freqs TEXT NOT NULL,
+  receiving INTEGER NOT NULL,
+  rule TEXT,
+  reason TEXT,
+  detail TEXT
+);
+CREATE INDEX IF NOT EXISTS listening_end ON listening(end);
 
 CREATE TABLE IF NOT EXISTS stations_heard (
   letter TEXT PRIMARY KEY,

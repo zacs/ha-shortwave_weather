@@ -47,21 +47,24 @@ def station_info(b1: str) -> dict | None:
 
 
 def slots_for(letters: list[str], overrides: dict | None = None) -> dict[str, dict]:
-    """Letter -> {starts (minutes UTC), duration, verified, source, name}."""
+    """Letter -> {starts (minutes UTC), duration, verified, source, name, freq_khz}."""
     out: dict[str, dict] = {}
     overrides = overrides or {}
     for b1 in letters:
         b1 = b1.upper()
         st = station_info(b1)
         name = st["name"] if st else f"Station {b1}"
+        freq = float(st.get("freq_khz") or 518.0) if st else 518.0
         if b1 in overrides:
             o = overrides[b1]
             out[b1] = {"starts": sorted(o["starts"]), "duration": o.get("duration", SLOT_MIN), "verified": True,
-                       "source": "configured (NAVTEX_SLOTS)", "name": name}
+                       "source": "configured (NAVTEX_SLOTS)", "name": name, "freq_khz": freq}
         elif st:
             out[b1] = {"starts": sorted(_hhmm(t) for t in st["slots"]), "duration": st.get("duration_min", SLOT_MIN),
-                       "verified": bool(st.get("verified")), "source": st.get("source", ""), "name": name}
+                       "verified": bool(st.get("verified")), "source": st.get("source", ""), "name": name,
+                       "freq_khz": freq}
         else:
             out[b1] = {"starts": imo_slot_starts(b1), "duration": SLOT_MIN, "verified": False,
-                       "source": "IMO standard slot for this letter; not verified for your station", "name": name}
+                       "source": "IMO standard slot for this letter; not verified for your station", "name": name,
+                       "freq_khz": freq}
     return out
