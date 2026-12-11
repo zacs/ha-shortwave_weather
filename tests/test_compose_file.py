@@ -29,7 +29,7 @@ def test_one_plain_port_line_to_the_apps_port():
     ports = section(compose, "    ports:\n", "    volumes:\n")
     active = [ln.strip() for ln in ports.splitlines()[1:] if not ln.strip().startswith("#")]
     # one literal mapping, no ${VAR} indirection that can silently fall back
-    assert active == ['- "8080:8080"']
+    assert active == ['- "8090:8080"']
     assert re.search(r"^\s+WEB_PORT=8080\b", docker, re.M) and re.search(r"^EXPOSE 8080$", docker, re.M)
     assert "'WEB_PORT', '8080'" in docker  # the healthcheck's default
 

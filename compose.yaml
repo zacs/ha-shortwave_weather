@@ -5,7 +5,7 @@
 #   2. Optional: uncomment any setting under "environment" to fix its value.
 #      Anything left commented out can be changed later on the Settings page.
 #   3. docker compose up -d --build
-#   4. Open http://<this host>:8080/ (the first number of the port line).
+#   4. Open http://<this host>:8090/ (the first number of the port line).
 #
 # The Home Assistant token and the web password don't belong in this file:
 # enter them on the Settings page, or put them in a file named .env next to
@@ -25,11 +25,11 @@ services:
     stop_grace_period: 30s           # time to stop capture and save a partial fax
     ports:
       # >>> WEB PORT, as "<port on this machine>:8080".
-      # If 8080 is already used here ("port is already allocated"), change
-      # the FIRST number only, e.g. "8090:8080", then open
-      # http://<this host>:8090/. The second number is the app's port inside
+      # If 8090 is already used here ("port is already allocated"), change
+      # the FIRST number only, e.g. "8091:8080", then open
+      # http://<this host>:8091/. The second number is the app's port inside
       # the container: leave it at 8080.
-      - "8080:8080"
+      - "8090:8080"
     volumes:
       # >>> DATA FOLDER: images, NAVTEX log, database, saved settings.
       # ./data is next to this file; any host path works.

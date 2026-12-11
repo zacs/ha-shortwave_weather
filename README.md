@@ -76,9 +76,9 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
 
 3. **Edit `compose.yaml`.** Two lines are marked `>>>`:
 
-   * **Web port:** `- "8080:8080"`, meaning *port on this machine : port
-     in the container*. If 8080 is already used on this machine, change the
-     **first** number only, e.g. `- "8090:8080"`. Leave the second at 8080.
+   * **Web port:** `- "8090:8080"`, meaning *port on this machine : port
+     in the container*. If 8090 is already used on this machine, change the
+     **first** number only, e.g. `- "8091:8080"`. Leave the second at 8080.
    * **Data folder:** `- ./data:/data`. Images, the NAVTEX log, the
      database and settings saved on the Settings page are kept here. Change
      the left side to keep them somewhere else.
@@ -108,7 +108,7 @@ HF+ Discovery on a USB port, and the YouLoop on its HF input.
    docker compose up -d --build
    ```
 
-6. Open `http://<host>:8080/`, using the first number of your port line.
+6. Open `http://<host>:8090/`, using the first number of your port line.
    The **Status** page shows the radio state and, under **Schedule**, a
    timeline of what the radio is on, every upcoming switch and broadcast,
    and how the past ones went. Within a few seconds it should say
@@ -407,7 +407,7 @@ the steps below say what to do.
 helper → Template → Image**. Name it `marine fax` and set the URL to:
 
 ```
-{{ state_attr('sensor.marine_fax_last_image', 'image_url') or 'http://192.168.1.20:8080/latest.png' }}
+{{ state_attr('sensor.marine_fax_last_image', 'image_url') or 'http://192.168.1.20:8090/latest.png' }}
 ```
 
 **By hand, in YAML** (`configuration.yaml`, then restart HA):
@@ -416,7 +416,7 @@ helper → Template → Image**. Name it `marine fax` and set the URL to:
 template:
   - image:
       - name: "marine fax"
-        url: "{{ state_attr('sensor.marine_fax_last_image', 'image_url') or 'http://192.168.1.20:8080/latest.png' }}"
+        url: "{{ state_attr('sensor.marine_fax_last_image', 'image_url') or 'http://192.168.1.20:8090/latest.png' }}"
         verify_ssl: false
 ```
 
@@ -434,11 +434,11 @@ name: Latest weather fax
 show_state: false
 tap_action:
   action: url
-  url_path: http://192.168.1.20:8080/
+  url_path: http://192.168.1.20:8090/
 ```
 
 Without the image entity, a plain picture card works too:
-`type: picture` with `image: http://192.168.1.20:8080/latest.png`.
+`type: picture` with `image: http://192.168.1.20:8090/latest.png`.
 
 ### Automation: notify on NAVTEX type B and D messages
 
@@ -635,7 +635,7 @@ asks for.
 | HA image entity shows nothing | HA can't fetch the image | Settings → `PUBLIC_BASE_URL` shows the address in use. Open `<that address>/latest.png` from the HA host. If it fails, set `PUBLIC_BASE_URL` to an address HA can reach |
 | Status → Home Assistant: "This app's address isn't known yet" | The web UI was only opened via `localhost` | Open it once from another device by the machine's IP, or set `PUBLIC_BASE_URL` |
 | Sensors vanish after an HA restart | Expected for REST states | They come back within `HA_REPUBLISH_S` |
-| `docker compose up`: `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another program or container uses port 8080 on this machine | In `compose.yaml` change the port line to e.g. `- "8090:8080"` (first number only) and run `docker compose up -d`. Use the new port in the browser. To see what holds 8080: `docker ps --filter publish=8080` or `sudo ss -ltnp 'sport = :8080'` |
+| `docker compose up`: `Bind for 0.0.0.0:8090 failed: port is already allocated` | Another program or container uses port 8090 on this machine | In `compose.yaml` change the port line to e.g. `- "8091:8080"` (first number only) and run `docker compose up -d`. Use the new port in the browser. To see what holds 8090: `docker ps --filter publish=8090` or `sudo ss -ltnp 'sport = :8090'` |
 | Container unhealthy | Web server or supervisor stuck | `docker compose logs`; a restart is automatic (`unless-stopped` plus the healthcheck); report it |
 | Settings field greyed out | Set in `compose.yaml` or `.env` | Change it there and run `docker compose up -d` |
 | Status: "Free disk space is below … MB" | Below `MIN_FREE_DISK_MB`; decoding continues, nothing is saved | Free space, or lower `RETENTION_DAYS`/`RETENTION_MAX_GB` |
