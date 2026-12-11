@@ -221,26 +221,35 @@ receiving, rule, reason). A plan change starts a stretch at once; the radio
 starting or stopping samples starts one only after the new state has held
 20 s, dated from when it changed, so a capture restart at a switch isn't an
 outage. The open stretch's end is written every minute, so a crash
-overstates it by at most that. Past switches, *app not running* gaps
-(holes over 2 min) and *radio not receiving* outages (over 1 min) come from
-the log. Each past broadcast is then matched to what was stored:
+overstates it by at most that. Past switches, *app started* rows, *app not
+running* gaps (holes over 2 min) and *radio not receiving* outages (over 1
+min) come from the log; only broadcasts carry a result. Each past broadcast
+is then matched to what was stored:
 * WEFAX: an image belongs to the latest product of the configured station
   scheduled no more than 1 min after it started and no more than 30 min
   before; images of other stations, or with no product near, get rows of
-  their own. With no image, the log over the product's first 5 minutes
-  (start tone and phasing) decides: on the station's frequency and receiving
-  → *nothing received*; on it with no samples → *radio not receiving*; on
-  something else → *not listening*; no stretch → *no record*. A product
-  whose start was heard stays *listening* until it could have ended (next
-  product, at most 25 min) and been post-processed (2 min).
+  their own. An image still being post-processed is *received,
+  processing*; a live reception makes its product (by its start time)
+  *receiving*. Otherwise the decoder can only begin at a start tone, so the
+  start decides: the product is *listening* for 3 minutes after its time
+  (or until the next product), then the log over its first minute rules:
+  on the station's frequency and receiving for 90 % of it → *nothing
+  received*; away (elsewhere, or the app not running) for more than the
+  other 10 % → *missed the start* if the radio got to it later in the
+  product, else *radio on …* / *app not running*; on it with no samples →
+  *radio not receiving*. So at most one product is listening or receiving
+  at a time.
 * NAVTEX: copies whose B1 is the slot's station, heard from 1 min before
   the slot to 2 min after it; else fragments on the station's frequency
-  (they have no B1); else the log over the slot. Copies matched to no slot
-  are grouped per station (gaps under 20 min) into rows of their own.
+  (they have no B1); else the log over the slot (*nothing heard* if it
+  heard a tenth of it or more, with how many minutes when under nine
+  tenths). A message still coming in after the slot is *receiving* unless
+  the next slot has begun. Copies matched to no slot are grouped per
+  station (gaps under 20 min) into rows of their own.
 The log is kept 30 days (pruned with retention). It is the one thing in
 the database not rebuilt from files: after a rebuild the log restarts from
 that minute. Stored images and messages still show as received; broadcasts
-before the rebuild that left nothing show *no record*.
+before the rebuild that left nothing show *app not running*.
 
 ## WEFAX decoder
 

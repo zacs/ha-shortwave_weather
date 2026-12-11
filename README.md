@@ -488,11 +488,14 @@ last 3 hours and the next 6 (choose 0 to 24 hours either way):
 | Row | Type | What it says | Frequency | Result |
 |---|---|---|---|---|
 | **now** | service on air | *automatic*, *override*, or *holding for a reception*, and the rule's reason | current frequencies | |
-| **Switch** | service switched to | *automatic* (schedule rules) or *override*, and the reason, e.g. `NAVTEX slot W (Astoria) 1540+10m`; *app started* after a restart | new frequencies | past: *receiving*, or *not receiving* and why |
+| **Switch** | service switched to | *automatic* (schedule rules) or *override*, and the reason, e.g. `NAVTEX slot W (Astoria) 1540+10m` | new frequencies | |
+| **App started** | service it started on | the rule's reason | frequencies | |
 | **Override ends** | | when an override runs out without a change of frequency | | |
 | broadcast | WEFAX or NAVTEX | the WEFAX product from the station's published schedule, or a followed NAVTEX station's slot | where it is (was) heard | see below |
-| **Radio not receiving** | | the radio was on the plan but delivered no samples, with the radio's reason and for how long | | ✗ |
+| **Radio not receiving** | | the radio was on the plan but delivered no samples, with the radio's reason and for how long | | |
 | **App not running** | | a hole in the record (stopped, restarted, power cut) and for how long | | |
+
+Only broadcasts have a result; the other rows say what happened themselves.
 
 What came of a past broadcast:
 
@@ -500,11 +503,13 @@ What came of a past broadcast:
 |---|---|
 | ✓ *received · quality 88*, ✓ *2 messages, 1 new* | decoded; the links open the fax (`/image/…`) or each message (`/navtex/…`) |
 | ◐ *partial*, ◐ *fragments only* | a fax cut short, NAVTEX copies without a complete ending, or text with no decodable header |
-| ✗ *nothing received* / *nothing heard* | the radio was on the right frequency and delivering samples, and nothing was decoded. Usually no signal (aim, propagation, or the station not transmitting) |
+| ✓ *received, processing* | decoded, being post-processed (a minute or so) |
+| ✗ *nothing received* / *nothing heard* | the radio was on the right frequency and delivering samples, and nothing was decoded. Usually no signal (aim, propagation, or the station not transmitting). For a fax: no start tone within 3 minutes of its time. *(on it 4 of 10 min)*: the part of a NAVTEX slot it heard |
 | ✗ *radio not receiving* | the radio was on it but delivered no samples (device unplugged, capture restarting) |
-| – *not listening: radio on …* | the plan had the radio elsewhere |
-| – *no record* | the app wasn't running |
-| ● *listening* / *receiving* | on air now |
+| – *missed the start: …* | a fax can only be received from its start tone; the radio got to it later (after a switch, or the app starting), even by a few seconds |
+| – *radio on …* | the plan had the radio elsewhere |
+| – *app not running* | |
+| ● *listening* / *receiving* | on air now: one fax at most (waiting for its start tone, or being received) and the NAVTEX slot under way |
 
 Faxes and NAVTEX messages that fit no scheduled broadcast (another station,
 a station you don't follow, a message outside its slot) get rows of their

@@ -6,14 +6,20 @@ One list in time order of
 * "switch": a change of plan, automatic (schedule rules) or override. Past
   ones come from the listening log (what really happened), future ones are
   predicted with Scheduler.simulate(), the same rules as the live decision;
+* "start": the app starting (the first stretch of the log after a hole);
+* "gap": the app wasn't running (a hole in the listening log);
+* "outage": the radio was on its plan but delivered no samples;
 * "override_end": an override running out without changing frequency;
 * "broadcast": a WEFAX product from the station's published schedule, or a
   followed NAVTEX station's slot. Future ones say whether the plan will be
-  on them; past ones carry a result: received (with links to the images or
-  messages), partial, nothing, not listening, or no record. Images and
-  NAVTEX messages that fit no scheduled broadcast get rows of their own;
-* "gap": the app wasn't running (a hole in the listening log);
-* "outage": the radio was on the right plan but delivered no samples.
+  on them; past ones carry a result (received with links to the images or
+  messages, partial, nothing, missed the start, radio elsewhere, app not
+  running). Images and NAVTEX messages that fit no scheduled broadcast get
+  rows of their own.
+
+Only broadcasts have results: the other rows say what happened themselves.
+At most one WEFAX product is "listening" or "receiving" at a time: the one
+whose start may still come, or whose live reception it is.
 
 A busy hold (a fax or message still being received) can delay a predicted
 switch; that can't be predicted and is noted on the first future switch.
@@ -32,9 +38,10 @@ MAX_ROWS = 600
 IN_PROGRESS_S = 180.0     # with no past shown, a product that started this recently is still listed
 WEFAX_EARLY_S = 60.0      # an image may start this long before its scheduled time
 WEFAX_LATE_S = 30 * 60.0  # ...or this long after it and still be that product
-WEFAX_LISTEN_S = 300.0    # the start of a product (start tone, phasing) is what must be heard
+WEFAX_START_S = 60.0      # the start tone and phasing: missed, no fax can be decoded (decoder.py)
+WEFAX_WAIT_S = 180.0      # a start is waited for this long after the scheduled time
+WEFAX_START_HEARD = 0.9   # receiving for this much of the first minute: the start tone was heard
 WEFAX_LONGEST_S = 25 * 60.0
-INDEX_DELAY_S = 120.0     # an image is listed once post-processed
 NAVTEX_LATE_S = 120.0     # a message may run on past its slot
 GAP_S = 120.0             # a hole in the listening log this long: the app wasn't running
 OUTAGE_S = 60.0           # a stretch without samples shorter than this isn't listed
@@ -73,7 +80,7 @@ def _span(s: float) -> str:
 
 
 def _res(status: str, text: str, links: list | None = None) -> dict:
-    """status: ok, partial, fail (it should have worked), skip (not listening), none (no record), live."""
+    """status: ok, partial, fail (it should have worked), skip (radio elsewhere), none (app not running), live."""
     return {"status": status, "text": text, "links": links or []}
 
 
@@ -97,63 +104,53 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
             return current
         return plan_at.get(t - t % 60, current)
 
-    def in_progress(service: str, want_khz: list, receiving: bool = False) -> dict:
+    def listening_now(service: str, want_khz: list) -> dict:
         if current is not None and _on(current.service, _khz(current), service, want_khz):
-            return _res("live", "receiving" if receiving else "listening")
+            return _res("live", "listening")
         return _res("skip", f"missing it: radio on {_label(current.service, _khz(current)) if current else 'nothing'}")
 
-    def from_log(t0: float, t1: float, service: str, want_khz: list, nothing: str) -> dict:
-        known = tuned = heard = 0.0
-        other: dict[str, float] = {}
-        for r in log:
-            a, b = max(t0, r["start"]), min(t1, r["end"])
-            if b <= a:
-                continue
-            known += b - a
-            if _on(r["service"], r["freqs_khz"], service, want_khz):
-                tuned += b - a
-                heard += (b - a) if r["receiving"] else 0.0
-            else:
-                lab = _label(r["service"], r["freqs_khz"])
-                other[lab] = other.get(lab, 0.0) + b - a
-        span = max(1.0, t1 - t0)
-        known, tuned, heard = known / span, tuned / span, heard / span
-        if heard >= 0.1:
-            return _res("fail", nothing + ("" if heard >= 0.9 else f" (listened to {heard:.0%} of it)"))
-        if tuned >= 0.5:
+    def missed(t0: float, t1: float, later_to: float, service: str, want_khz: list, nothing: str,
+               need: float) -> dict:
+        """Nothing stored for a broadcast whose part that matters is [t0, t1]: why.
+        `need`: the fraction of it heard that makes "nothing" a failure."""
+        known, tuned, heard, other = _coverage(log, t0, t1, service, want_khz)
+        if heard >= need:
+            return _res("fail", nothing)
+        # Away (elsewhere or not running) for more than it could spare: that is why,
+        # even if the radio, once there, was not receiving either.
+        if 1.0 - tuned <= 1.0 - need and tuned - heard >= 0.5:
             return _res("fail", "radio not receiving")
-        if known >= 0.5:
-            return _res("skip", f"not listening: radio on {max(other, key=other.get)}" if other
-                        else "not listening")
-        return _res("none", "no record: the app wasn't running")
+        elsewhere = known - tuned
+        on_other = bool(other) and elsewhere >= 1.0 - known
+        why = f"radio on {other}" if on_other else "app not running"
+        if tuned > 0 or (later_to > t1 and _coverage(log, t1, later_to, service, want_khz)[1] > 0):
+            return _res("skip" if on_other else "none", "missed the start: " + why)  # got to it, too late
+        return _res("skip" if on_other else "none", why)
 
     rows: list[dict] = []
     rows.append({"kind": "now", "at": now, "service": current.service if current else None,
                  "freqs_khz": _khz(current),
                  "source": _source(decision), "detail": decision.reason if decision else "starting"})
 
-    # ---- what happened: switches, gaps and outages from the listening log
+    # ---- what happened: starts, switches, gaps and outages from the listening log
     prev = None
     for r in log:
         if p0 <= r["start"] <= now:
             started = prev is None or r["start"] - prev["end"] > GAP_S
             if started and prev is not None:
                 rows.append({"kind": "gap", "at": prev["end"], "past": True, "service": None, "freqs_khz": [],
-                             "detail": f"for {_span(r['start'] - prev['end'])}",
-                             "result": _res("none", "not running")})
-            if started or (r["service"], r["freqs"]) != (prev["service"], prev["freqs"]):
-                why = r.get("reason") or ""
-                rows.append({"kind": "switch", "at": r["start"], "past": True, "service": r["service"],
-                             "freqs_khz": r["freqs_khz"], "source": _rule_source(r.get("rule")),
-                             "detail": ("app started; " + why) if started else why,
-                             "result": _res("ok", "receiving") if r["receiving"] else
-                             _res("fail", "not receiving" + (f": {r['detail']}" if r.get("detail") else ""))})
-            elif not r["receiving"] and prev["receiving"] and (r["end"] - r["start"] >= OUTAGE_S or r.get("open")):
+                             "detail": f"for {_span(r['start'] - prev['end'])}"})
+            changed = started or (r["service"], r["freqs"]) != (prev["service"], prev["freqs"])
+            if changed:
+                rows.append({"kind": "start" if started else "switch", "at": r["start"], "past": True,
+                             "service": r["service"], "freqs_khz": r["freqs_khz"],
+                             "source": _rule_source(r.get("rule")), "detail": r.get("reason") or ""})
+            if not r["receiving"] and (changed or prev["receiving"]) and \
+                    (r["end"] - r["start"] >= OUTAGE_S or r.get("open")):
                 rows.append({"kind": "outage", "at": r["start"], "past": True, "service": r["service"],
                              "freqs_khz": r["freqs_khz"],
                              "detail": (r.get("detail") or "no samples from the receiver") +
-                             (" (still)" if r.get("open") else f" · for {_span(r['end'] - r['start'])}"),
-                             "result": _res("fail", "no samples")})
+                             (" (still)" if r.get("open") else f" · for {_span(r['end'] - r['start'])}")})
         prev = r
 
     # ---- future switches
@@ -189,17 +186,25 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
         products = sorted(((now - now % DAY) + day * DAY + e["minute"] * 60, e["product"])
                           for e in (st or {}).get("schedule", []) for day in (-2, -1, 0, 1, 2))
         times = [t for t, _ in products]
+
+        def product_of(x: dict) -> float | None:
+            """Scheduled time of the product an image (or live reception) is."""
+            s0 = float(x.get("started_at") or 0)
+            i = bisect.bisect_right(times, s0 + WEFAX_EARLY_S) - 1
+            if st and (not x.get("station") or x["station"] == st["id"]) and i >= 0 and s0 - times[i] <= WEFAX_LATE_S:
+                return times[i]
+            return None
+
         by_time: dict[float, list] = {}
         loose = []
         for img in past.get("images") or []:
-            s0 = float(img["started_at"])
-            i = bisect.bisect_right(times, s0 + WEFAX_EARLY_S) - 1
-            if (st and (not img.get("station") or img["station"] == st["id"]) and i >= 0
-                    and s0 - times[i] <= WEFAX_LATE_S):
-                by_time.setdefault(times[i], []).append(img)
-            else:
+            k = product_of(img)
+            if k is None:
                 loose.append(img)
-        live = [x for x in past.get("live") or [] if now - float(x.get("updated_at") or 0) < 60]
+            else:
+                by_time.setdefault(k, []).append(img)
+        pending = {product_of(x) for x in past.get("pending") or []}
+        live = {product_of(x) for x in past.get("live") or [] if now - float(x.get("updated_at") or 0) < 60}
         lo = min(p0, now - IN_PROGRESS_S)
         for i, (t, product) in enumerate(products):
             if not lo <= t <= end:
@@ -208,25 +213,23 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
                 rows.append(_broadcast("wefax", t, product, cfg.WEFAX_STATION, target_at(t), st_khz))
                 continue
             nxt = times[i + 1] if i + 1 < len(times) else t + WEFAX_LONGEST_S
+            te = min(nxt, t + WEFAX_LONGEST_S)
             r = _broadcast("wefax", t, product, cfg.WEFAX_STATION, None, st_khz)
             r["past"] = True
-            imgs = by_time.get(t)
-            start_s = min(nxt - t, WEFAX_LISTEN_S)
-            if imgs:
-                r["result"] = _image_result(imgs)
-            elif now < t + start_s:  # the start (tone, phasing) is on air now
-                r["result"] = in_progress("wefax", st_khz, receiving=bool(live))
+            if by_time.get(t):
+                r["result"] = _image_result(by_time[t])
+            elif t in pending:
+                r["result"] = _res("ok", "received, processing")
+            elif t in live:
+                r["result"] = _res("live", "receiving", [{"href": "/", "label": "live view"}])
+            elif now < t + min(nxt - t, WEFAX_WAIT_S):  # its start may still come
+                r["result"] = listening_now("wefax", st_khz)
             else:
-                r["result"] = from_log(t, t + start_s, "wefax", st_khz, "nothing received")
-                # the start was heard and the chart may still be coming in, or being processed
-                if r["result"]["status"] == "fail" and r["result"]["text"].startswith("nothing") and \
-                        now < t + min(nxt - t, WEFAX_LONGEST_S) + INDEX_DELAY_S and \
-                        current is not None and current.service == "wefax":
-                    r["result"] = in_progress("wefax", st_khz, receiving=bool(live))
-            if live and r["result"]["status"] == "live":
-                r["result"]["links"] = [{"href": "/", "label": "live view"}]
-            r["freqs_khz"] = _heard_freqs(log, t, "wefax", st_khz) or ([] if r["result"]["status"] != "live"
-                                                                       else _khz(current))
+                r["result"] = missed(t, t + min(nxt - t, WEFAX_START_S), min(te, now), "wefax", st_khz,
+                                     "nothing received", need=WEFAX_START_HEARD)
+            r["freqs_khz"] = _heard_freqs(log, t, te, "wefax", st_khz)
+            if not r["freqs_khz"] and r["result"]["status"] == "live":
+                r["freqs_khz"] = _khz(current)
             rows.append(r)
         for img in loose:
             if p0 <= img["started_at"] <= now:
@@ -244,7 +247,12 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
         copies = list(past.get("copies") or [])
         used: set[int] = set()
         frags = past.get("fragments") or []
-        for b1, s in scheduler.navtex_slots().items():
+        slots = scheduler.navtex_slots()
+        busy_navtex = decision is not None and decision.rule == "busy" and \
+            current is not None and current.service == "navtex"
+        slot_times = sorted((now - now % DAY) + day * DAY + m * 60
+                            for s in slots.values() for m in s["starts"] for day in (-2, -1, 0, 1, 2))
+        for b1, s in slots.items():
             want = [float(s.get("freq_khz") or 518.0)]
             dur = s["duration"] * 60
             for m in s["starts"]:
@@ -262,19 +270,30 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
                         used.update(mine)
                         mine_f = [f for f in frags if t - 60 <= f["heard_at"] <= t + dur + NAVTEX_LATE_S
                                   and (not f.get("freq_hz") or abs(f["freq_hz"] / 1000 - want[0]) <= 1.0)]
-                        busy = decision is not None and decision.rule == "busy" and \
-                            current is not None and current.service == "navtex"
+                        # a message still coming in after the slot, unless the next slot has begun
+                        overrun = busy_navtex and now < t + dur + NAVTEX_LATE_S and \
+                            not any(t < x <= now for x in slot_times)
                         if mine:
                             r["result"] = _navtex_result([copies[i] for i in mine], b1, t - 60)
-                        elif now < t + dur + NAVTEX_LATE_S:
-                            r["result"] = in_progress("navtex", want, receiving=busy)
+                            if now < t + dur:
+                                r["result"]["text"] += " so far"
+                        elif now < t + dur:
+                            r["result"] = listening_now("navtex", want)
+                            if busy_navtex and r["result"]["status"] == "live":
+                                r["result"]["text"] = "receiving"
+                        elif overrun:
+                            r["result"] = _res("live", "receiving")
                         elif mine_f:
                             r["result"] = _res("partial", f"{len(mine_f)} fragment{'s' if len(mine_f) != 1 else ''}"
                                                " only: no message header decoded",
                                                [{"href": "/navtex?fragments=1", "label": "fragments"}])
                         else:
-                            r["result"] = from_log(t, t + dur, "navtex", want, "nothing heard")
-                        r["freqs_khz"] = _heard_freqs(log, t, "navtex", want) or \
+                            r["result"] = missed(t, t + dur, t + dur, "navtex", want, "nothing heard", need=0.1)
+                            heard = _coverage(log, t, t + dur, "navtex", want)[2]
+                            if r["result"]["status"] == "fail" and r["result"]["text"] == "nothing heard" \
+                                    and heard < 0.9:
+                                r["result"]["text"] += f" (on it {heard * dur / 60:.0f} of {s['duration']} min)"
+                        r["freqs_khz"] = _heard_freqs(log, t, t + dur, "navtex", want) or \
                             (want if r["result"]["status"] == "live" else [])
                     rows.append(r)
         followed = scheduler.navtex_slots()
@@ -292,7 +311,7 @@ def build(scheduler, current: Target | None, decision, now: float, hours: float,
         for run in runs.values():
             rows.append(_loose_navtex(run, followed))
 
-    order = {"gap": 0, "outage": 1, "switch": 2, "override_end": 3, "broadcast": 4, "now": 5}
+    order = {"gap": 0, "start": 1, "switch": 2, "outage": 3, "override_end": 4, "broadcast": 5, "now": 6}
     rows.sort(key=lambda r: (r["at"], order[r["kind"]], r.get("what", "")))
     return rows[:MAX_ROWS]
 
@@ -307,9 +326,31 @@ def _broadcast(service: str, t: float, what: str, station: str, planned: Target 
     return r
 
 
-def _heard_freqs(log: list, t: float, service: str, want_khz: list) -> list:
+def _coverage(log: list, t0: float, t1: float, service: str, want_khz: list) -> tuple:
+    """Fractions of [t0, t1] the log covers at all, on the broadcast, and on it
+    receiving; and the other plan most of the rest was on."""
+    known = tuned = heard = 0.0
+    other: dict[str, float] = {}
     for r in log:
-        if r["start"] <= t + 30 <= r["end"] and _on(r["service"], r["freqs_khz"], service, want_khz):
+        a, b = max(t0, r["start"]), min(t1, r["end"])
+        if b <= a:
+            continue
+        known += b - a
+        if _on(r["service"], r["freqs_khz"], service, want_khz):
+            tuned += b - a
+            heard += (b - a) if r["receiving"] else 0.0
+        else:
+            lab = _label(r["service"], r["freqs_khz"])
+            other[lab] = other.get(lab, 0.0) + b - a
+    span = max(1.0, t1 - t0)
+    return known / span, tuned / span, heard / span, (max(other, key=other.get) if other else None)
+
+
+def _heard_freqs(log: list, t0: float, t1: float, service: str, want_khz: list) -> list:
+    """Frequencies the radio received the broadcast on, if it did at all."""
+    for r in log:
+        if r["start"] < t1 and r["end"] > t0 and r["receiving"] and \
+                _on(r["service"], r["freqs_khz"], service, want_khz):
             return r["freqs_khz"]
     return []
 

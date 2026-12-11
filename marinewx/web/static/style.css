@@ -73,7 +73,7 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .svc-wefax { background: #dbe9fb; color: #0b4a8a; }
 .svc-navtex { background: #dcf1e2; color: #1d6b33; }
 table.timeline tr.now td { background: #eef4fc; }
-table.timeline tr.switch td, table.timeline tr.override_end td { background: #fff6df; }
+table.timeline tr.switch td, table.timeline tr.override_end td, table.timeline tr.start td { background: #fff6df; }
 table.timeline tr.missed td { color: var(--muted); }
 table.timeline tr.past td:nth-child(-n+2) { color: var(--muted); }
 table.timeline tr.gap td, table.timeline tr.outage td { background: #fdeeee; }

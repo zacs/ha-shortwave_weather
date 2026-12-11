@@ -223,7 +223,10 @@ def test_past_rows_say_what_came_of_each_broadcast(tmp_path):
     assert part["links"][0]["href"] == "/image/img2"
     for at in ("14:55", "15:05", "15:18", "15:31", "15:57"):  # on 8682 and receiving: nothing decoded
         assert by_what(rows, at, "wefax") == {"status": "fail", "text": "nothing received", "links": []}, at
-    assert by_what(rows, "15:44", "wefax")["text"] == "not listening: radio on NAVTEX 518 kHz"
+    # the radio was on NAVTEX for its start and came back at 15:52, mid-chart
+    assert by_what(rows, "15:44", "wefax") == {"status": "skip", "text": "missed the start: radio on NAVTEX 518 kHz",
+                                               "links": []}
+    assert find(rows, "broadcast", "15:44", "wefax")["freqs_khz"] == [8682.0]
     assert by_what(rows, "16:08", "wefax") == {"status": "fail", "text": "radio not receiving", "links": []}
     assert find(rows, "broadcast", "14:35", "wefax")["freqs_khz"] == [8682.0]
     # Astoria's slot: one new message and a repeat, linked
@@ -237,36 +240,98 @@ def test_past_rows_say_what_came_of_each_broadcast(tmp_path):
     # an image from another station: a row of its own
     noj = find(rows, "broadcast", "15:10", "wefax")
     assert noj["what"] == "SURFACE ANALYSIS" and noj["detail"] == "station NOJ" and noj["result"]["status"] == "ok"
-    # what happened to the radio
+    # what happened to the radio: rows that say so themselves, with no result
     sw = find(rows, "switch", "15:38")
     assert sw["past"] and (sw["service"], sw["source"], sw["detail"]) == ("navtex", "automatic", "NAVTEX slot W 1540")
-    assert sw["result"]["text"] == "receiving"
     assert find(rows, "switch", "15:52")["service"] == "wefax"
     out = find(rows, "outage", "16:05")
-    assert out["detail"] == "no samples for 10s · for 15 min" and out["result"]["status"] == "fail"
+    assert out["detail"] == "no samples for 10s · for 15 min"
     gap = find(rows, "gap", "16:20")
     assert gap["detail"] == "for 5 min"
-    again = find(rows, "switch", "16:25")
-    assert again["detail"] == "app started; WEFAX fixed frequency"
+    again = find(rows, "start", "16:25")
+    assert (again["service"], again["detail"]) == ("wefax", "WEFAX fixed frequency")
+    assert not [r for r in rows if r["kind"] != "broadcast" and r.get("result")]
     assert not [r for r in rows if r["kind"] == "switch" and r.get("past") and r["at"] < T(14, 30)]
 
 
-def test_a_fax_still_coming_in_is_not_called_a_failure(tmp_path):
-    sch, clock = setup(tmp_path, 15, 25)  # 7 minutes into the 15:18 chart, no image yet
+def test_a_fax_is_waited_for_received_or_missed_one_product_at_a_time(tmp_path):
+    sch, clock = setup(tmp_path, 15, 20)  # 2 minutes after the 15:18 chart was due
     d = sch.decide(None, None)
     log = [stretch(T(15, 0), clock.time(), "wefax", [8682], open_=True)]
-    rows = timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=1, past={"log": log})
-    assert by_what(rows, "15:18", "wefax") == {"status": "live", "text": "listening", "links": []}
-    rows = timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=1,
-                          past={"log": log, "live": [{"channel": "wefax-8682", "updated_at": clock.time() - 2}]})
-    live = by_what(rows, "15:18", "wefax")
-    assert live["text"] == "receiving" and live["links"] == [{"href": "/", "label": "live view"}]
-    # the start went unheard (no samples): final at once, not "listening"
-    log = [stretch(T(15, 0), T(15, 17), "wefax", [8682]),
-           stretch(T(15, 17), clock.time(), "wefax", [8682], receiving=False, open_=True)]
-    rows = timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=1, past={"log": log})
-    assert by_what(rows, "15:18", "wefax")["text"] == "radio not receiving"
-    assert find(rows, "outage", "15:17")["detail"] == "no samples from the receiver (still)"
+
+    def at(hh, mm, **past):
+        clock.advance(T(hh, mm) - clock.time())
+        log[-1]["end"] = clock.time()
+        return timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=1,
+                              past=dict(past, log=log))
+
+    assert by_what(at(15, 20), "15:18", "wefax") == {"status": "live", "text": "listening", "links": []}
+    # the decoder heard its start tone: receiving, and that product only
+    live = [{"channel": "wefax-8682", "started_at": T(15, 18, 4), "updated_at": T(15, 24, 58)}]
+    rows = at(15, 25, live=live)
+    assert by_what(rows, "15:18", "wefax") == {"status": "live", "text": "receiving",
+                                               "links": [{"href": "/", "label": "live view"}]}
+    assert [r["at"] for r in rows if (r.get("result") or {}).get("status") == "live"] == [T(15, 18)]
+    # received, being post-processed: not "nothing received" meanwhile
+    rows = at(15, 32, pending=[{"id": "x", "started_at": T(15, 18, 4), "station": "NMC"}])
+    assert by_what(rows, "15:18", "wefax") == {"status": "ok", "text": "received, processing", "links": []}
+    assert by_what(rows, "15:31", "wefax") == {"status": "live", "text": "listening", "links": []}
+    # no start tone within 3 minutes of the next chart: nothing received, at once
+    rows = at(15, 35)
+    assert by_what(rows, "15:31", "wefax") == {"status": "fail", "text": "nothing received", "links": []}
+    assert not [r for r in rows if (r.get("result") or {}).get("status") == "live"]
+
+
+def test_what_the_user_saw_after_a_redeploy(tmp_path):
+    """The app restarted at 23:25:18, a minute into the 23:24 chart, then went
+    to Astoria's 23:40 slot at 23:38 (the regression this pins down: two
+    rows "listening", and switches with results)."""
+    sch, clock = setup(tmp_path, 23, 35)
+    clock.advance(27)
+    d = sch.decide(None, None)
+    log = [stretch(T(23, 25, 18), clock.time(), "wefax", [8682], open_=True)]
+    rows = timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=3, past={"log": log})
+    check_consistent(rows)
+    assert by_what(rows, "22:14", "wefax") == {"status": "none", "text": "app not running", "links": []}
+    assert by_what(rows, "23:24", "wefax") == {"status": "none", "text": "missed the start: app not running",
+                                               "links": []}
+    assert find(rows, "broadcast", "23:24", "wefax")["freqs_khz"] == [8682.0]  # on it after the start
+    assert by_what(rows, "23:35", "wefax") == {"status": "live", "text": "listening", "links": []}
+    start = find(rows, "start", "23:25")
+    assert "result" not in start and start["detail"] == "WEFAX fixed frequency"
+    # 23:44: on NAVTEX for the slot
+    clock.advance(T(23, 44) - clock.time())
+    log = [stretch(T(23, 25, 18), T(23, 38), "wefax", [8682]),
+           stretch(T(23, 38), clock.time(), "navtex", [518], rule="navtex_slot",
+                   reason="NAVTEX slot W (Astoria, Oregon (USCG)) 2340+10m", open_=True)]
+    d = sch.decide(d.target, None)
+    rows = timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=3, past={"log": log})
+    check_consistent(rows)
+    assert by_what(rows, "23:35", "wefax") == {"status": "fail", "text": "nothing received", "links": []}
+    assert by_what(rows, "23:40", "navtex") == {"status": "live", "text": "listening", "links": []}
+    assert [r["what"] for r in rows if (r.get("result") or {}).get("status") == "live"] == \
+        ["W · Astoria, Oregon (USCG)"]
+    assert not [r for r in rows if r["kind"] in ("switch", "start") and r.get("result")]
+
+
+def test_back_on_a_fax_seconds_after_its_start_is_too_late(tmp_path):
+    sch, clock = setup(tmp_path, 15, 50)
+    d = sch.decide(None, None)
+
+    def result(log):
+        return by_what(timeline.build(sch, d.target, d, clock.time(), 1, wefax_table=TABLE, back_hours=1,
+                                      past={"log": log}), "15:44", "wefax")
+
+    nav = stretch(T(15, 0), T(15, 44, 25), "navtex", [518], rule="override", reason="manual override")
+    back = stretch(T(15, 44, 25), clock.time(), "wefax", [8682], open_=True)
+    assert result([nav, back]) == {"status": "skip", "text": "missed the start: radio on NAVTEX 518 kHz", "links": []}
+    back["start"] = nav["end"] = T(15, 44, 4)  # within the first seconds: heard
+    assert result([nav, back]) == {"status": "fail", "text": "nothing received", "links": []}
+    dead = stretch(T(15, 44, 25), clock.time(), "wefax", [8682], receiving=False, open_=True)
+    nav["end"] = T(15, 44, 25)
+    assert result([nav, dead])["text"] == "missed the start: radio on NAVTEX 518 kHz"
+    dead["start"] = nav["end"] = T(15, 43)
+    assert result([nav, dead]) == {"status": "fail", "text": "radio not receiving", "links": []}
 
 
 def test_navtex_slot_fragments_silence_and_no_record(tmp_path):
@@ -288,4 +353,17 @@ def test_navtex_slot_fragments_silence_and_no_record(tmp_path):
                           past={"log": log})
     assert by_what(rows, "19:40", "navtex") == {"status": "live", "text": "listening", "links": []}
     assert find(rows, "gap", "18:00")["detail"] == "for 60 min"
-    assert find(rows, "switch", "19:00")["detail"] == "app started; MODE=navtex"
+    assert find(rows, "start", "19:00")["detail"] == "MODE=navtex"
+    # started mid-slot: what it heard of it
+    late = [stretch(T(19, 46), clock.time(), "navtex", [518], rule="only", reason="MODE=navtex", open_=True)]
+    clock.advance(T(19, 55) - clock.time())
+    late[0]["end"] = clock.time()
+    rows = timeline.build(sch, sch.decide(None, None).target, None, clock.time(), 1, back_hours=1,
+                          past={"log": late})
+    assert by_what(rows, "19:40", "navtex")["text"] == "nothing heard (on it 4 of 10 min)"
+    # a message still coming in after the slot
+    cur = sch.decide(None, None).target
+    busy = Decision(cur, "busy: receiving a NAVTEX message", "busy")
+    clock.advance(T(19, 51) - clock.time())
+    rows = timeline.build(sch, cur, busy, clock.time(), 1, back_hours=1, past={"log": log})
+    assert by_what(rows, "19:40", "navtex") == {"status": "live", "text": "receiving", "links": []}

@@ -412,7 +412,7 @@ def test_status_timeline_past_results_link_to_the_data(tmp_path):
     assert f'<a href="/image/{img["id"]}">image</a>' in page and "✓ received · quality 90" in page
     assert '<a href="/navtex/1">WE12</a>' in page and "✓ 1 message, 1 new" in page
     assert "✗ nothing received" in page  # 14:45: on 8682, receiving, nothing decoded
-    assert "– not listening: radio on NAVTEX 518 kHz" in page  # 15:44
+    assert "– radio on NAVTEX 518 kHz" in page  # 15:44
     assert page.count("<b>3 h</b>") == 2 and 'href="?back=1&amp;hours=3#schedule"' in page and 'id="now"' in page
     tl = api["schedule"]["timeline"]
     past = [r for r in tl if r.get("past")]

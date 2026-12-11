@@ -115,6 +115,7 @@ class App:
         self.switches: deque = deque(maxlen=50)
         self.pp_q: asyncio.Queue | None = None
         self.pp_running: str | None = None
+        self.pending_images: dict[str, dict] = {}  # received, not yet indexed (post-processing)
         self.counters: dict[str, int] = defaultdict(int)
         self.heartbeat = self.clock.monotonic()
         self.started_at = self.clock.time()
@@ -380,6 +381,8 @@ class App:
 
     # ------------------------------------------------------------ images
     def _queue_image(self, meta: dict, refine: bool = True) -> None:
+        if meta.get("id"):
+            self.pending_images[meta["id"]] = {k: meta.get(k) for k in ("id", "started_at", "station", "freq_hz")}
         try:
             self.pp_q.put_nowait((meta, refine))
         except (asyncio.QueueFull, AttributeError):
@@ -387,6 +390,7 @@ class App:
             self._index_and_publish(meta)
 
     def _index_and_publish(self, meta: dict) -> None:
+        self.pending_images.pop(meta.get("id"), None)
         try:
             images.index_meta(self.db, meta)
         except Exception:
@@ -617,6 +621,7 @@ class App:
         key = (int(now // 60), hours, back_hours, self.current.key if self.current else None, id(self.cfg),
                (ov["target"].key, ov["until"], ov["force"]) if ov else None, d.rule if d else None,
                c.get("images_saved"), c.get("navtex_copies"), c.get("navtex_fragments"), len(self.live),
+               len(self.pending_images),
                (lr["id"], lr["receiving"]) if lr else None)
         if self._timeline_cache and self._timeline_cache[0] == key:
             return self._timeline_cache[1]
@@ -650,6 +655,7 @@ class App:
             "fragments": q("SELECT heard_at, freq_hz FROM navtex_fragments WHERE heard_at >= ? AND heard_at <= ?",
                            (t0, t1)),
             "live": list(self.live.values()),
+            "pending": list(self.pending_images.values()),
         }
 
     def ha_summary(self) -> dict:

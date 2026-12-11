@@ -87,6 +87,9 @@
     {% elif r.kind == "override_end" %}
       <b>Override ends</b>
       <div class="small muted">{{ r.detail }}</div>
+    {% elif r.kind == "start" %}
+      <b>App started</b>
+      <div class="small muted">{{ r.detail }}</div>
     {% elif r.kind == "gap" %}
       <b>App not running</b> <span class="small muted">{{ r.detail }}</span>
     {% elif r.kind == "outage" %}
@@ -107,7 +110,8 @@
   <span class="res res-ok">✓</span> received (links open the fax or the messages),
   <span class="res res-partial">◐</span> partial,
   <span class="res res-fail">✗</span> the radio was on it and nothing was decoded, or it delivered no samples,
-  <span class="res res-skip">–</span> not listening, or the app wasn't running.
+  <span class="res res-skip">–</span> not listening, or the app wasn't running. A fax can only be received from its start:
+  one whose start was missed says so.
   Future switches are predicted from the schedule rules and the override; a switch waits while a fax (up to {{ cfg.MAX_IMAGE_MINUTES }} min)
   or a NAVTEX message (up to {{ cfg.NAVTEX_HOLD_MAX_MIN }} min) is still being received.
   WEFAX products: {{ sc.fax_station }}'s published schedule. While the radio is on WEFAX, NAVTEX broadcasts outside the followed slots are missed.
